@@ -1,0 +1,1 @@
+{"unit_id": "section_63_g", "predicates": [{"predicate_name": "marital_status_determined_by_section", "predicate_type": "definition", "arguments": ["MaritalStatus", "string"], "description": "Marital status is determined under section 7703", "supporting_span": "marital status shall be determined under section 7703", "constants": {}}]  }

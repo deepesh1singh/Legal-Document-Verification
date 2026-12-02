@@ -1,0 +1,290 @@
+{
+  "unit_id": "section_3306_b",
+  "section_id": "section_3306",
+  "unit_label": "3306(b)",
+  "statute_text": "\u00a73306. Definitions\n\n(b) Wages\n\nFor purposes of this chapter, the term \"wages\" means all remuneration for employment, including the cash value of all remuneration (including benefits) paid in any medium other than cash; except that such term shall not include-\n\n(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year;\n\n(2) the amount of any payment (including any amount paid by an employer for insurance or annuities, or into a fund, to provide for any such payment) made to, or on behalf of, an employee or any of his dependents under a plan or system established by an employer which makes provision for his employees generally (or for his employees generally and their dependents) or for a class or classes of his employees (or for a class or classes of his employees and their dependents), on account of-\n\n(A) sickness or accident disability, or\n\n(C) death;\n\n(7) remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business;\n\n(10) any payment or series of payments by an employer to an employee or any of his dependents which is paid-\n\n(A) upon or after the termination of an employee's employment relationship because of (i) death, or (ii) retirement for disability, and\n\n(B) under a plan established by the employer which makes provision for his employees generally or a class or classes of his employees (or for such employees or class or classes of employees and their dependents),\n\nother than any such payment or series of payments which would have been paid if the employee's employment relationship had not been so terminated;\n\n(11) remuneration for agricultural labor paid in any medium other than cash;\n\n(15) any payment made by an employer to a survivor or the estate of a former employee after the calendar year in which such employee died;",
+  "variables": [
+    {
+      "variable_name": "Employer",
+      "description": "Entity paying remuneration to an employee",
+      "supporting_span": "an employer"
+    },
+    {
+      "variable_name": "Employee",
+      "description": "Individual receiving remuneration from an employer",
+      "supporting_span": "an employee"
+    },
+    {
+      "variable_name": "Dependent",
+      "description": "Family member of an employee",
+      "supporting_span": "any of his dependents"
+    },
+    {
+      "variable_name": "Remuneration",
+      "description": "Compensation for employment",
+      "supporting_span": "remuneration"
+    },
+    {
+      "variable_name": "CalendarYear",
+      "description": "Tax year period",
+      "supporting_span": "calendar year"
+    },
+    {
+      "variable_name": "CashValue",
+      "description": "Value of non-cash remuneration",
+      "supporting_span": "cash value of all remuneration"
+    },
+    {
+      "variable_name": "ThresholdAmount",
+      "description": "Maximum remuneration before exclusion",
+      "supporting_span": "$7,000"
+    },
+    {
+      "variable_name": "SicknessBenefit",
+      "description": "Payment for sickness-related disability",
+      "supporting_span": "sickness or accident disability"
+    },
+    {
+      "variable_name": "DeathBenefit",
+      "description": "Payment for death-related benefits",
+      "supporting_span": "death"
+    },
+    {
+      "variable_name": "NonCashRemuneration",
+      "description": "Non-cash compensation for employment",
+      "supporting_span": "remuneration paid in any medium other than cash"
+    },
+    {
+      "variable_name": "ServiceOutsideBusiness",
+      "description": "Service not in employer's trade or business",
+      "supporting_span": "service not in the course of the employer's trade or business"
+    },
+    {
+      "variable_name": "TerminationPayment",
+      "description": "Payment upon employment termination",
+      "supporting_span": "payment ... upon or after the termination of an employee's employment relationship"
+    },
+    {
+      "variable_name": "DisabilityRetirement",
+      "description": "Retirement due to disability",
+      "supporting_span": "retirement for disability"
+    },
+    {
+      "variable_name": "AgriculturalLabor",
+      "description": "Labor in agricultural context",
+      "supporting_span": "agricultural labor"
+    },
+    {
+      "variable_name": "SurvivorPayment",
+      "description": "Payment to survivor of deceased employee",
+      "supporting_span": "payment ... to a survivor or the estate of a former employee after the calendar year in which such employee died"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_excluded_remuneration",
+      "predicate_type": "status",
+      "arguments": [
+        "Remuneration"
+      ],
+      "description": "Remuneration excluded from wages definition",
+      "supporting_span": "except that such term shall not include",
+      "constants": {}
+    },
+    {
+      "predicate_name": "remuneration_paid_in_non_cash_medium",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Remuneration",
+        "NonCashRemuneration"
+      ],
+      "description": "Remuneration paid in non-cash medium",
+      "supporting_span": "remuneration paid in any medium other than cash",
+      "constants": {}
+    },
+    {
+      "predicate_name": "excluded_remuneration_amount",
+      "predicate_type": "datatype",
+      "arguments": [
+        "Remuneration",
+        "ThresholdAmount"
+      ],
+      "description": "Remuneration amount exceeding $7,000 threshold",
+      "supporting_span": "remuneration ... equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_b_rule_1",
+      "conditions": [
+        "excluded_remuneration_amount(R, T)"
+      ],
+      "conclusion": "is_excluded_remuneration(R)",
+      "constants": {
+        "ThresholdAmount": "7000"
+      },
+      "supporting_span": "remuneration ... equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
+      "explanation": "Remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_2",
+      "conditions": [
+        "remuneration_paid_in_non_cash_medium(R, N)"
+      ],
+      "conclusion": "is_excluded_remuneration(R)",
+      "constants": {},
+      "supporting_span": "remuneration paid in any medium other than cash",
+      "explanation": "Non-cash remuneration is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_3",
+      "conditions": [
+        "is_excluded_remuneration(R)"
+      ],
+      "conclusion": "excluded_remuneration_amount(R)",
+      "constants": {},
+      "supporting_span": "except that such term shall not include",
+      "explanation": "Excluded remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_6",
+      "conditions": [
+        "is_excluded_remuneration(R)"
+      ],
+      "conclusion": "excluded_remuneration_amount(R)",
+      "constants": {},
+      "supporting_span": "other than any such payment or series of payments which would have been paid if the employee's employment relationship had not been so terminated",
+      "explanation": "Excluded remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_7",
+      "conditions": [
+        "remuneration_paid_in_non_cash_medium(R)"
+      ],
+      "conclusion": "is_excluded_remuneration(R)",
+      "constants": {},
+      "supporting_span": "remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business",
+      "explanation": "Non-cash remuneration for service outside employer's trade or business is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_9",
+      "conditions": [
+        "is_excluded_remuneration(R)"
+      ],
+      "conclusion": "excluded_remuneration_amount(R)",
+      "constants": {},
+      "supporting_span": "any payment made by an employer to a survivor or the estate of a former employee after the calendar year in which such employee died",
+      "explanation": "Excluded remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_4",
+      "conditions": [
+        "is_excluded_remuneration(R)"
+      ],
+      "conclusion": "excluded_remuneration_amount(R)",
+      "constants": {},
+      "supporting_span": "such term shall not include",
+      "explanation": "Excluded remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_5",
+      "conditions": [
+        "is_excluded_remuneration(R)"
+      ],
+      "conclusion": "excluded_remuneration_amount(R)",
+      "constants": {},
+      "supporting_span": "on account of sickness or accident disability, or death",
+      "explanation": "Excluded remuneration exceeding $7,000 threshold is excluded from wages."
+    },
+    {
+      "rule_id": "section_3306_b_rule_8",
+      "conditions": [
+        "remuneration_paid_in_non_cash_medium(R)"
+      ],
+      "conclusion": "is_excluded_remuneration(R)",
+      "constants": {},
+      "supporting_span": "remuneration for agricultural labor paid in any medium other than cash",
+      "explanation": "Non-cash remuneration for agricultural labor is excluded from wages."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_1",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "is_excluded_remuneration(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_3",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "excluded_remuneration_amount(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_6",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "excluded_remuneration_amount(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_9",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "excluded_remuneration_amount(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_4",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "excluded_remuneration_amount(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "rule_id": "section_3306_b_rule_5",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "excluded_remuneration_amount(R)"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "stage": "variables",
+      "index": 11,
+      "supporting_span": "payment ... upon or after the termination of an employee's employment relationship",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "stage": "variables",
+      "index": 14,
+      "supporting_span": "payment ... to a survivor or the estate of a former employee after the calendar year in which such employee died",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "stage": "predicates",
+      "index": 2,
+      "supporting_span": "remuneration ... equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "stage": "rules",
+      "index": 0,
+      "supporting_span": "remuneration ... equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_b",
+      "stage": "rules",
+      "index": 7,
+      "supporting_span": "on account of sickness or accident disability, or death",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

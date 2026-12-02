@@ -1,0 +1,176 @@
+{
+  "unit_id": "section_2_b",
+  "predicates": [
+    {
+      "predicate_name": "is_married_at_close_of_year",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines marital status at the end of the taxable year",
+      "supporting_span": "§2(b)(1) - 'not married at the close of his taxable year'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_surviving_spouse",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if individual is a surviving spouse",
+      "supporting_span": "§2(b)(1) - 'is not a surviving spouse'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_qualifying_child",
+      "predicate_type": "relationship",
+      "arguments": ["qualifying_child"],
+      "description": "Maintains household for a qualifying child",
+      "supporting_span": "§2(b)(1)(A)(i)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_qualifying_child",
+      "predicate_type": "definition",
+      "arguments": [],
+      "description": "Determines if an individual is a qualifying child",
+      "supporting_span": "§2(b)(1)(A)(i)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_dependent",
+      "predicate_type": "relationship",
+      "arguments": ["dependent"],
+      "description": "Maintains household for a dependent",
+      "supporting_span": "§2(b)(1)(A)(ii)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_tax_deduction_eligible",
+      "predicate_type": "status",
+      "arguments": ["dependent"],
+      "description": "Determines if a dependent is tax-deductible",
+      "supporting_span": "§2(b)(1)(A)(ii)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_parent",
+      "predicate_type": "relationship",
+      "arguments": ["parent"],
+      "description": "Maintains household for a parent",
+      "supporting_span": "§2(b)(1)(B)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_non_resident_alien",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if individual is a nonresident alien",
+      "supporting_span": "§2(b)(3)(A)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_legally_separated",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if individual is legally separated",
+      "supporting_span": "§2(b)(2)(A)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_dependent_exclusion",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Determines if dependent qualifies for exclusion",
+      "supporting_span": "§2(b)(3)(B)",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "conditions": [
+        "is_legally_separated",
+        "is_not_married_at_close_of_year",
+        "is_not_surviving_spouse"
+      ],
+      "conclusion": "is_not_considered_married",
+      "constants": {
+        "supporting_span": "§2(b)(2)(A)"
+      },
+      "explanation": "Legally separated individuals are not considered married"
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "conditions": [
+        "is_non_resident_alien"
+      ],
+      "conclusion": "is_not_head_of_household",
+      "constants": {
+        "supporting_span": "§2(b)(3)(A)"
+      },
+      "explanation": "Nonresident aliens cannot be heads of household"
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "conditions": [
+        "is_married_at_close_of_year",
+        "is_not_surviving_spouse"
+      ],
+      "conclusion": "is_not_head_of_household",
+      "constants": {
+        "support,span": "§2(b)(1)"
+      },
+      "explanation": "Married individuals (not surviving spouses) are ineligible"
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "conditions": [
+        "maintains_household_for_qualifying_child",
+        "is_qualifying_child",
+        "is_not_married_at_close_of_year",
+        "is_not_surviving_spouse"
+      ],
+      "conclusion": "is_head_of_household",
+      "constants": {
+        "supporting_span": "§2(b)(1)(A)(i)"
+      },
+      "explanation": "Maintains household for qualifying child and meets marital status requirements"
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "conditions": [
+        "maintains_household_for_dependent",
+        "is_tax_deduction_eligible",
+        "is_not_married_at_close_of_year",
+        "is_not_surviving_spouse"
+      ],
+      "conclusion": "is_head_of_household",
+      "constants": {
+        "supporting_span": "§2(b)(1)(A)(ii)"
+      },
+      "explanation": "Maintains household for deductible dependent and meets marital status requirements"
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "conditions": [
+        "maintains_household_for_parent",
+        "is_tax_deduction_eligible",
+        "is_not_married_at_close_of_year",
+        "is_not_surviving_spouse"
+      ],
+      "conclusion": "is_head_of_household",
+      "constants": {
+        "supporting_span": "§2(b)(1)(B)"
+      },
+      "explanation": "Maintains household for parent and meets marital status requirements"
+    },
+    {
+      "rule_id": "section_2_b_rule_7",
+      "conditions": [
+        "is_dependent_exclusion"
+      ],
+      "conclusion": "is_not_head_of_household",
+      "constants": {
+        "supporting_span": "§2(b)(3)(B)"
+      },
+      "explanation": "Dependents qualifying under subsection (H) are excluded"
+    }
+  ]
+}

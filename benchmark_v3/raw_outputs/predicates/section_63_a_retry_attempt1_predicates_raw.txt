@@ -1,0 +1,10 @@
+{"unit_id": "section_63_a", "predicates": [{"predicate_name": "is_taxable_income_defined", "predicate_type": "definition", "arguments": ["TaxableIncome"], "description": "Taxable income is defined as gross income minus deductions allowed by this chapter (other than the standard deduction)", "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)", "constants": {}}, {"predicate_name": "taxable_income_amount", "predicate_type": "datatype", "arguments": ["TaxableIncome", "decimal"], "description": "Taxable income is a decimal value representing income after deductions", "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)", "constants": {}}, {"predicate_name": "taxable_income_calculated_from", "predicate_type": "relationship", "arguments": ["TaxableIncome", "GrossIncome", "Deductions"], "description": "Taxable income is calculated from gross income and deductions", "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

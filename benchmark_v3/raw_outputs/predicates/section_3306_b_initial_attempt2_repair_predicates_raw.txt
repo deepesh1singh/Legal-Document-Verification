@@ -1,0 +1,55 @@
+{
+
+
+    "excluded_from_wages": [
+        {
+            "exclusion": "Part of remuneration exceeding $7,000 in a calendar year",
+            "description": "After an employee has received $7,000 in remuneration (excluding amounts covered in subsequent paragraphs), any additional remuneration paid during the same calendar year is excluded from wages.",
+            "statute_reference": "§3306(b)(1)"
+        },
+        {
+            "exclusion": "Benefits related to sickness, accident disability, or death",
+            "description": "Payments made under employer-established plans for sickness, accident disability, or death are excluded from wages, including payments for insurance, annuities, or funds.",
+            "statute_reference": "§3306(b)(2)(A) and (C)"
+        },
+        {
+            "exclusion": "Remuneration for service outside the employer's trade or business",
+            "description": "Payments made in non-cash form for work not related to the employer's trade or business are excluded from wages.",
+            "statute_reference": "§3306(b)(7)"
+        },
+        {
+            "exclusion": "Payments upon termination due to death or disability retirement",
+            "description": "Payments made upon or after termination of employment due to death or disability retirement, under employer-established plans, are excluded unless they would have been paid regardless of termination.",
+            "statute_reference": "§3306(b)(10)"
+        },
+        {
+            "exclusion": "Agricultural labor remuneration in non-cash form",
+            "description": "Payments for agricultural labor made in non-cash form are excluded from wages.",
+            "statute_reference": "§3306(b)(11)"
+        },
+        {
+            "exclusion": "Payments to survivors or estates after the employee's death",
+            "description": "Payments made by an employer to a survivor or the estate of a deceased employee after the calendar year of death are excluded from wages.",
+            "statute_reference": "§3306(b)(15)"
+        }
+    ],
+    "included_in_wages": {
+        "general": "All remuneration for employment, including cash value of non-cash benefits, is included in wages unless specifically excluded by the statute.",
+        "examples": [
+            "Cash wages",
+            "Non-cash benefits (e.g., health insurance, retirement contributions) up to $7,000 in a calendar year",
+            "Benefits for sickness or accident disability that are not part of the excluded amounts",
+            "Payments for service within the employer's trade or business",
+            "Payments not tied to termination due to death or disability retirement",
+            "Agricultural labor remuneration in cash form"
+        ]
+    },
+    "key_terms": {
+        "wages": "All remuneration for employment, including non-cash benefits, except as specified.",
+        "remuneration": "Compensation for employment, including benefits.",
+        "calendar_year": "Used to determine the $7,000 threshold and timing of excluded payments.",
+        "plan_or_system": "Employer-established programs covering employees or their dependents.",
+        "dependents": "Spouse, children, or other individuals dependent on the employee."
+    },
+    "summary": "The term 'wages' under §3306(b) includes all employment remuneration, including non-cash benefits, except for specific exclusions such as amounts exceeding $7,000, benefits for sickness/disability/death, payments for non-employment-related services, termination-related payments, agricultural labor non-cash payments, and post-death payments to survivors or estates."
+}

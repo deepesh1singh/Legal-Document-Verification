@@ -1,0 +1,68 @@
+{
+  "source_file": "section68.pl",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section68_helper_1",
+      "conditions": [
+        "Amount is 300000"
+      ],
+      "conclusion": "amount(\"A\", Amount)",
+      "constants": {
+        "amount": "300000"
+      },
+      "supporting_span": "(1) In general For purposes of this section, the term \"applicable amount\" means-",
+      "span_source": "comment",
+      "predicate": "amount/2",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section68_helper_2",
+      "conditions": [
+        "Amount is 275000"
+      ],
+      "conclusion": "amount(\"B\", Amount)",
+      "constants": {
+        "amount": "275000"
+      },
+      "supporting_span": "(1) In general For purposes of this section, the term \"applicable amount\" means-",
+      "span_source": "same_predicate:amount",
+      "predicate": "amount/2",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section68_helper_3",
+      "conditions": [
+        "Amount is 250000"
+      ],
+      "conclusion": "amount(\"C\", Amount)",
+      "constants": {
+        "amount": "250000"
+      },
+      "supporting_span": "(1) In general For purposes of this section, the term \"applicable amount\" means-",
+      "span_source": "same_predicate:amount",
+      "predicate": "amount/2",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section68_helper_4",
+      "conditions": [
+        "amount(\"A\", Amount_A)",
+        "Amount is round(Amount_A rdiv 2)"
+      ],
+      "conclusion": "amount(\"D\", Amount)",
+      "constants": {
+        "divisor": "2",
+        "amount_A": "300000"
+      },
+      "supporting_span": "(1) In general For purposes of this section, the term \"applicable amount\" means-",
+      "span_source": "same_predicate:amount",
+      "predicate": "amount/2",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    }
+  ]
+}

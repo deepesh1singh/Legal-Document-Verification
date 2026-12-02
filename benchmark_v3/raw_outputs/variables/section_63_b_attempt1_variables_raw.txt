@@ -1,0 +1,10 @@
+{"unit_id": "section_63_b", "variables": [{"variable_name": "Individual", "description": "Person who does not elect to itemize deductions", "supporting_span": "In the case of an individual who does not elect to itemize his deductions for the taxable year"}, {"variable_name": "TaxableYear", "description": "Year for which taxable income is calculated", "supporting_span": "for the taxable year"}, {"variable_name": "AdjustedGrossIncome", "description": "Income after allowable deductions", "supporting_span": "adjusted gross income"}, {"variable_name": "StandardDeduction", "description": "Deduction amount for non-itemizers", "supporting_span": "the standard deduction"}, {"variable_name": "PersonalExemptions", "description": "Exemptions for personal deductions", "supporting_span": "the deduction for personal exemptions provided in section 151"}]  
+
+
+
+
+
+
+
+
+}

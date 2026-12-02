@@ -1,0 +1,119 @@
+{
+  "unit_id": "section_3301_full",
+  "section_id": "section_3301",
+  "unit_label": "3301",
+  "statute_text": "\u00a73301. Rate of tax\n\nThere is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
+  "variables": [
+    {
+      "variable_name": "Employer",
+      "description": "Entity required to pay excise tax",
+      "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax"
+    },
+    {
+      "variable_name": "CalendarYear",
+      "description": "Taxation period for excise tax",
+      "supporting_span": "for each calendar year"
+    },
+    {
+      "variable_name": "ExciseTaxRate",
+      "description": "Percentage rate for excise tax",
+      "supporting_span": "equal to 6 percent"
+    },
+    {
+      "variable_name": "Wages",
+      "description": "Compensation subject to excise tax",
+      "supporting_span": "total wages (as defined in section 3306(b)) paid by such employer during the calendar year"
+    },
+    {
+      "variable_name": "Employment",
+      "description": "Relationship subject to excise tax",
+      "supporting_span": "with respect to employment (as defined in section 3306(c))"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "excise_tax_imposed_on",
+      "predicate_type": "status",
+      "arguments": [
+        "Employer",
+        "CalendarYear"
+      ],
+      "description": "Employer is subject to excise tax in a calendar year",
+      "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax",
+      "constants": {}
+    },
+    {
+      "predicate_name": "excise_tax_rate",
+      "predicate_type": "datatype",
+      "arguments": [
+        "ExciseTaxRate"
+      ],
+      "description": "Excise tax rate is 6 percent",
+      "supporting_span": "equal to 6 percent",
+      "constants": {
+        "ExciseTaxRate": "6 percent"
+      }
+    },
+    {
+      "predicate_name": "wages_paid_by_employer",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Employer",
+        "Wages"
+      ],
+      "description": "Employer pays wages to employees during a calendar year",
+      "supporting_span": "total wages (as defined in section 3306(b)) paid by such employer during the calendar year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_subject_to_tax",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Employment"
+      ],
+      "description": "Employment is subject to excise tax",
+      "supporting_span": "with respect to employment (as defined in section 3306(c))",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3301_full_rule_1",
+      "conditions": [
+        "excise_tax_imposed_on(Employer, CalendarYear)"
+      ],
+      "conclusion": "excise_tax_rate(ExciseTaxRate)",
+      "constants": {
+        "ExciseTaxRate": "6 percent"
+      },
+      "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c))",
+      "explanation": ""
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_3301_full",
+      "rule_id": "section_3301_full_rule_1",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "CalendarYear",
+        "Employer"
+      ],
+      "rhs_args": [
+        "ExciseTaxRate"
+      ],
+      "rule": {
+        "rule_id": "section_3301_full_rule_1",
+        "conditions": [
+          "excise_tax_imposed_on(Employer, CalendarYear)"
+        ],
+        "conclusion": "excise_tax_rate(ExciseTaxRate)",
+        "constants": {
+          "ExciseTaxRate": "6 percent"
+        },
+        "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c))",
+        "explanation": ""
+      }
+    }
+  ]
+}

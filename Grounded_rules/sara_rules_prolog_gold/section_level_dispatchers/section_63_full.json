@@ -1,0 +1,25 @@
+{
+  "unit_id": "section_63_full",
+  "section_id": "section_63",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_63_full_rule_1",
+      "conditions": [
+        "(s63_b(Taxp, Taxy, Taxable_income_tmp, _) OR (NOT s63_b(Taxp, Taxy, _, _) AND s63_a(Taxp, Taxy, Taxable_income_tmp, _, _)))",
+        "Taxinc is max(Taxable_income_tmp, 0)"
+      ],
+      "conclusion": "s63(Taxp, Taxy, Taxinc)",
+      "constants": {
+        "minimum": "0"
+      },
+      "supporting_span": "§63. Taxable income defined",
+      "span_source": "comment",
+      "predicate": "s63/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    }
+  ]
+}

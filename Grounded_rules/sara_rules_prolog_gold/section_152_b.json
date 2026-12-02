@@ -1,0 +1,55 @@
+{
+  "unit_id": "section_152_b",
+  "section_id": "section_152",
+  "unit_label": "152(b)",
+  "statute_text": "§152. Dependent defined\n\n(b) Exceptions\n\nFor purposes of this section-\n\n(1) Dependents ineligible\n\nIf an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.\n\n(2) Married dependents\n\nAn individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_152_b_rule_1",
+      "conditions": [
+        "(s152_b_1(Taxp, _, Taxy) OR s152_b_2(Dependent, _, _, Taxy))"
+      ],
+      "conclusion": "s152_b(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(b) Exceptions For purposes of this section-",
+      "span_source": "comment",
+      "predicate": "s152_b/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_b_rule_2",
+      "conditions": [
+        "s152(Taxp, Otaxp, Taxy)"
+      ],
+      "conclusion": "s152_b_1(Taxp, Otaxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) Dependents ineligible If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "span_source": "comment",
+      "predicate": "s152_b_1/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_b_rule_3",
+      "conditions": [
+        "s7703(Dependent, Spouse, _, Taxy)",
+        "joint_return_(S21)",
+        "agent_(S21, Dependent)",
+        "agent_(S21, Spouse)",
+        "first_day_year(Taxy, First_day_year)",
+        "start_(S21, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "end_(S21, Last_day_year)"
+      ],
+      "conclusion": "s152_b_2(Dependent, S21, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(2) Married dependents An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "span_source": "comment",
+      "predicate": "s152_b_2/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    }
+  ]
+}

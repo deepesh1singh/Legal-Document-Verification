@@ -1,0 +1,3 @@
+{"unit_id": "section_68_f", "variables": [{"variable_name": "TaxableYear", "description": "A taxable year beginning after December 31, 2017, and before January 1, 2026", "supporting_span": "any taxable year beginning after December 31, 2017, and before January 1, 2026"}]  
+  
+}

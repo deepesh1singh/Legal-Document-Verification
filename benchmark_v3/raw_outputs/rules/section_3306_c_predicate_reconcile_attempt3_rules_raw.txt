@@ -1,0 +1,189 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "employment_excludes_agricultural_labor_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Agricultural labor unless specified in subsection (1)(A) and (1)(B)",
+      "supporting_span": "(1) agricultural labor unless-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_domestic_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Domestic service in private home, college club, or fraternity/sorority unless remuneration threshold met",
+      "supporting_span": "(2) domestic service... unless performed for a person who paid cash remuneration of $1,000 or more",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_family_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service by individual in employ of son, daughter, or spouse; or child under 21 in employ of parent",
+      "supporting_span": "(5)(A) service performed by individual in employ of his son, daughter, or spouse; (B) service performed by child under 21 in employ of his father or mother",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_us_government_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed in employ of United States Government",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_state_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed in employ of State or political subdivision",
+      "supporting_span": "(7) service performed in the employ of a State, or any political subdivision thereof",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_educational_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service by student or patient in employ of educational institution or hospital",
+      "supporting_span": "(10)(A) service performed in employ of school, college, or university by student or spouse of student; (B) service performed in employ of hospital by patient",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_foreign_government_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed in employ of foreign government (including consular officers)",
+      "supporting_span": "(11) service performed in the employ of a foreign government...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_student_nurse_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service as student nurse in employ of hospital or training school",
+      "supporting_span": "(13) service performed as a student nurse in the employ of a hospital or a nurses' training school...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_international_organization_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed in employ of international organization",
+      "supporting_span": "(16) service performed in the employ of an international organization",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_excludes_penal_institution_service",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed by individual in employ of penal institution",
+      "support,span": "(17) service performed by an individual in the employ of a penal institution",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "rule_1",
+      "conditions": [
+        "employment_outside_us(Employment, Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment, Employment)"
+      ],
+      "conclusion": "Employment is defined as service performed outside the United States by a citizen of the United States for an employer in the United States",
+      "constants": {},
+      "supporting_span": "Rule 1: employment_outside_us(Employment, Employment) and NOT employment_excludes_agricultural_labor(Employment, Employment)",
+      "explanation": "Defines employment for service performed outside the U.S. by U.S. citizens for U.S. employers"
+    },
+    {
+      "rule_id": "rule_2",
+      "conditions": [
+        "employment_inside_us(Employment, Employment)",
+        "NOT employment_excludes_domestic_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment is defined as service performed within the United States for an employer in the United States",
+      "constants": {},
+      "supporting_span": "Rule 2: employment_inside_us(Employment, Employment) and NOT employment_excludes_domestic_service(Employment, Employment)",
+      "explanation": "Defines employment for service performed within the U.S. for U.S. employers"
+    },
+    {
+      "rule_id": "rule_3",
+      "conditions": [
+        "NOT employment_excludes_family_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service by individual in employ of family members or child under 21 in employ of parent",
+      "constants": {},
+      "supporting_span": "Rule 3: NOT employment_excludes_family_service(Employment, Employment)",
+      "explanation": "Defines family-based employment exceptions"
+    },
+    {
+      "rule_id": "rule_4",
+      "conditions": [
+        "NOT employment_excludes_us_government_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service performed in employ of United States Government",
+      "constants": {},
+      "supporting_span": "Rule 4: NOT employment_excludes_us_government_service(Employment, Employment)",
+      "explanation": "Defines employment for service with U.S. government"
+    },
+    {
+      "rule_id": "rule_5",
+      "conditions": [
+        "NOT employment_excludes_state_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service performed in employ of State or political subdivision",
+      "constants": {},
+      "supporting_span": "Rule 5: NOT employment_excludes_state_service(Employment, Employment)",
+      "explanation": "Defines employment for service with state or local governments"
+    },
+    {
+      "rule_id": "rule_6",
+      "conditions": [
+        "NOT employment_excludes_educational_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service by student or patient in employ of educational institution or hospital",
+      "constants": {},
+      "supporting_span": "Rule 6: NOT employment_excludes_educational_service(Employment, Employment)",
+      "explanation": "Defines educational and healthcare employment exceptions"
+    },
+    {
+      "rule_id": "rule_7",
+      "conditions": [
+        "NOT employment_excludes_foreign_government_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service performed in employ of foreign government",
+      "constants": {},
+      "supporting_span": "Rule 7: NOT employment_excludes_foreign_government_service(Employment, Employment)",
+      "explanation": "Defines employment for service with foreign governments"
+    },
+    {
+      "rule_id": "rule_8",
+      "conditions": [
+        "NOT employment_excludes_student_nurse_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service as student nurse in employ of hospital or training school",
+      "constants": {},
+      "supporting_span": "Rule 8: NOT employment_excludes_student_nurse_service(Employment, Employment)",
+      "explanation": "Defines student nurse employment exceptions"
+    },
+    {
+      "rule_id": "rule_9",
+      "conditions": [
+        "NOT employment_excludes_international_organization_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service performed in employ of international organization",
+      "constants": {},
+      "supporting_span": "Rule 9: NOT employment_excludes_international_organization_service(Employment, Employment)",
+      "explanation": "Defines employment for service with international organizations"
+    },
+    {
+      "rule_id": "rule_10",
+      "conditions": [
+        "NOT employment_excludes_penal_institution_service(Employment, Employment)"
+      ],
+      "conclusion": "Employment includes service performed by individual in employ of penal institution",
+      "constants": {},
+      "supporting_span": "Rule 10: NOT employment_excludes_penal_institution_service(Employment, Employment)",
+      "explanation": "Defines employment for service with penal institutions"
+    }
+  ]
+}

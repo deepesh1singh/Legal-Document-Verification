@@ -1,0 +1,10 @@
+{"unit_id": "section_1_c", "variables": [{"variable_name": "Individual", "description": "A person subject to tax", "supporting_span": "every individual"}, {"variable_name": "MarriedIndividual", "description": "A person who is married", "supporting_span": "married individual"}, {"variable_name": "TaxableIncome", "description": "The income subject to tax", "supporting_span": "taxable income"}, {"variable_name": "SurvivingSpouse", "description": "A spouse who survived the deceased spouse", "supporting_span": "surviving spouse"}, {"variable_name": "HeadOfHousehold", "description": "A person who is the head of a household", "supporting_span": "head of a household"}, {"variable_name": "TaxRate15Percent", "description": "15% tax rate", "supporting_span": "15% of taxable income"}, {"variable_name": "TaxRate28Percent", "description": "28% tax rate", "supporting_span": "28% of the excess over $22,100"}, {"variable_name": "TaxRate31Percent", "description": "31% tax rate", "supporting_span": "31% of the excess over $53,500"}, {"variable_name": "TaxRate36Percent", "description": "36% tax rate", "supporting_span": "36% of the excess over $115,000"}, {"variable_name": "TaxRate396Percent", "description": "39.6% tax rate", "supporting_span": "39.6% of the excess over $250,000"}, {"variable_name": "TaxBracketThreshold1", "description": "First tax bracket threshold", "supporting_span": "$22,100"}, {"variable_name": "TaxBracketThreshold2", "description": "Second tax bracket threshold", "supporting_span": "$53,500"}, {"variable_name": "TaxBracketThreshold3", "description": "Third tax bracket threshold", "supporting_span": "$115,000"}, {"variable_name": "TaxBracketThreshold4", "description": "Fourth tax bracket threshold", "supporting_span": "$250,000"}, {"variable_name": "TaxableIncomeAmount", "description": "The actual amount of taxable income", "supporting_span": "taxable income is not over $22,100"}, {"variable_name": "TaxableIncomeExcess", "description": "The excess amount over a tax bracket threshold", "supporting_span": "the excess over $22,100"}]  
+
+
+
+
+
+
+
+
+}

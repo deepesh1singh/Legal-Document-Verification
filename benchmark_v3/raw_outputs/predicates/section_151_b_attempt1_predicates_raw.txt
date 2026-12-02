@@ -1,0 +1,10 @@
+{"unit_id": "section_151_b", "predicates": [{"predicate_name": "is_married_individual", "predicate_type": "status", "arguments": ["Taxpayer"], "description": "Taxpayer is married to a spouse.", "supporting_span": "if a joint return is not made by the taxpayer and his spouse", "constants": {}}, {"predicate_name": "has_no_gross_income", "predicate_type": "status", "arguments": ["Spouse"], "description": "Spouse has no gross income.", "supporting_span": "and if the spouse, for the calendar year in which the taxpayer's taxable year begins, has no gross income", "constants": {}}, {"predicate_name": "is_not_dependent_of_another", "predicate_type": "status", "arguments": ["Spouse"], "description": "Spouse is not a dependent of another taxpayer.", "supporting_span": "and if the spouse, for the calendar year in which the taxpayer's taxable year begins, has no gross income and is not the dependent of another taxpayer", "constants": {}}, {"predicate_name": "exemption_amount_for_taxpayer", "predicate_type": "datatype", "arguments": ["Taxpayer", "decimal"], "description": "Exemption amount for the taxpayer.", "supporting_span": "An exemption of the exemption amount for the taxpayer", "constants": {}}, {"predicate_name": "exemption_amount_for_spouse", "predicate_type": "datatype", "arguments": ["Spouse", "decimal"], "description": "Exemption amount for the spouse.", "supporting_span": "an additional exemption of the exemption amount for the spouse of the taxpayer", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

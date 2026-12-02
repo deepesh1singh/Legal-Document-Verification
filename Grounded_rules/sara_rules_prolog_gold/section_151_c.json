@@ -1,0 +1,36 @@
+{
+  "unit_id": "section_151_c",
+  "section_id": "section_151",
+  "unit_label": "151(c)",
+  "statute_text": "§151. Allowance of deductions for personal exemptions\n\n(c) Additional exemption for dependents\n\nAn exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_151_c_rule_1",
+      "conditions": [
+        "s152(S24, Taxp, Taxy)"
+      ],
+      "conclusion": "s151_c_applies(Taxp, S24, Taxy)",
+      "constants": {},
+      "supporting_span": "(c) Additional exemption for dependents An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.",
+      "span_source": "comment",
+      "predicate": "s151_c_applies/3",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_c_rule_2",
+      "conditions": [
+        "s151_c_applies(Taxp, S24, Taxy)",
+        "s151_d(Taxp, Ea, Taxy)"
+      ],
+      "conclusion": "s151_c(Taxp, S24, Ea, Taxy)",
+      "constants": {},
+      "supporting_span": "(c) Additional exemption for dependents An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.",
+      "span_source": "child_predicate:s151_c_applies",
+      "predicate": "s151_c/4",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"rule": {"rule_id": "section_1_a_rule_5", "conditions": ["taxable_income_amount(TaxableIncome, 250000)"], "conclusion": "tax_rate_396_percent(TaxRate396Percent)", "constants": {"threshold": "250000"}, "supporting_span": "39.6% of the excess over $250,000 if the taxable income is over $250,000"}, "new_predicates": []}

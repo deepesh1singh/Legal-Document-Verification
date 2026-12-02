@@ -1,0 +1,1 @@
+{"unit_id":"section_63_f","rules":[{"rule_id":"section_63_f_rule_1","conditions":["spouse_eligible_for_age_based_additional_amount(Taxpayer, AgedIndividual)"],"conclusion":"additional_amount_for_spouse_of_aged_individual(AgedIndividual, 600)"}]  }

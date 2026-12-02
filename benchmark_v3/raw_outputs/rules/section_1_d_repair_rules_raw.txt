@@ -1,0 +1,20 @@
+{
+
+
+  "unit_id": "section_1_d",
+  "rules": [
+    {
+      "rule_id": "section_1_d_rule_1",
+      "conditions": [
+        "is_married_individual_filing_separate_returns(MarriedIndividual)"
+      ],
+      "conclusion": "tax_amount_calculated_for_income(TaxAmount, decimal)",
+      "constants": {
+        "threshold": 18450,
+        "rate": 0.15
+      },
+      "supporting_span": "15% of taxable income if the taxable income is not over $18,450",
+      "explanation": "  "
+    }
+  ]
+}

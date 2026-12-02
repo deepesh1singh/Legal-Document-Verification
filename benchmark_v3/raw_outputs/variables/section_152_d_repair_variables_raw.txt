@@ -1,0 +1,160 @@
+{
+  "unit_id": "section_152_d",
+  "variables": [
+    {
+      "variable_name": "Taxpayer",
+      "description": "Individual for whom the taxable year is determined.",
+      "supporting_span": "For purposes of this section-"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year subject to tax determination.",
+      "supporting_span": "For purposes of this section-"
+    },
+    {
+      "variable_name": "QualifyingRelative",
+      "description": "Individual related to taxpayer meeting dependency criteria.",
+      "supporting_span": "The term \"qualifying relative\" means, with respect to any taxpayer for any taxable year, an individual-"
+    },
+    {
+      "variable_name": "Individual",
+      "description": "Person subject to dependency rules.",
+      "supporting_span": "The term \"qualifying relative\" means, with respect to any taxpayer for any taxable year, an individual-"
+    },
+    {
+      "variable_name": "CalendarYear",
+      "description": "Year used for income determination.",
+      "supporting_span": "who has no income for the calendar year in which such taxable year begins"
+    },
+    {
+      "variable_name": "QualifyingChild",
+      "description": "Child of taxpayer meeting dependency criteria.",
+      "supporting_span": "who is not a qualifying child of such taxpayer or of any other taxpayer for any taxable year beginning in the calendar year in which such taxable year begins"
+    },
+    {
+      "variable_name": "Relationship",
+      "description": "Family connection between taxpayer and individual.",
+      "supporting_span": "an individual bears a relationship to the taxpayer described in this paragraph if the individual is any of the following with respect to the taxpayer:"
+    },
+    {
+      "variable_name": "Child",
+      "description": "Biological or adopted offspring of taxpayer.",
+      "supporting_span": "A child or a descendant of a child."
+    },
+    {
+      "variable_name": "Descendant",
+      "description": "Offspring of a child of the taxpayer.",
+      "supporting_span": "A child or a descendant of a child."
+    },
+    {
+      "variable_name": "Stepbrother",
+      "description": "Brother of taxpayer's spouse.",
+      "supporting_span": "A brother, sister, stepbrother, or stepsister."
+    },
+    {
+      "variable_name": "Stepsister",
+      "description": "Sister of taxpayer's spouse.",
+      "supporting_span": "A brother, sister, stepbrother, or stepsister."
+    },
+    {
+      "variable_name": "Father",
+      "description": "Biological or adoptive parent of taxpayer.",
+      "supporting_span": "The father or mother, or an ancestor of either."
+    },
+    {
+      "variable_name": "Mother",
+      "description": "Biological or adoptive mother of taxpayer.",
+      "supporting_span": "The father or mother, or an ancestor of either."
+    },
+    {
+      "variable_name": "Ancestor",
+      "description": "Parent or grandparent of taxpayer's parent.",
+      "supporting_span": "The father or mother, or an ancestor of either."
+    },
+    {
+      "variable_name": "Stepfather",
+      "description": "Husband of taxpayer's mother.",
+      "supporting_span": "A stepfather or stepmother."
+    },
+    {
+      "variable_name": "Stepmother",
+      "description": "Wife of taxpayer's father.",
+      "supporting_span": "A stepfather or stepmother."
+    },
+    {
+      "variable_name": "Son",
+      "description": "Male child of taxpayer's sibling.",
+      "supporting_span": "A son or daughter of a brother or sister of the taxpayer."
+    },
+    {
+      "variable_name": "Daughter",
+      "description": "Female child of taxpayer's sibling.",
+      "supporting_span": "A son or daughter of a brother or sister of the taxpayer."
+    },
+    {
+      "variable_name": "Brother",
+      "description": "Male sibling of taxpayer's parent.",
+      "supporting_span": "A brother or sister of the father or mother of the taxpayer."
+    },
+    {
+      "variable_name": "Sister",
+      "description": "Female sibling of taxpayer's parent.",
+      "supporting_span": "A brother or sister of the father or mother of the taxpayer."
+    },
+    {
+      "variable_name": "SonInLaw",
+      "description": "Spouse of taxpayer's child.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "DaughterInLaw",
+      "description": "Spouse of taxpayer's daughter.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "FatherInLaw",
+      "description": "Father of taxpayer's spouse.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "MotherInLaw",
+      "description": "Mother of taxpayer's spouse.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "BrotherInLaw",
+      "description": "Sibling of taxpayer's spouse.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "SisterInLaw",
+      "description": "Sister of taxpayer's spouse.",
+      "supporting_span": "A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law."
+    },
+    {
+      "variable_name": "HouseholdMember",
+      "description": "Individual living in taxpayer's household.",
+      "supporting_span": "an individual (other than an individual who at any time during the taxable year was the spouse, determined without regard to section 7703, of the taxpayer) who, for the taxable year of the taxpayer, has the same principal place of abode as the taxpayer and is a member of the taxpayer's household."
+    },
+    {
+      "variable_name": "Spouse",
+      "description": "Married partner of taxpayer.",
+      "supporting_span": "an individual (other than an individual who at any time during the taxable year was the spouse, determined without regard to section 7703, of the taxpayer) who, for the taxable year of the taxpayer, has the same principal place of abode as the taxpayer and is a member of the taxpayer's household."
+    },
+    {
+      "variable_name": "PrincipalPlaceOfAbode",
+      "description": "Primary residence location.",
+      "supporting_span": "has the same principal place of abode as the taxpayer"
+    },
+    {
+      "variable_name": "TaxpayerHousehold",
+      "description": "Taxpayer's household composition.",
+      "supporting_span": "is a member of the taxpayer's household."
+    },
+    {
+      "variable_name": "TaxableYearOfTaxpayer",
+      "description": "Tax year for which the taxpayer is responsible.",
+      "supporting_span": "for the taxable year of the taxpayer"
+    }
+  ]
+}

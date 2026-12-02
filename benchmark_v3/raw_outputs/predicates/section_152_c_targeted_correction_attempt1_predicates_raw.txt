@@ -1,0 +1,12 @@
+{"unit_id": "section_152_c", "predicates": [{"predicate_name": "is_qualifying_child", "predicate_type": "definition", "arguments": ["QualifyingChild"], "description": "Definition of a qualifying child under section 152(c).", "supporting_span": "The term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-", "constants": {}}, {"predicate_name": "has_same_principal_place_of_abode", "predicate_type": "status", "arguments": ["QualifyingChild", "Taxpayer"], "description": "Qualifying child shares principal place of abode with taxpayer for more than one-half of the taxable year.", "supporting_span": "who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,", "constants": {}}, {"predicate_name": "meets_age_requirements", "predicate_type": "status", "arguments": ["QualifyingChild", "Taxpayer"], "description": "Qualifying child meets age requirements for dependent status.", "supporting_span": "who meets the age requirements of paragraph (3), and", "constants": {}}, {"predicate_name": "has_not_filed_joint_return", "predicate_type": "status", "arguments": ["QualifyingChild", "Spouse"], "description": "Qualifying child has not filed joint return with spouse for taxable year.", "supporting_span": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.", "constants": {}}]  
+
+
+
+
+
+
+
+
+
+
+}

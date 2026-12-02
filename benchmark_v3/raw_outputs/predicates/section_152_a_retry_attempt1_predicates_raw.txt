@@ -1,0 +1,10 @@
+{"unit_id": "section_152_a", "predicates": [{"predicate_name": "is_dependent", "predicate_type": "status", "arguments": ["Dependent"], "description": "Individual qualifies as a dependent under the statute", "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative.", "constants": {}}, {"predicate_name": "dependent_defined_by_section", "predicate_type": "definition", "arguments": ["Dependent", "string"], "description": "Dependent is defined by section 152(a)", "supporting_span": "For purposes of this subtitle, the term \"dependent\" means-", "constants": {"section": "152(a)"}}, {"predicate_name": "dependent_type", "predicate_type": "relationship", "arguments": ["Dependent", "string"], "description": "Dependent is classified as a qualifying child or relative", "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative.", "constants": {"type": "qualifying child or relative"}}]  
+
+
+
+
+
+
+
+
+}

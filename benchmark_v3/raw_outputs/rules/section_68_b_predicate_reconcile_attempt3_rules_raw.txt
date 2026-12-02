@@ -1,0 +1,100 @@
+{
+  "unit_id": "section_68_b",
+  "predicates": [
+    {
+      "predicate_name": "is_head_of_household",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold"
+      ],
+      "description": "A taxpayer who is a head of household as defined in section 2(b)",
+      "supporting_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_joint_return",
+      "predicate_type": "status",
+      "arguments": [
+        "JointReturn"
+      ],
+      "description": "A tax return filed jointly by a married couple",
+      "supporting_span": "(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),",
+      "constants": {}
+    },
+    {
+      "predicate_name": "applicable_amount_for_taxpayer",
+      "predicate_type": "definition",
+      "arguments": [
+        "ApplicableAmount",
+        "decimal"
+      ],
+      "description": "The maximum deductible amount under section 68(b)(1)",
+      "supporting_span": "For purposes of this section, the term \"applicable amount\" means-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_married_individual_filing_separate_return",
+      "predicate_type": "status",
+      "arguments": [
+        "SeparateReturn"
+      ],
+      "description": "A married individual filing a separate return",
+      "supporting_span": "(D) 1/2 the amount applicable under subparagraph (A) in the case of a married individual filing a separate return.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_68_b_rule_1",
+      "conditions": [
+        "is_joint_return(JointReturn)",
+        "NOT is_married_individual_filing_separate_return(SeparateReturn)"
+      ],
+      "conclusion": "applicable_amount_for_taxpayer(ApplicableAmount, 300000)",
+      "constants": {
+        "threshold": 300000
+      },
+      "supporting_span": "(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),",
+      "explanation": "Joint return taxpayers have an applicable amount of $300,000."
+    },
+    {
+      "rule_id": "section_68_b_rule_2",
+      "conditions": [
+        "is_head_of_household(HeadOfHousehold)",
+        "NOT is_married_individual_filing_separate_return(SeparateReturn)"
+      ],
+      "conclusion": "applicable_amount_for_taxpayer(ApplicableAmount, 275000)",
+      "constants": {
+        "threshold": 275000
+      },
+      "supporting_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),",
+      "explanation": "Head of household taxpayers have an applicable amount of $275,000."
+    },
+    {
+      "rule_id": "section_68_b_rule_3",
+      "conditions": [
+        "NOT is_joint_return(JointReturn)",
+        "NOT is_head_of_household(HeadOfHousehold)",
+        "NOT is_married_individual_filing_separate_return(SeparateReturn)"
+      ],
+      "conclusion": "applicable_amount_for_taxpayer(ApplicableAmount, 250000)",
+      "constants": {
+        "threshold": 250000
+      },
+      "supporting_span": "(C) $250,000 in the case of an individual who is not married and who is not a surviving spouse or head of household,",
+      "explanation": "Unmarried individuals without a surviving spouse or head of household status have an applicable amount of $250,000."
+    },
+    {
+      "rule_id": "section_68_b_rule_4",
+      "conditions": [
+        "is_married_individual_filing_separate_return(SeparateReturn)"
+      ],
+      "conclusion": "applicable_amount_for_taxpayer(ApplicableAmount, 150000)",
+      "constants": {
+        "threshold": 150000
+      },
+      "supporting_span": "(D) 1/2 the amount applicable under subparagraph (A) in the case of a married individual filing a separate return.",
+      "explanation": "Married individuals filing separate returns have an applicable amount of half the joint return threshold."
+    }
+  ]
+}

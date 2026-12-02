@@ -1,0 +1,120 @@
+{
+  "unit_id": "section_7703_a",
+  "section_id": "section_7703",
+  "unit_label": "7703(a)",
+  "statute_text": "\u00a77703. Determination of marital status\n\n(a) General rule\n\n(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and\n\n(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married.",
+  "variables": [
+    {
+      "variable_name": "TaxableYear",
+      "description": "The taxable year of an individual.",
+      "supporting_span": "the close of his taxable year"
+    },
+    {
+      "variable_name": "SpouseDeathTime",
+      "description": "The time of the spouse's death during the taxable year.",
+      "supporting_span": "as of the time of such death"
+    },
+    {
+      "variable_name": "LegalSeparationDecree",
+      "description": "A decree of divorce or separate maintenance under which an individual is legally separated.",
+      "supporting_span": "legally separated from his spouse under a decree of divorce or of separate maintenance"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_married_as_of_taxable_year",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual",
+        "TaxableYear"
+      ],
+      "description": "An individual's marital status as of the close of their taxable year.",
+      "supporting_span": "(1) the determination of whether an individual is married shall be made as of the close of his taxable year",
+      "constants": {
+        "date": "date"
+      }
+    },
+    {
+      "predicate_name": "is_married_as_of_spouse_death",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual",
+        "SpouseDeathTime"
+      ],
+      "description": "An individual's marital status as of the time of their spouse's death during the taxable year.",
+      "supporting_span": "(1) if his spouse dies during his taxable year such determination shall be made as of the time of such death",
+      "constants": {
+        "date": "date"
+      }
+    },
+    {
+      "predicate_name": "is_legally_separated",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual",
+        "LegalSeparationDecree"
+      ],
+      "description": "An individual is legally separated from their spouse under a divorce or separate maintenance decree.",
+      "supporting_span": "(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+      "constants": {
+        "date": "date"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_7703_rule_1",
+      "conditions": [
+        "NOT is_legally_separated(I, D)"
+      ],
+      "conclusion": "is_married_as_of_taxable_year(I, Y)",
+      "constants": {},
+      "supporting_span": "(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and",
+      "explanation": "An individual is considered married as of the close of their taxable year unless they are legally separated under a divorce decree."
+    },
+    {
+      "rule_id": "section_7703_rule_2",
+      "conditions": [
+        "is_married_as_of_spouse_death(I, T)"
+      ],
+      "conclusion": "is_married_as_of_taxable_year(I, Y)",
+      "constants": {},
+      "supporting_span": "except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and",
+      "explanation": "If a spouse dies during the taxable year, the marital status is determined as of the time of death."
+    },
+    {
+      "rule_id": "section_7703_rule_3",
+      "conditions": [
+        "is_legally_separated(I, D)"
+      ],
+      "conclusion": "NOT is_married_as_of_taxable_year(I, Y)",
+      "constants": {},
+      "supporting_span": "(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+      "explanation": "An individual legally separated under a divorce decree is not considered married as of the close of their taxable year."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_7703_a",
+      "issue": "No definition/datatype (outcome-shaped) predicate in the approved set",
+      "issue_type": "no_outcome_predicate",
+      "predicate_types_present": [
+        "status"
+      ]
+    },
+    {
+      "unit_id": "section_7703_a",
+      "rule_id": "section_7703_rule_2",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "is_married_as_of_taxable_year(I, Y)"
+    },
+    {
+      "unit_id": "section_7703_a",
+      "stage": "predicates",
+      "index": 1,
+      "supporting_span": "(1) if his spouse dies during his taxable year such determination shall be made as of the time of such death",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_1_d", "predicates": [{"predicate_name": "taxable_income_of_married_individual", "predicate_type": "relationship", "arguments": ["MarriedIndividual", "TaxableIncome"], "description": "Married individual's taxable income", "supporting_span": "taxable income of every married individual", "constants": {}}, {"predicate_name": "tax_imposed_on_married_individual", "predicate_type": "status", "arguments": ["MarriedIndividual", "TaxAmount"], "description": "Tax imposed on married individual", "supporting_span": "a tax determined in accordance with the following", "constants": {}}, {"predicate_name": "taxable_income_threshold_for_bracket", "predicate_type": "exception", "arguments": ["TaxableIncomeThreshold", "TaxRateBracket"], "description": "Taxable income threshold for tax rate bracket", "supporting_span": "not over $18,450", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

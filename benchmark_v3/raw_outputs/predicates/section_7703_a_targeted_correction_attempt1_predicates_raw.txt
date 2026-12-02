@@ -1,0 +1,10 @@
+{"unit_id": "section_7703_a", "predicates": [{"predicate_name": "is_married_determined_at_taxable_year_close", "predicate_type": "status", "arguments": ["TaxableYear"], "description": "Marital status is determined at the close of the taxable year.", "supporting_span": "the determination of whether an individual is married shall be made as of the close of his taxable year", "constants": {}}, {"predicate_name": "is_married_determined_at_spouse_death_time", "predicate_type": "status", "arguments": ["SpouseDeathTime"], "description": "Marital status is determined at the time of the spouse's death during the taxable year.", "supporting_span": "except that if his spouse dies during his taxable year such determination shall be made as of the time of such death", "constants": {}}, {"predicate_name": "is_legally_separated_under_decree", "predicate_type": "status", "arguments": ["LegalSeparationDecree"], "description": "An individual is legally separated under a decree of divorce or separate maintenance.", "supporting_span": "an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

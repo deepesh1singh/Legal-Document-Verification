@@ -1,0 +1,77 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "is_employment_defined_as_service",
+      "predicate_type": "definition",
+      "arguments": ["Employment"],
+      "description": "The term 'employment' is defined as any service, of whatever nature.",
+      "supporting_span": "the term \"employment\" means any service, of whatever nature",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_employment_within_us",
+      "predicate_type": "condition",
+      "arguments": ["Employment"],
+      "description": "Employment performed by an employee within the United States.",
+      "supporting_span": "performed by an employee for the person employing him, irrespective of the citizenship or residence of either, within the United States",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_employment_abroad_by_citizen",
+      "predicate_type": "condition",
+      "arguments": ["Employment"],
+      "description": "Employment performed outside the United States by a U.S. citizen for an American employer.",
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_agricultural_labor_excluded",
+      "predicate_type": "exception",
+      "arguments": ["AgriculturalLabor"],
+      "description": "Agricultural labor is excluded from the definition of employment unless specific conditions are met.",
+      "supporting_span": "agricultural labor unless-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_cash_remuneration_paid",
+      "predicate_type": "condition",
+      "arguments": ["CashRemuneration"],
+      "description": "Employer paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor.",
+      "supporting_span": "paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_employment_days_met",
+      "predicate_type": "condition",
+      "arguments": ["EmploymentDays"],
+      "description": "Employer provided 10 days of employment in different weeks.",
+      "supporting_span": "10 days of employment in different weeks",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_alien_agricultural_labor_excluded",
+      "predicate_type": "exception",
+      "arguments": ["AlienAgriculturalLabor"],
+      "description": "Agricultural labor by aliens is excluded unless specific statutory provisions apply.",
+      "supporting_span": "AlienAgriculturalLabor",
+      "constants": {}
+    },
+    {
+      "predicate,": "is_domestic_service_excluded",
+      "predicate_type": "exception",
+      "arguments": ["DomesticService"],
+      "description": "Domestic service is excluded from the definition of employment unless specific conditions are met.",
+      "supporting_span": "domestic service unless paid $1,000",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_student_nurse_employed",
+      "predicate_type": "condition",
+      "arguments": ["StudentNurse"],
+      "description": "Service performed by a student enrolled in an agricultural labor training program.",
+      "supporting_span": "student enrolled in an agricultural labor training program",
+      "constants": {}
+    }
+  ]
+}

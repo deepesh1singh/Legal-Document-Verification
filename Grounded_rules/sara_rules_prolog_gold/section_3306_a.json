@@ -1,0 +1,268 @@
+{
+  "unit_id": "section_3306_a",
+  "section_id": "section_3306",
+  "unit_label": "3306(a)",
+  "statute_text": "§3306. Definitions\n\n(a) Employer\n\n(1) In general\n\nThe term \"employer\" means, with respect to any calendar year, any person who-\n\n(A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or\n\n(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least one individual in employment for some portion of the day.\n\nFor purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3).\n\n(2) Agricultural labor\n\nIn the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who-\n\n(A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or\n\n(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least 5 individuals in employment in agricultural labor for some portion of the day.\n\n(3) Domestic service\n\nIn the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term \"employer\" means, with respect to any calendar year, any person who during the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.\n\n(4) Special rule\n\nA person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_3306_a_rule_1",
+      "conditions": [
+        "(s3306_a_1(Employer, Caly) OR s3306_a_2(Employer, Caly) OR s3306_a_3(Employer, _, _, Caly))"
+      ],
+      "conclusion": "s3306_a(Employer, Caly)",
+      "constants": {},
+      "supporting_span": "§3306. Definitions (a) Employer",
+      "span_source": "comment",
+      "predicate": "s3306_a/2",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_2",
+      "conditions": [
+        "(s3306_a_1_A(Employer, Caly, _) OR s3306_a_1_B(Employer, _, _, Caly))"
+      ],
+      "conclusion": "s3306_a_1(Employer, Caly)",
+      "constants": {},
+      "supporting_span": "(1) In general The term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "comment",
+      "predicate": "s3306_a_1/2",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_3",
+      "conditions": [
+        "s3306_b(Wages, Remuneration, Service, Person, _, _, _, _)",
+        "start_(Remuneration, Time)",
+        "last_day_year(Year, Last_day_year)",
+        "is_before(Time, Last_day_year)",
+        "first_day_year(Year, First_day_year)",
+        "is_before(First_day_year, Time)",
+        "NOT purpose_(Service, \"agricultural labor\")",
+        "NOT purpose_(Service, \"domestic service\")"
+      ],
+      "conclusion": "s3306_a_1_is_wages(Person, Year, Remuneration, Wages)",
+      "constants": {},
+      "supporting_span": "(A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "span_source": "comment",
+      "predicate": "s3306_a_1_is_wages/4",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_4",
+      "conditions": [
+        "findall(Amount, (s3306_a_1_is_wages(Employee, Caly, Remuneration, Amount) OR (Pyear is Caly - 1 AND s3306_a_1_is_wages(Employee, Pyear, Remuneration, Amount))), Wages_list)",
+        "sum_list(Wages_list, Wages)",
+        "Wages >= 1500"
+      ],
+      "conclusion": "s3306_a_1_A(Employee, Caly, Wages)",
+      "constants": {
+        "threshold": "1500"
+      },
+      "supporting_span": "(1) In general The term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "parent_predicate:s3306_a_1",
+      "predicate": "s3306_a_1_A/3",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_5",
+      "conditions": [
+        "s3306_c(Service, Person, Employee, Day, _)",
+        "NOT purpose_(Service, \"agricultural labor\")",
+        "NOT purpose_(Service, \"domestic service\")",
+        "NOT type_(Service, \"agricultural labor\")",
+        "NOT type_(Service, \"domestic service\")"
+      ],
+      "conclusion": "s3306_a_1_is_day_of_employment(Person, Employee, Day)",
+      "constants": {},
+      "supporting_span": "(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least one individual in employment for some portion of the day.",
+      "span_source": "comment",
+      "predicate": "s3306_a_1_is_day_of_employment/3",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_6",
+      "conditions": [
+        "last_day_year(Caly, Last_day_year)",
+        "Year1 is Caly - 1",
+        "first_day_year(Year1, First_day_year1)",
+        "findall((Stamp, Day, Individual), (s3306_a_1_is_day_of_employment(Employer, Individual, Day) AND is_before(First_day_year1, Day) AND is_before(Day, Last_day_year) AND day_to_stamp(Day, Stamp)), Stamp_day_individual)",
+        "findall(Stamp, member((Stamp, _, _), Stamp_day_individual), Emp_days)",
+        "list_to_set(Emp_days, Emp_days_set)",
+        "length(Emp_days_set, Num_days)",
+        "Num_days >= 10",
+        "findall(Week, (member(Stamp, Emp_days) AND format_time(atom(Week), \"%W\", Stamp)), Weeks)",
+        "list_to_set(Weeks, Weeks_set)",
+        "length(Weeks_set, Num_weeks)",
+        "Num_weeks >= 10",
+        "findall(Day, member((_, Day, _), Stamp_day_individual), Workday)",
+        "findall(Individual, member((_, _, Individual), Stamp_day_individual), Employee)"
+      ],
+      "conclusion": "s3306_a_1_B(Employer, Workday, Employee, Caly)",
+      "constants": {
+        "threshold": "10"
+      },
+      "supporting_span": "(1) In general The term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "parent_predicate:s3306_a_1",
+      "predicate": "s3306_a_1_B/4",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_7",
+      "conditions": [
+        "(s3306_a_2_A(Employer, Caly, _, _) OR s3306_a_2_B(Employer, _, _, _, _, Caly))"
+      ],
+      "conclusion": "s3306_a_2(Employer, Caly)",
+      "constants": {},
+      "supporting_span": "For purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3). (2) Agricultural labor In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "comment",
+      "predicate": "s3306_a_2/2",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_8",
+      "conditions": [
+        "s3306_b(Wages, Remuneration, Service, Person, _, _, _, _)",
+        "start_(Remuneration, Time)",
+        "last_day_year(Year, Last_day_year)",
+        "is_before(Time, Last_day_year)",
+        "first_day_year(Year, First_day_year)",
+        "is_before(First_day_year, Time)",
+        "purpose_(Service, \"agricultural labor\")"
+      ],
+      "conclusion": "s3306_a_2_is_wages(Person, Year, Remuneration, Wages, Service)",
+      "constants": {},
+      "supporting_span": "(A) during any calendar quarter in the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "span_source": "comment",
+      "predicate": "s3306_a_2_is_wages/5",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_9",
+      "conditions": [
+        "findall((Amount, Service_), (s3306_a_2_is_wages(Employer, Caly, Epay, Amount, Service_) OR (Pyear is Caly - 1 AND s3306_a_2_is_wages(Employer, Pyear, Epay, Amount, Service_))), Amount_service)",
+        "findall(Amount, member((Amount, _), Amount_service), Wageslist)",
+        "findall(Service_, member((_, Service_), Amount_service), Service)",
+        "sum_list(Wageslist, Wages)",
+        "Wages >= 20000"
+      ],
+      "conclusion": "s3306_a_2_A(Employer, Caly, Wages, Service)",
+      "constants": {
+        "threshold": "20000"
+      },
+      "supporting_span": "For purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3). (2) Agricultural labor In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "parent_predicate:s3306_a_2",
+      "predicate": "s3306_a_2_A/4",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_10",
+      "conditions": [
+        "findall((Employee, Service), (s3306_c(Service, Person, Employee, Day, _) AND (purpose_(Service, \"agricultural labor\") OR type_(Service, \"agricultural labor\"))), Employee_x_service)",
+        "findall(Employee, member((Employee, _), Employee_x_service), Employees)",
+        "findall(Labor, member((_, Labor), Employee_x_service), Agricultural_labor)",
+        "list_to_set(Employees, Individuals)",
+        "length(Individuals, Num_employees)",
+        "Num_employees >= 5"
+      ],
+      "conclusion": "s3306_a_2_is_day_of_employment(Person, Individuals, Agricultural_labor, Day)",
+      "constants": {
+        "threshold": "5"
+      },
+      "supporting_span": "(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least 5 individuals in employment in agricultural labor for some portion of the day.",
+      "span_source": "comment",
+      "predicate": "s3306_a_2_is_day_of_employment/4",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_11",
+      "conditions": [
+        "last_day_year(Caly, Last_day_year)",
+        "Year1 is Caly - 1",
+        "first_day_year(Year1, First_day_year1)",
+        "findall((Stamp, Day, Employees, Labor), (s3306_c(_, Employer, _, Day, _) AND s3306_a_2_is_day_of_employment(Employer, Employees, Labor, Day) AND is_before(First_day_year1, Day) AND is_before(Day, Last_day_year) AND day_to_stamp(Day, Stamp)), Stamp_day_employees_labor)",
+        "findall(Stamp, member((Stamp, _, _, _), Stamp_day_employees_labor), Stamp_list)",
+        "list_to_set(Stamp_list, Days_stamp)",
+        "length(Days_stamp, Num_days)",
+        "Num_days >= 10",
+        "findall(Week, (member(Stamp, Stamp_list) AND format_time(atom(Week), \"%W\", Stamp)), Weeks)",
+        "list_to_set(Weeks, S33)",
+        "length(S33, Num_weeks)",
+        "Num_weeks >= 10",
+        "findall(Employees, member((_, _, Employees, _), Stamp_day_employees_labor), Employee)",
+        "findall(Labor, member((_, _, _, Labor), Stamp_day_employees_labor), Service)",
+        "findall(Day, member((_, Day, _, _), Stamp_day_employees_labor), Days_list)",
+        "list_to_set(Days_list, Workday)"
+      ],
+      "conclusion": "s3306_a_2_B(Employer, Workday, Service, Employee, S33, Caly)",
+      "constants": {
+        "threshold": "10"
+      },
+      "supporting_span": "For purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3). (2) Agricultural labor In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who-",
+      "span_source": "parent_predicate:s3306_a_2",
+      "predicate": "s3306_a_2_B/6",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_12",
+      "conditions": [
+        "s3306_b(Wages, Remuneration, Service, Person, _, _, _, _)",
+        "start_(Remuneration, Time)",
+        "last_day_year(Year, Last_day_year)",
+        "is_before(Time, Last_day_year)",
+        "first_day_year(Year, First_day_year)",
+        "is_before(First_day_year, Time)",
+        "(NOT means_(Remuneration, _) OR means_(Remuneration, \"cash\"))",
+        "purpose_(Service, \"domestic service\")"
+      ],
+      "conclusion": "s3306_a_3_is_wages(Person, Year, Remuneration, Service, Wages)",
+      "constants": {},
+      "supporting_span": "(3) Domestic service In the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term \"employer\" means, with respect to any calendar year, any person who during any calendar quarter in the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.",
+      "span_source": "comment",
+      "predicate": "s3306_a_3_is_wages/5",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_13",
+      "conditions": [
+        "findall((Amount, Service_), (s3306_a_3_is_wages(Employer, Caly, Epay, Service_, Amount) OR (Pyear is Caly - 1 AND s3306_a_3_is_wages(Employer, Pyear, Epay, Service_, Amount))), Amount_service)",
+        "findall(Amount, member((Amount, _), Amount_service), Wages_list)",
+        "findall(Service_, member((_, Service_), Amount_service), Service)",
+        "sum_list(Wages_list, Wages)",
+        "Wages >= 1000"
+      ],
+      "conclusion": "s3306_a_3(Employer, Service, Wages, Caly)",
+      "constants": {
+        "threshold": "1000"
+      },
+      "supporting_span": "(3) Domestic service In the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term \"employer\" means, with respect to any calendar year, any person who during any calendar quarter in the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.",
+      "span_source": "child_predicate:s3306_a_3_is_wages",
+      "predicate": "s3306_a_3/4",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_a_rule_14",
+      "conditions": [],
+      "conclusion": "s3306_a_4()",
+      "constants": {},
+      "supporting_span": "(4) Special rule A person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.",
+      "span_source": "comment",
+      "predicate": "s3306_a_4/0",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    }
+  ]
+}

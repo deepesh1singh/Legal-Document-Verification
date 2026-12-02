@@ -1,0 +1,22 @@
+{
+  "unit_id": "section_1_full",
+  "section_id": "section_1",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_1_full_rule_1",
+      "conditions": [
+        "(s1_a(Taxp, Taxy, Taxinc, Tax) OR s1_b(Taxp, Taxy, Taxinc, Tax) OR s1_c(Taxp, Taxy, Taxinc, Tax) OR s1_d(Taxp, _, Taxy, Taxinc, Tax))"
+      ],
+      "conclusion": "s1(Taxp, Taxy, Taxinc, Tax)",
+      "constants": {},
+      "supporting_span": "§1. Tax imposed",
+      "span_source": "comment",
+      "predicate": "s1/4",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    }
+  ]
+}

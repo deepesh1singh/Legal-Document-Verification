@@ -1,0 +1,137 @@
+{
+  "unit_id": "section_2_b",
+  "predicates": [
+    {
+      "predicate_name": "is_head_of_household",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "An individual qualifies as a head of household under §2(b).",
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse, and either (A) or (B).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_married",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "An individual is married at the close of the taxable year.",
+      "supporting_span": "A taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_not_married",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "An individual is not married at the close of the taxable year.",
+      "supporting_span": "A taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_legally_separated",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "An individual is legally separated from their spouse under a divorce decree.",
+      "supporting_span": "An individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_qualifying_child",
+      "predicate_type": "relationship",
+      "arguments": ["I", "C"],
+      "description": "An individual maintains a household for a qualifying child.",
+      "supporting_span": "If the taxpayer maintains a household for a qualifying child, they meet condition (A)(i).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_dependent",
+      "predicate_type": "relationship",
+      "arguments": ["I", "D"],
+      "description": "An individual maintains a household for a dependent.",
+      "supporting_span": "If the taxpayer maintains a household for a dependent, they meet condition (A)(ii).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_parent",
+      "predicate_type": "relationship",
+      "arguments": ["I", "P"],
+      "description": "An individual maintains a household for a parent.",
+      "supporting_span": "If the taxpayer maintains a household for a parent, they meet condition (B).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_non_resident_alien",
+      "predicate_type": "status",
+      "arguments": ["S"],
+      "description": "A spouse is a nonresident alien.",
+      "supporting_span": "A taxpayer is considered not married if their spouse is a nonresident alien.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_eligible_for_deduction",
+      "predicate_type": "status",
+      "arguments": ["D"],
+      "description": "A dependent is eligible for a deduction under §151.",
+      "supporting_span": "A dependent must be eligible for a deduction to qualify under (A)(ii).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_dependent_exclusion_applied",
+      "predicate_type": "status",
+      "arguments": ["D"],
+      "description": "A dependent would not qualify without the dependent exclusion.",
+      "supporting_span": "A dependent who would not qualify without the exclusion disqualifies the head of household status.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "description": "Legal separation implies not married.",
+      "conditions": [
+        "is_legally_separated(I)"
+      ],
+      "conclusion": "is_not_married(I)"
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "description": "Nonresident alien spouse implies not married.",
+      "conditions": [
+        "is_non_resident_alien(S)"
+      ],
+      "conclusion": "is_not_married(I)"
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "description": "Spouse death implies married.",
+      "conditions": [
+        "spouse_died(S)"
+      ],
+      "conclusion": "is_married(I)"
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "description": "Nonresident alien disqualifies head of household.",
+      "conditions": [
+        "is_non_resident_alien(S)"
+      ],
+      "conclusion": "not is_head_of_household(I)"
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "description": "Dependent exclusion disqualifies head of household.",
+      "conditions": [
+        "is_dependent_exclusion_applied(D)"
+      ],
+      "conclusion": "not is_head_of_household(I)"
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "description": "Main head of household qualification.",
+      "conditions": [
+        "is_not_married(I)",
+        "not is_surviving_spouse(I)",
+        "maintains_household_for_qualifying_child(I, C) or maintains_household_for_dependent(I, D) or maintains_household_for_parent(I, P)"
+      ],
+      "conclusion": "is_head_of_household(I)"
+    }
+  ]
+}

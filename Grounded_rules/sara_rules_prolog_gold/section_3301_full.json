@@ -1,0 +1,28 @@
+{
+  "unit_id": "section_3301_full",
+  "section_id": "section_3301",
+  "unit_label": "3301",
+  "statute_text": "§3301. Rate of tax\n\nThere is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_3301_full_rule_1",
+      "conditions": [
+        "first_day_year(Caly, First_day_year)",
+        "last_day_year(Caly, Last_day_year)",
+        "s3306_a(Employer, Caly)",
+        "total_wages_employer(Employer, Wages, Employee, Employment, First_day_year, Last_day_year)",
+        "Tax is round(0.06 * Wages)"
+      ],
+      "conclusion": "s3301(Employer, Caly, Wages, Employee, Employment, Tax)",
+      "constants": {
+        "rate": "0.06"
+      },
+      "supporting_span": "§3301. Rate of tax There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
+      "span_source": "comment",
+      "predicate": "s3301/6",
+      "source": "prolog_gold",
+      "source_file": "section3301.pl"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "unit_id": "section_63_d",
+  "section_id": "section_63",
+  "unit_label": "63(d)",
+  "statute_text": "\u00a763. Taxable income defined\n\n(d) Itemized deductions\n\nFor purposes of this subtitle, the term \"itemized deductions\" means the deductions allowable under this chapter other than-\n\n(1) the deductions allowable in arriving at adjusted gross income, and\n\n(2) the deduction for personal exemptions provided by section 151.",
+  "variables": [
+    {
+      "variable_name": "ItemizedDeductions",
+      "description": "Deductions allowable under the chapter excluding specified items",
+      "supporting_span": "the term \"itemized deductions\" means the deductions allowable under this chapter other than-"
+    },
+    {
+      "variable_name": "AdjustedGrossIncome",
+      "description": "Income after allowable deductions",
+      "supporting_span": "the deductions allowable in arriving at adjusted gross income"
+    },
+    {
+      "variable_name": "PersonalExemptions",
+      "description": "Deduction for personal exemptions provided by section 151",
+      "supporting_span": "the deduction for personal exemptions provided by section 151"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_itemized_deduction_excluded",
+      "predicate_type": "status",
+      "arguments": [
+        "ItemizedDeductions"
+      ],
+      "description": "Itemized deductions are excluded from the definition of itemized deductions",
+      "supporting_span": "the term \"itemized deductions\" means the deductions allowable under this chapter other than-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "adjusted_gross_income_deductions",
+      "predicate_type": "relationship",
+      "arguments": [
+        "AdjustedGrossIncome",
+        "ItemizedDeductions"
+      ],
+      "description": "Deductions allowable in arriving at adjusted gross income are separate from itemized deductions",
+      "supporting_span": "the deductions allowable in arriving at adjusted gross income",
+      "constants": {}
+    },
+    {
+      "predicate_name": "personal_exemption_deduction_excluded",
+      "predicate_type": "status",
+      "arguments": [
+        "PersonalExemptions"
+      ],
+      "description": "Personal exemptions provided by section 151 are excluded from itemized deductions",
+      "supporting_span": "the deduction for personal exemptions provided by section 151",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_63_d_rule_1",
+      "conditions": [
+        "NOT adjusted_gross_income_deductions(AdjustedGrossIncome, ItemizedDeductions)"
+      ],
+      "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)",
+      "constants": {},
+      "supporting_span": "the deductions allowable in arriving at adjusted gross income",
+      "explanation": "Itemized deductions exclude deductions allowable in arriving at adjusted gross income"
+    },
+    {
+      "rule_id": "section_63_d_rule_2",
+      "conditions": [
+        "NOT personal_exemption_deduction_excluded(PersonalExemptions)"
+      ],
+      "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)",
+      "constants": {},
+      "supporting_span": "the deduction for personal exemptions provided by section 151",
+      "explanation": "Itemized deductions exclude personal exemptions provided by section 151"
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_63_d",
+      "issue": "No definition/datatype (outcome-shaped) predicate in the approved set",
+      "issue_type": "no_outcome_predicate",
+      "predicate_types_present": [
+        "relationship",
+        "status"
+      ]
+    },
+    {
+      "unit_id": "section_63_d",
+      "rule_id": "section_63_d_rule_2",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "PersonalExemptions"
+      ],
+      "rhs_args": [
+        "ItemizedDeductions"
+      ],
+      "rule": {
+        "rule_id": "section_63_d_rule_2",
+        "conditions": [
+          "NOT personal_exemption_deduction_excluded(PersonalExemptions)"
+        ],
+        "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)",
+        "constants": {},
+        "supporting_span": "the deduction for personal exemptions provided by section 151",
+        "explanation": "Itemized deductions exclude personal exemptions provided by section 151"
+      }
+    }
+  ]
+}

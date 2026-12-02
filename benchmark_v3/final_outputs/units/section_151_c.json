@@ -1,0 +1,61 @@
+{
+  "unit_id": "section_151_c",
+  "section_id": "section_151",
+  "unit_label": "151(c)",
+  "statute_text": "\u00a7151. Allowance of deductions for personal exemptions\n\n(c) Additional exemption for dependents\n\nAn exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.",
+  "variables": [
+    {
+      "variable_name": "Dependent",
+      "description": "Individual who is a dependent of the taxpayer",
+      "supporting_span": "each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_dependent_of_taxpayer",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent"
+      ],
+      "description": "Individual is a dependent of the taxpayer",
+      "supporting_span": "each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "exemption_amount_for_dependent",
+      "predicate_type": "datatype",
+      "arguments": [
+        "Dependent",
+        "decimal"
+      ],
+      "description": "Exemption amount for a dependent",
+      "supporting_span": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "additional_exemption_for_dependent",
+      "predicate_type": "definition",
+      "arguments": [
+        "Dependent"
+      ],
+      "description": "Additional exemption granted to dependents",
+      "supporting_span": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_151_c_rule_1",
+      "conditions": [
+        "is_dependent_of_taxpayer(Dependent)"
+      ],
+      "conclusion": "exemption_amount_for_dependent(Dependent, 10000)",
+      "constants": {
+        "10000": "10000"
+      },
+      "supporting_span": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+      "explanation": "Provides an exemption amount for each dependent individual."
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_7703_b", "variables": [{"variable_name": "MarriedIndividual", "description": "Individual married under subsection (a)", "supporting_span": "if- (1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household..."}, {"variable_name": "TaxableYear", "description": "Calendar year for which tax is calculated", "supporting_span": "...taxable year..."}, {"variable_name": "ChildWithRespectToWhomDeductionIsEntitled", "description": "Child eligible for section 151 deduction", "supporting_span": "...child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,"}, {"variable_name": "HouseholdPrincipalPlaceOfAbode", "description": "Primary residence of household", "supporting_span": "...principal place of abode of a child..."}, {"variable_name": "SpouseNotMemberOfHousehold", "description": "Spouse not residing in household during last 6 months of taxable year", "supporting_span": "...spouse is not a member of such household,"}, {"variable_name": "FurnishesOverOneHalfCostOfMaintainingHousehold", "description": "Individual covers more than half of household maintenance costs", "supporting_span": "...furnishes over one-half of the cost of maintaining such household during the taxable year,"}, {"variable_name": "FilingStatusAsSeparateReturn", "description": "Filing tax return separately", "supporting_span": "...who files a separate return..."}]  
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_152_b", "variables": [{"variable_name": "Taxpayer", "description": "Individual who is the dependent's parent or guardian for tax purposes", "supporting_span": "For purposes of this section-"}, {"variable_name": "Dependent", "description": "Individual who is claimed as a dependent on another's tax return", "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year."}, {"variable_name": "TaxableYear", "description": "Year subject to tax calculation and reporting", "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be..."}, {"variable_name": "CalendarYear", "description": "Year used for calendar-based tax calculations", "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents..."}, {"variable_name": "Spouse", "description": "Legal partner in a marital relationship", "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins."}, {"variable_name": "JointReturn", "description": "Tax return filed by two individuals as a single entity", "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse..."}, {"variable_name": "TaxableYearOfTaxpayer", "description": "Taxable year of the taxpayer for which the dependent is claimed", "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents..."}]  
+
+
+
+
+
+
+
+
+}

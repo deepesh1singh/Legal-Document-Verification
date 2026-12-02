@@ -1,0 +1,10 @@
+{"unit_id": "section_63_d", "rules": [{"rule_id": "section_63_d_rule_1", "conditions": ["NOT adjusted_gross_income_deductions(AdjustedGrossIncome, ItemizedDeductions)"], "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)", "constants": {}, "supporting_span": "the deductions allowable in arriving at adjusted gross income", "explanation": "Itemized deductions exclude deductions allowable in arriving at adjusted gross income"}, {"rule_id": "section_63_d_rule_2", "conditions": ["NOT personal_exemption_deduction_excluded(PersonalExemptions)"], "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)", "constants": {}, "supporting_span": "the deduction for personal exemptions provided by section 151", "explanation": "Itemized deductions exclude personal exemptions provided by section 151"}]  
+
+
+
+
+
+
+
+
+}

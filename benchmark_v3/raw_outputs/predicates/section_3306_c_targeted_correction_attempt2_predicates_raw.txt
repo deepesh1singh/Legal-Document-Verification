@@ -1,0 +1,65 @@
+To address the query, we must generate predicates based on the statute's definition of "employment" and its exceptions, ensuring that **no predicate combines a condition and an outcome** (as per the critical rule). Here's the structured breakdown:
+
+---
+
+### **1. Core Definition of Employment**
+- **Predicate**: `isEmployment(service)`  
+  - **Condition**: The service is **not** excluded by any of the exceptions listed in the statute.  
+  - **Outcome**: The service qualifies as "employment."
+
+---
+
+### **2. Exceptions to Employment (Split into Trigger and Outcome)**
+
+#### **Exception 1: Agricultural Labor**
+- **Trigger**:  
+  - `isAgriculturalLabor(service)` **and**  
+  - (`CashRemuneration < $20,000` **or** `EmploymentDays < 10` **or** `IndividualsEmployed < 5`) **and**  
+  - `AlienAgriculturalLabor(service)` (labor performed by an alien under specific immigration rules).  
+- **Outcome**:  
+  - `isAgriculturalLaborExcluded(service)`  
+  - **Result**: The labor is **not** considered employment.
+
+#### **Exception 2: Domestic Service**
+- **Trigger**:  
+  - `isDomesticService(service)` **and**  
+  - `CashRemuneration < $1,000`.  
+- **Outcome**:  
+  - `isDomesticServiceExcluded(service)`  
+  - **Result**: The service is **not** considered employment.
+
+#### **Exception 3: Other Exceptions (e.g., (3), (4), etc.)**
+- **Trigger**:  
+  - `isServiceType(service, type)` **and**  
+  - `SpecificCondition(type)`.  
+- **Outcome**:  
+  - `isServiceTypeExcluded(service, type)`  
+  - **Result**: The service is **not** considered employment.
+
+---
+
+### **3. Supporting Predicates**
+- **`CashRemuneration(service)`**: Returns the remuneration amount for the service.  
+- **`EmploymentDays(service)`**: Returns the number of days the service was performed.  
+- **`IndividualsEmployed(service)`**: Returns the number of individuals employed.  
+- **`AlienAgriculturalLabor(service)`**: True if the labor is performed by an alien under specific immigration rules.  
+- **`isDomesticService(service)`**: True if the service is domestic.  
+
+---
+
+### **4. Final Predicate Logic**
+- **Main Predicate**:  
+  ```  
+  isEmployment(service) =  
+    not (isAgriculturalLaborExcluded(service) or isDomesticServiceExcluded(service) or ...)  
+  ```  
+  (All exceptions are checked, and if none apply, the service is considered employment.)
+
+---
+
+### **Key Takeaways**
+- **No Bundled Predicates**: Each condition (e.g., remuneration, employment days) and outcome (exclusion) are separated.  
+- **Modular Structure**: Predicates are reusable for different exceptions and service types.  
+- **Compliance**: Adheres to the critical rule by avoiding combined condition-outcome pairs.  
+
+This approach ensures clarity, modularity, and strict adherence to the statute's structure.

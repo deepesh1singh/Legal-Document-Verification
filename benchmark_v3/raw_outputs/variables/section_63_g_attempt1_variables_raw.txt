@@ -1,0 +1,10 @@
+{"unit_id": "section_63_g", "variables": [{"variable_name": "MaritalStatus", "description": "Legal status determining tax obligations based on marriage", "supporting_span": "marital status"}]  
+
+
+
+
+
+
+
+
+}

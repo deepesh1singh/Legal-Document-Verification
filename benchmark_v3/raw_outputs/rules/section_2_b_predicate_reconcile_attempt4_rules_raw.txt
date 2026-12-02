@@ -1,0 +1,145 @@
+{
+  "unit_id": "section_2_b",
+  "predicates": [
+    {
+      "predicate_name": "is_married_at_close_of_taxable_year",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual is married at the end of their taxable year.",
+      "supporting_span": "§2(b)(1): 'An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_surviving_spouse",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual is a surviving spouse under subsection (a).",
+      "supporting_span": "§2(b)(1): '...is not a surviving spouse (as defined in subsection (a))...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_qualifying_child",
+      "predicate_type": "relationship",
+      "arguments": [],
+      "description": "Determines if an individual maintains a household for a qualifying child.",
+      "supporting_span": "§2(b)(1)(A)(i): 'maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of a qualifying child...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_dependent",
+      "predicate_type": "relationship",
+      "arguments": [],
+      "description": "Determines if an individual maintains a household for a dependent.",
+      "supporting_span": "§2(b)(1)(A)(ii): '...any other person who is a dependent of the taxpayer...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_for_parent",
+      "predicate_type": "relationship",
+      "arguments": [],
+      "description": "Determines if an individual maintains a household for their parent.",
+      "supporting_span": "§2(b)(1)(B): 'maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_legally_separated",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual is legally separated under subsection (2)(A).",
+      "supporting_span": "§2(b)(2)(A): 'If an individual is legally separated...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_spouse_nonresident_alien",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual's spouse is a nonresident alien.",
+      "supporting_span": "§2(b)(2)(B): 'If an individual's spouse is a nonresident alien...'",
+      "constants": {}
+    },
+    {
+      "predicate,": "spouse_died_during_year",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual's spouse died during the taxable year.",
+      "supporting_span": "§2(b)(2)(C): 'If an individual's spouse died during the taxable year...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_nonresident_alien",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if an individual is a nonresident alien.",
+      "supporting_span": "§2(b)(3)(A): 'If an individual is a nonresident alien...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "dependent_exclusion",
+      "predicate_type": "status",
+      "arguments": [],
+      "description": "Determines if a dependent exclusion applies under subsection (3)(B).",
+      "supporting_span": "§2(b)(3)(B): 'If a dependent exclusion applies...'",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "conditions": [
+        "not is_married_at_close_of_taxable_year",
+        "not is_surviving_spouse",
+        "maintains_household_for_qualifying_child",
+        "maintains_household_for_dependent",
+        "maintains_household_for_parent"
+      ],
+      "conclusion": "is_head_of_household",
+      "supporting_span": "§2(b)(1): 'An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year... and maintains a household...'",
+      "explanation": "An individual qualifies as a head of household if they meet the marital status requirements and maintain a qualifying household."
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "conditions": [
+        "is_legally_separated"
+      ],
+      "conclusion": "not is_married_at_close_of_taxable_year",
+      "supporting_span": "§2(b)(2)(A): 'If an individual is legally separated...'",
+      "explanation": "Legal separation automatically satisfies the marital status requirement for head of household status."
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "conditions": [
+        "is_spouse_nonresident_alien"
+      ],
+      "conclusion": "not is_married_at_close_of_taxable_year",
+      "supporting_span": "§2(b)(2)(B): 'If an individual's spouse is a nonresident alien...'",
+      "explanation": "A spouse who is a nonresident alien satisfies the marital status requirement for head of household status."
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "conditions": [
+        "spouse_died_during_year"
+      ],
+      "conclusion": "is_married_at_close_of_taxable_year",
+      "supporting_span": "§2(b)(2)(C): 'If an individual's spouse died during the taxable year...'",
+      "explanation": "A spouse who died during the taxable year is considered married for the purpose of head of household status."
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "conditions": [
+        "is_nonresident_alien"
+      ],
+      "conclusion": "not is_head_of_household",
+      "supporting_span": "§2(b)(3)(A): 'If an individual is a nonresident alien...'",
+      "explanation": "Nonresident aliens are excluded from head of household status."
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "conditions": [
+        "dependent_exclusion"
+      ],
+      "conclusion": "not is_head_of_household",
+      "supporting_span": "§2(b)(3)(B): 'If a dependent exclusion applies...'",
+      "explanation": "Dependent exclusions disqualify individuals from head of household status."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+
+
+  "unit_id": "section_63_g",
+  "predicates": [
+    {
+      "predicate_name": "marital_status_determined_by",
+      "predicate_type": "definition",
+      "arguments": ["MaritalStatus", "string"],
+      "description": "Marital status is determined by reference to section 7703",
+      "supporting_span": "marital status shall be determined under section 7703",
+      "constants": {
+        "section_reference": "7703"
+      }
+    },
+    {
+      "predicate_name": "is_married_for_tax_purposes",
+      "predicate_type": "status",
+      "arguments": ["MaritalStatus"],
+      "description": "Indicates if marital status qualifies as married for tax purposes",
+      "supporting_span": "marital status",
+      "constants": {}
+    },
+    {
+      "predicate_name": "taxable_income_based_on_marital_status",
+      "predicate_type": "relationship",
+      "arguments": ["MaritalStatus", "decimal"],
+      "description": "Taxable income calculation depends on marital status",
+      "supporting_span": "marital status",
+      "constants": {}
+    }
+  ]
+}

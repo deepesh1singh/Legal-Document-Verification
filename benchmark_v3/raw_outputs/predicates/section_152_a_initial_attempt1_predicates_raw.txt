@@ -1,0 +1,1 @@
+{"unit_id": "section_152_a", "predicates": [{"predicate_name": "dependent_defined_by_subtitle", "predicate_type": "definition", "arguments": ["Dependent"], "description": "The term dependent is defined by the subtitle.", "supporting_span": "For purposes of this subtitle, the term \"dependent\" means-", "constants": {}}]  }

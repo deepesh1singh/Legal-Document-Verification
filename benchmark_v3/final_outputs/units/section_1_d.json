@@ -1,0 +1,293 @@
+{
+  "unit_id": "section_1_d",
+  "section_id": "section_1",
+  "unit_label": "1(d)",
+  "statute_text": "\u00a71. Tax imposed\n\n(d) Married individuals filing separate returns\n\nThere is hereby imposed on the taxable income of every married individual (as defined in section 7703) who does not make a single return jointly with his spouse, a tax determined in accordance with the following:\n\n(i) 15% of taxable income if the taxable income is not over $18,450;\n(ii) $2,767.50, plus 28% of the excess over $18,450 if the taxable income is over $18,450 but not over $44,575;\n(iii) $10,082.50, plus 31% of the excess over $44,575 if the taxable income is over $44,575 but not over $70,000;\n(iv) $17,964.25, plus 36% of the excess over $70,000 if the taxable income is over $70,000 but not over $125,000;\n(v) $37,764.25, plus 39.6% of the excess over $125,000 if the taxable income is over $125,000",
+  "variables": [
+    {
+      "variable_name": "MarriedIndividual",
+      "description": "Individual married to another person",
+      "supporting_span": "Married individuals filing separate returns"
+    },
+    {
+      "variable_name": "TaxableIncome",
+      "description": "Income subject to tax calculation",
+      "supporting_span": "taxable income of every married individual"
+    },
+    {
+      "variable_name": "FilingStatus",
+      "description": "Tax filing status category",
+      "supporting_span": "filing separate returns"
+    },
+    {
+      "variable_name": "TaxRateBracket",
+      "description": "Tax rate applicable to income range",
+      "supporting_span": "15% of taxable income"
+    },
+    {
+      "variable_name": "TaxableIncomeThreshold",
+      "description": "Income level triggering higher tax rate",
+      "supporting_span": "not over $18,450"
+    },
+    {
+      "variable_name": "TaxAmount",
+      "description": "Calculated tax amount",
+      "supporting_span": "a tax determined in accordance with the following"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_married_individual",
+      "predicate_type": "status",
+      "arguments": [
+        "MarriedIndividual"
+      ],
+      "description": "Individual is married to another person",
+      "supporting_span": "Married individuals filing separate returns",
+      "constants": {}
+    },
+    {
+      "predicate_name": "taxable_income_amount",
+      "predicate_type": "datatype",
+      "arguments": [
+        "TaxableIncome",
+        "decimal"
+      ],
+      "description": "Taxable income amount as a decimal",
+      "supporting_span": "taxable income of every married individual",
+      "constants": {}
+    },
+    {
+      "predicate_name": "tax_rate_bracket",
+      "predicate_type": "definition",
+      "arguments": [
+        "TaxRateBracket"
+      ],
+      "description": "Tax rate bracket definition",
+      "supporting_span": "15% of taxable income",
+      "constants": {}
+    },
+    {
+      "predicate_name": "taxable_income_threshold",
+      "predicate_type": "status",
+      "arguments": [
+        "TaxableIncomeThreshold"
+      ],
+      "description": "Income level triggering higher tax rate",
+      "supporting_span": "not over $18,450",
+      "constants": {}
+    },
+    {
+      "predicate_name": "tax_amount_calculated",
+      "predicate_type": "datatype",
+      "arguments": [
+        "TaxAmount",
+        "decimal"
+      ],
+      "description": "Calculated tax amount as a decimal",
+      "supporting_span": "a tax determined in accordance with the following",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_1_d_rule_1",
+      "conditions": [
+        "taxable_income_amount(TaxableIncome, 18450)"
+      ],
+      "conclusion": "tax_rate_bracket(TaxRateBracket, 15)",
+      "constants": {
+        "threshold": "18450",
+        "rate": "15"
+      },
+      "supporting_span": "15% of taxable income if the taxable income is not over $18,450",
+      "explanation": "Tax rate of 15% applies to taxable income not exceeding $18,450"
+    },
+    {
+      "rule_id": "section_1_d_rule_2",
+      "conditions": [
+        "taxable_income_amount(TaxableIncome, 18450)",
+        "taxable_income_amount(TaxableIncome, 44575)"
+      ],
+      "conclusion": "tax_rate_bracket(TaxRateBracket, 28)",
+      "constants": {
+        "threshold_low": "18450",
+        "threshold_high": "44575",
+        "rate": "28"
+      },
+      "supporting_span": "28% of the excess over $18,450 if the taxable income is over $18,450 but not over $44,575",
+      "explanation": "Tax rate of 28% applies to excess income over $18,450 up to $44,575"
+    },
+    {
+      "rule_id": "section_1_d_rule_3",
+      "conditions": [
+        "taxable_income_amount(TaxableIncome, 44575)",
+        "taxable_income_amount(TaxableIncome, 70000)"
+      ],
+      "conclusion": "tax_rate_bracket(TaxRateBracket, 31)",
+      "constants": {
+        "threshold_low": "44575",
+        "threshold_high": "70000",
+        "rate": "31"
+      },
+      "supporting_span": "31% of the excess over $44,575 if the taxable income is over $44,575 but not over $70,000",
+      "explanation": "Tax rate of 31% applies to excess income over $44,575 up to $70,000"
+    },
+    {
+      "rule_id": "section_1_d_rule_4",
+      "conditions": [
+        "taxable_income_amount(TaxableIncome, 70000)",
+        "taxable_income_amount(TaxableIncome, 125000)"
+      ],
+      "conclusion": "tax_rate_bracket(TaxRateBracket, 36)",
+      "constants": {
+        "threshold_low": "70000",
+        "threshold_high": "125000",
+        "rate": "36"
+      },
+      "supporting_span": "36% of the excess over $70,000 if the taxable income is over $70,000 but not over $125,000",
+      "explanation": "Tax rate of 36% applies to excess income over $70,000 up to $125,000"
+    },
+    {
+      "rule_id": "section_1_d_rule_5",
+      "conditions": [
+        "taxable_income_amount(TaxableIncome, 125000)"
+      ],
+      "conclusion": "tax_rate_bracket(TaxRateBracket, 39.6)",
+      "constants": {
+        "threshold": "125000",
+        "rate": "39.6"
+      },
+      "supporting_span": "39.6% of the excess over $125,000 if the taxable income is over $125,000",
+      "explanation": "Tax rate of 39.6% applies to taxable income exceeding $125,000"
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_1_d",
+      "rule_id": "section_1_d_rule_1",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "TaxableIncome"
+      ],
+      "rhs_args": [
+        "TaxRateBracket"
+      ],
+      "rule": {
+        "rule_id": "section_1_d_rule_1",
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 18450)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 15)",
+        "constants": {
+          "threshold": "18450",
+          "rate": "15"
+        },
+        "supporting_span": "15% of taxable income if the taxable income is not over $18,450",
+        "explanation": "Tax rate of 15% applies to taxable income not exceeding $18,450"
+      }
+    },
+    {
+      "unit_id": "section_1_d",
+      "rule_id": "section_1_d_rule_2",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "TaxableIncome"
+      ],
+      "rhs_args": [
+        "TaxRateBracket"
+      ],
+      "rule": {
+        "rule_id": "section_1_d_rule_2",
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 18450)",
+          "taxable_income_amount(TaxableIncome, 44575)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 28)",
+        "constants": {
+          "threshold_low": "18450",
+          "threshold_high": "44575",
+          "rate": "28"
+        },
+        "supporting_span": "28% of the excess over $18,450 if the taxable income is over $18,450 but not over $44,575",
+        "explanation": "Tax rate of 28% applies to excess income over $18,450 up to $44,575"
+      }
+    },
+    {
+      "unit_id": "section_1_d",
+      "rule_id": "section_1_d_rule_3",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "TaxableIncome"
+      ],
+      "rhs_args": [
+        "TaxRateBracket"
+      ],
+      "rule": {
+        "rule_id": "section_1_d_rule_3",
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 44575)",
+          "taxable_income_amount(TaxableIncome, 70000)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 31)",
+        "constants": {
+          "threshold_low": "44575",
+          "threshold_high": "70000",
+          "rate": "31"
+        },
+        "supporting_span": "31% of the excess over $44,575 if the taxable income is over $44,575 but not over $70,000",
+        "explanation": "Tax rate of 31% applies to excess income over $44,575 up to $70,000"
+      }
+    },
+    {
+      "unit_id": "section_1_d",
+      "rule_id": "section_1_d_rule_4",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "TaxableIncome"
+      ],
+      "rhs_args": [
+        "TaxRateBracket"
+      ],
+      "rule": {
+        "rule_id": "section_1_d_rule_4",
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 70000)",
+          "taxable_income_amount(TaxableIncome, 125000)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 36)",
+        "constants": {
+          "threshold_low": "70000",
+          "threshold_high": "125000",
+          "rate": "36"
+        },
+        "supporting_span": "36% of the excess over $70,000 if the taxable income is over $70,000 but not over $125,000",
+        "explanation": "Tax rate of 36% applies to excess income over $70,000 up to $125,000"
+      }
+    },
+    {
+      "unit_id": "section_1_d",
+      "rule_id": "section_1_d_rule_5",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "TaxableIncome"
+      ],
+      "rhs_args": [
+        "TaxRateBracket"
+      ],
+      "rule": {
+        "rule_id": "section_1_d_rule_5",
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 125000)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 39.6)",
+        "constants": {
+          "threshold": "125000",
+          "rate": "39.6"
+        },
+        "supporting_span": "39.6% of the excess over $125,000 if the taxable income is over $125,000",
+        "explanation": "Tax rate of 39.6% applies to taxable income exceeding $125,000"
+      }
+    }
+  ]
+}

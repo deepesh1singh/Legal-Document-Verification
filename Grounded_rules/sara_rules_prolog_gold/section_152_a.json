@@ -1,0 +1,48 @@
+{
+  "unit_id": "section_152_a",
+  "section_id": "section_152",
+  "unit_label": "152(a)",
+  "statute_text": "§152. Dependent defined\n\n(a) In general\n\nFor purposes of this subtitle, the term \"dependent\" means-\n\n(1) a qualifying child, or\n\n(2) a qualifying relative.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_152_a_rule_1",
+      "conditions": [
+        "(s152_a_1(Dependent, Taxp, Taxy) OR s152_a_2(Dependent, Taxp, Taxy, Start_relationship, End_relationship))"
+      ],
+      "conclusion": "s152_a(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(a) In general For purposes of this subtitle, the term \"dependent\" means-",
+      "span_source": "comment",
+      "predicate": "s152_a/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_a_rule_2",
+      "conditions": [
+        "s152_c(Dependent, Taxp, Taxy)"
+      ],
+      "conclusion": "s152_a_1(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) a qualifying child, or",
+      "span_source": "comment",
+      "predicate": "s152_a_1/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_a_rule_3",
+      "conditions": [
+        "s152_d(Dependent, Taxp, Taxy, Start_relationship, End_relationship)"
+      ],
+      "conclusion": "s152_a_2(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(2) a qualifying relative.",
+      "span_source": "comment",
+      "predicate": "s152_a_2/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    }
+  ]
+}

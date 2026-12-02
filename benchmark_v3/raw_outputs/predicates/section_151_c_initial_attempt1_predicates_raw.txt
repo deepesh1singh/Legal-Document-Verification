@@ -1,0 +1,3 @@
+{"unit_id": "section_151_c", "predicates": [{"predicate_name": "dependent_exemption_allowed_for", "predicate_type": "relationship", "arguments": ["Dependent", "decimal"], "description": "A dependent is eligible for an exemption amount.", "supporting_span": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.", "constants": {}}]  
+  
+}

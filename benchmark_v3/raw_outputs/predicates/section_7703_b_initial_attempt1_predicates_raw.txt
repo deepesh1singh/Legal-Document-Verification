@@ -1,0 +1,10 @@
+{"unit_id": "section_7703_b", "predicates": [{"predicate_name": "is_married_individual", "predicate_type": "status", "arguments": ["MarriedIndividual"], "description": "Individual is married under subsection (a)", "supporting_span": "if- (1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,", "constants": {}}, {"predicate_name": "furnishes_over_half_cost_of_maintaining_household", "predicate_type": "relationship", "arguments": ["IndividualFurnishingCostOfMaintainingHousehold", "TaxableYear"], "description": "Individual covers over half the household maintenance cost during the taxable year", "supporting_span": "(2) such individual furnishes over one-half of the cost of maintaining such household during the taxable year, and", "constants": {}}, {"predicate_name": "spouse_not_member_of_household", "predicate_type": "status", "arguments": ["SpouseNotMemberOfHousehold", "TaxableYear"], "description": "Spouse not residing in the household during last 6 months of taxable year", "supporting_span": "(3) during the last 6 months of the taxable year, such individual's spouse is not a member of such household,", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

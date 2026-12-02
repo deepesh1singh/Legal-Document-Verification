@@ -1,0 +1,10 @@
+{"unit_id": "section_151_a", "predicates": [{"predicate_name": "is_individual_taxpayer", "predicate_type": "status", "arguments": ["Individual"], "description": "The taxpayer is an individual eligible for personal exemptions.", "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.", "constants": {}}, {"predicate_name": "exemptions_allowed_as_deduction", "predicate_type": "relationship", "arguments": ["Individual", "decimal"], "description": "The amount of personal exemptions allowed as a deduction for the individual.", "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.", "constants": {}}, {"predicate_name": "personal_exemption_amount", "predicate_type": "definition", "arguments": ["Individual", "decimal"], "description": "The defined amount of personal exemption for the individual.", "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

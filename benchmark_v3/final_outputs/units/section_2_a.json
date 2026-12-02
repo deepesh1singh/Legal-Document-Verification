@@ -1,0 +1,154 @@
+{
+  "unit_id": "section_2_a",
+  "section_id": "section_2",
+  "unit_label": "2(a)",
+  "statute_text": "\u00a72. Definitions and special rules\n\n(a) Definition of surviving spouse\n\n(1) In general\n\nFor purposes of section 1, the term \"surviving spouse\" means a taxpayer-\n\n(A) whose spouse died during either of the two years immediately preceding the taxable year, and\n\n(B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.\n\nFor purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.\n\n(2) Limitations\n\nNotwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse-\n\n(A) if the taxpayer has remarried at any time before the close of the taxable year, or\n\n(B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+  "variables": [
+    {
+      "variable_name": "SurvivingSpouse",
+      "description": "Taxpayer whose spouse died within two years prior to taxable year and maintains household with dependent child",
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151."
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year for which tax is being calculated",
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, step, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151."
+    },
+    {
+      "variable_name": "DependentChild",
+      "description": "Child of taxpayer who is a son, stepson, daughter, or stepdaughter",
+      "supporting_span": "(B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151."
+    },
+    {
+      "variable_name": "HouseholdMaintenanceCost",
+      "description": "Cost of maintaining household during taxable year",
+      "supporting_span": "an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual."
+    },
+    {
+      "variable_name": "Taxpayer",
+      "description": "Individual responsible for tax obligations",
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151."
+    },
+    {
+      "variable_name": "JointReturnEligibility",
+      "description": "Ability to file a joint tax return",
+      "supporting_span": "unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien."
+    },
+    {
+      "variable_name": "Remarriage",
+      "description": "Taxpayer's remarriage before taxable year end",
+      "supporting_span": "if the taxpayer has remarried at any time before the close of the taxable year"
+    },
+    {
+      "variable_name": "NonresidentAlien",
+      "description": "Individual who is a nonresident alien for tax purposes",
+      "supporting_span": "no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien."
+    },
+    {
+      "variable_name": "PrincipalPlaceOfAbode",
+      "description": "Primary residence for the taxable year",
+      "supporting_span": "maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_surviving_spouse_trigger",
+      "predicate_type": "status",
+      "arguments": [
+        "Taxpayer",
+        "SurvivingSpouse"
+      ],
+      "description": "Taxpayer meets criteria to be considered a surviving spouse",
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household_cost",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Taxpayer",
+        "HouseholdMaintenanceCost"
+      ],
+      "description": "Taxpayer provides over half of the household maintenance cost",
+      "supporting_span": "an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_eligible_for_joint_return",
+      "predicate_type": "definition",
+      "arguments": [
+        "Taxpayer",
+        "JointReturnEligibility"
+      ],
+      "description": "Taxpayer is eligible to file a joint return",
+      "supporting_span": "unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_a_rule_1",
+      "conditions": [
+        "is_surviving_spouse_trigger(Taxpayer, SurvivingSpouse)"
+      ],
+      "conclusion": "is_eligible_for_joint_return(Taxpayer, JointReturnEligibility)",
+      "constants": {},
+      "supporting_span": "For purposes of section 1, the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "explanation": "A taxpayer is eligible for a joint return if they meet the criteria to be considered a surviving spouse."
+    },
+    {
+      "rule_id": "section_2_a_rule_2",
+      "conditions": [
+        "NOT is_eligible_for_joint_return(Taxpayer, JointReturnEligibility)"
+      ],
+      "conclusion": "is_surviving_spouse_trigger(Taxpayer, SurvivingSpouse)",
+      "constants": {},
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse- (A) if the taxpayer has remarried at any time before the close of the taxable year, or (B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "explanation": "A taxpayer is not considered a surviving spouse if they have remarried or if a joint return could not have been made."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_2_a",
+      "stage": "variables",
+      "index": 0,
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_a",
+      "stage": "variables",
+      "index": 1,
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, step, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_a",
+      "stage": "variables",
+      "index": 4,
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_a",
+      "stage": "predicates",
+      "index": 0,
+      "supporting_span": "the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_a",
+      "stage": "rules",
+      "index": 0,
+      "supporting_span": "For purposes of section 1, the term \"surviving spouse\" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_a",
+      "stage": "rules",
+      "index": 1,
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse- (A) if the taxpayer has remarried at any time before the close of the taxable year, or (B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

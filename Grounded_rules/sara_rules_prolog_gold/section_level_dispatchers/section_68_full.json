@@ -1,0 +1,22 @@
+{
+  "unit_id": "section_68_full",
+  "section_id": "section_68",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_68_full_rule_1",
+      "conditions": [
+        "((s68_f(Taxy) AND Amount_deductions_out is Amount_deductions_in) OR (NOT s68_f(Taxy) AND s68_a(Taxp, _, _, Amount_deductions_in, Reduction, Taxy) AND Amount_deductions_out is Amount_deductions_in - Reduction) OR (NOT s68_a(Taxp, _, _, Amount_deductions_in, _, Taxy) AND Amount_deductions_out is Amount_deductions_in))"
+      ],
+      "conclusion": "s68(Taxp, Amount_deductions_in, Amount_deductions_out, Taxy)",
+      "constants": {},
+      "supporting_span": "§68. Overall limitation on itemized deductions",
+      "span_source": "comment",
+      "predicate": "s68/4",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    }
+  ]
+}

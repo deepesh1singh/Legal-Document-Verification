@@ -1,0 +1,26 @@
+{
+  "unit_id": "section_152_full",
+  "section_id": "section_152",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_152_full_rule_1",
+      "conditions": [
+        "NOT (var(Dependent) AND var(Taxp))",
+        "Dependent \\== Taxp",
+        "NOT s152_b_1(Taxp, _, Taxy)",
+        "s152_a(Dependent, Taxp, Taxy, _, _)",
+        "NOT s152_b_2(Dependent, _, _, Taxy)"
+      ],
+      "conclusion": "s152(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "§152. Dependent defined",
+      "span_source": "comment",
+      "predicate": "s152/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    }
+  ]
+}

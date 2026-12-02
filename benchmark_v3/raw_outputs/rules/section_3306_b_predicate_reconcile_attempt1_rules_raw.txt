@@ -1,0 +1,129 @@
+{
+  "unit_id": "section_3306_b",
+  "predicates": [
+    {
+      "predicate_name": "is_employer",
+      "predicate_type": "status",
+      "arguments": ["Employer"],
+      "description": "Determines if an entity qualifies as an employer under the statute",
+      "supporting_span": "For purposes of this chapter... term 'wages' means all remuneration for employment...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_employment_period_for_wages_exclusion",
+      "predicate_type": "definition",
+      "arguments": ["Employer", "threshold"],
+      "description": "Checks if employment period exceeds $7,000 wage exclusion threshold",
+      "supporting_span": "that part of the remuneration which, after remuneration... equal to $7,000... is paid...",
+      "constants": {"threshold": 7000}
+    },
+    {
+      "predicate_name": "is_employee_benefits_plan",
+      "predicate_type": "definition",
+      "arguments": ["Employer"],
+      "description": "Verifies existence of employee benefits plan under employer",
+      "supporting_span": "the amount of any payment... under a plan or system established by an employer...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_non_business_service",
+      "predicate_type": "definition",
+      "arguments": ["Employer", "Employee"],
+      "description": "Determines if service is not part of employer's trade or business",
+      "supporting_span": "remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_termination_payment_for_disability",
+      "predicate_type": "definition",
+      "arguments": ["Employer", "Employee"],
+      "description": "Checks if payment is for disability-related termination",
+      "supporting_span": "any payment... upon or after the termination... because of retirement for disability...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_agricultural_labor",
+      "predicate_type": "definition",
+      "arguments": ["Employer", "Employee"],
+      "description": "Verifies if labor is classified as agricultural",
+      "supporting_span": "remuneration for agricultural labor paid in any medium other than cash",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_post_death_payment",
+      "predicate_type": "definition",
+      "arguments": ["Employer", "Employee"],
+      "description": "Determines if payment is made after employee's death",
+      "supporting_span": "any payment made by an employer to a survivor... after the calendar year in which such employee died",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_b_rule_1",
+      "conditions": [
+        "NOT is_employment_period_for_wages_exclusion(Employer, 7000)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_employment_period(Employer, 7000)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "that part of the remuneration which, after remuneration... equal to $7,000... is paid...",
+      "explanation": "Remuneration exceeding $7,000 threshold is excluded from wages"
+    },
+    {
+      "rule_id": "section_3306_b_rule_2",
+      "conditions": [
+        "is_employee_benefits_plan(Employer)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_employee_benefits(Employer)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "the amount of any payment... under a plan or system established by an employer...",
+      "explanation": "Benefits plan payments are excluded from wages"
+    },
+    {
+      "rule_id": "section_3306_b_rule_3",
+      "conditions": [
+        "is_non_business_service(Employer, Employee)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_non_business_service(Employer, Employee)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business",
+      "explanation": "Non-business service remuneration is excluded from wages"
+    },
+    {
+      "rule_id": "section_3306_b_rule_4",
+      "conditions": [
+        "is_termination_payment_for_disability(Employer, Employee)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_termination_payments(Employer, Employee)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "any payment... upon or after the termination... because of retirement for disability...",
+      "explanation": "Disability-related termination payments are excluded from wages"
+    },
+    {
+      "rule_id": "section_3306_b_rule_5",
+      "conditions": [
+        "is_agricultural_labor(Employer, Employee)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_agricultural_labor(Employer, Employee)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "remuneration for agricultural labor paid in any medium other than cash",
+      "ex
+    },
+    {
+      "rule_id": "section_3306_b_rule_6",
+      "conditions": [
+        "is_post_death_payment(Employer, Employee)",
+        "is_employer(Employer)"
+      ],
+      "conclusion": "wages_excluded_for_post_death_payments(Employer, Employee)",
+      "constants": {"threshold": 7000},
+      "supporting_span": "any payment made by an employer to a survivor... after the calendar year in which such employee died",
+      "explanation": "Post-death payments are excluded from wages"
+    }
+  ]
+}

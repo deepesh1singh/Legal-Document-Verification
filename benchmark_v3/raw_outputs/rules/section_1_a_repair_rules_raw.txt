@@ -1,0 +1,18 @@
+{
+
+
+  "unit_id": "section_1_a",
+  "rules": [
+    {
+      "rule_id": "section_1_a_rule_1",
+      "conditions": [
+        "is_married_individual(MarriedIndividual)"
+      ],
+      "conclusion": "tax_rate_15_percent(TaxRate15Percent)",
+      "constants": {
+        "threshold": "36900"
+      },
+      "supporting_span": "15% of taxable income if the taxable income is not over $36,900"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "unit_id": "section_2_a",
+  "section_id": "section_2",
+  "unit_label": "2(a)",
+  "statute_text": "§2. Definitions and special rules\n\n(a) Definition of surviving spouse\n\n(1) In general\n\nFor purposes of section 1, the term \"surviving spouse\" means a taxpayer-\n\n(A) whose spouse died during either of the two years immediately preceding the taxable year, and\n\n(B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.\n\nFor purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.\n\n(2) Limitations\n\nNotwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse-\n\n(A) if the taxpayer has remarried at any time before the close of the taxable year, or\n\n(B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_2_a_rule_1",
+      "conditions": [
+        "s2_a_1(Taxp, Spouse, Previous_marriage, _, _, Taxy)",
+        "NOT s2_a_2(Taxp, Spouse, Previous_marriage, Taxy)"
+      ],
+      "conclusion": "s2_a(Taxp, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "§2. Definitions and special rules (a) Definition of surviving spouse",
+      "span_source": "comment",
+      "predicate": "s2_a/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_2",
+      "conditions": [
+        "s2_a_1_A(Taxp, Spouse, Previous_marriage, _, Taxy)",
+        "s2_a_1_B(Taxp, Household, Dependent, Taxy)"
+      ],
+      "conclusion": "s2_a_1(Taxp, Spouse, Previous_marriage, Household, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) In general For purposes of section 1, the term \"surviving spouse\" means a taxpayer-",
+      "span_source": "comment",
+      "predicate": "s2_a_1/6",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_3",
+      "conditions": [
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "Taxp \\== Spouse",
+        "start_(Marriage, Start_marriage)",
+        "death_(Death)",
+        "agent_(Death, Spouse)",
+        "start_(Death, Time_death)",
+        "split_string(Time_death, \"-\", \"\", [YS, _, _])",
+        "atom_number(YS, S5)",
+        "is_before(Start_marriage, Time_death)",
+        "(NOT end_(Marriage, _) OR (end_(Marriage, End_marriage) AND is_before(Time_death, End_marriage)))",
+        "Taxy2 is Taxy - 2",
+        "first_day_year(Taxy2, First_day_year)",
+        "is_before(First_day_year, Time_death)",
+        "Taxy1 is Taxy - 1",
+        "last_day_year(Taxy1, Last_day_year)",
+        "is_before(Time_death, Last_day_year)"
+      ],
+      "conclusion": "s2_a_1_A(Taxp, Spouse, Marriage, S5, Taxy)",
+      "constants": {
+        "subtrahend": "2"
+      },
+      "supporting_span": "(A) whose spouse died during either of the two years immediately preceding the taxable year, and",
+      "span_source": "comment",
+      "predicate": "s2_a_1_A/5",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_4",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "residence_(Taxpayer_residence)",
+        "agent_(Taxpayer_residence, Taxp)",
+        "patient_(Taxpayer_residence, Household)",
+        "start_(Taxpayer_residence, Start_taxpayer_residence)",
+        "is_before(Start_taxpayer_residence, First_day_year)",
+        "(NOT end_(Taxpayer_residence, _) OR (end_(Taxpayer_residence, End_taxpayer_residence) AND is_before(Last_day_year, End_taxpayer_residence)))",
+        "residence_(Dependent_residence)",
+        "agent_(Dependent_residence, Dependent)",
+        "patient_(Dependent_residence, Household)",
+        "start_(Dependent_residence, Start_dependent_residence)",
+        "is_before(Start_dependent_residence, First_day_year)",
+        "(NOT end_(Dependent_residence, _) OR (end_(Dependent_residence, End_dependent_residence) AND is_before(Last_day_year, End_dependent_residence)))",
+        "s7703_b_2(Taxp, Household, _, Taxy)",
+        "(is_child_of(Dependent, Taxp, Start_dependent, End_dependent) OR is_stepparent_of(Taxp, Dependent, Start_dependent, End_dependent))",
+        "(var(Start_dependent) OR is_before(Start_dependent, First_day_year))",
+        "(var(End_dependent) OR is_before(Last_day_year, End_dependent))",
+        "s151_c_applies(Taxp, Dependent, Taxy)"
+      ],
+      "conclusion": "s2_a_1_B(Taxp, Household, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151. For purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.",
+      "span_source": "comment",
+      "predicate": "s2_a_1_B/4",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_5",
+      "conditions": [
+        "(s2_a_2_A(Taxp, _, Previous_marriage, _, Taxy) OR NOT s2_a_2_B(Taxp, Spouse, Taxy))"
+      ],
+      "conclusion": "s2_a_2(Taxp, Spouse, Previous_marriage, Taxy)",
+      "constants": {},
+      "supporting_span": "(2) Limitations Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse-",
+      "span_source": "comment",
+      "predicate": "s2_a_2/4",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_6",
+      "conditions": [
+        "marriage_(Previous_marriage)",
+        "agent_(Previous_marriage, Taxp)",
+        "start_(Previous_marriage, Start_previous_marriage)",
+        "marriage_(Remarriage)",
+        "agent_(Remarriage, Taxp)",
+        "start_(Remarriage, S31)",
+        "Remarriage \\== Previous_marriage",
+        "is_before(Start_previous_marriage, S31)",
+        "last_day_year(Taxy, Last_day_year)",
+        "is_before(S31, Last_day_year)"
+      ],
+      "conclusion": "s2_a_2_A(Taxp, Remarriage, Previous_marriage, S31, Taxy)",
+      "constants": {},
+      "supporting_span": "(A) if the taxpayer has remarried at any time before the close of the taxable year, or",
+      "span_source": "comment",
+      "predicate": "s2_a_2_A/5",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_a_rule_7",
+      "conditions": [
+        "NOT (nonresident_alien_(Someone_is_nra) AND (agent_(Someone_is_nra, Taxp) OR agent_(Someone_is_nra, Spouse)) AND (NOT start_(Someone_is_nra, _) OR (start_(Someone_is_nra, Start_nra) AND last_day_year(Taxy, Last_day_year) AND is_before(Start_nra, Last_day_year))) AND (NOT end_(Someone_is_nra, _) OR (end_(Someone_is_nra, End_nra) AND first_day_year(Taxy, First_day_year) AND is_before(First_day_year, End_nra))))"
+      ],
+      "conclusion": "s2_a_2_B(Taxp, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "span_source": "comment",
+      "predicate": "s2_a_2_B/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_63_d", "variables": [{"variable_name": "ItemizedDeductions", "description": "Deductions allowable under the chapter excluding specified items", "supporting_span": "the term \"itemized deductions\" means the deductions allowable under this chapter other than-"}, {"variable_name": "AdjustedGrossIncome", "description": "Income after allowable deductions", "supporting_span": "the deductions allowable in arriving at adjusted gross income"}, {"variable_name": "PersonalExemptions", "description": "Deduction for personal exemptions provided by section 151", "supporting_span": "the deduction for personal exemptions provided by section 151"}]  
+
+
+
+
+
+
+
+
+}

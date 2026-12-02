@@ -1,0 +1,10 @@
+{"unit_id": "section_68_a", "variables": [{"variable_name": "Individual", "description": "Taxpayer subject to deduction limitation", "supporting_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount"}, {"variable_name": "AdjustedGrossIncome", "description": "Taxpayer's gross income after deductions", "supporting_span": "adjusted gross income"}, {"variable_name": "ApplicableAmount", "description": "Income threshold for deduction limitation", "supporting_span": "the applicable amount"}, {"variable_name": "ItemizedDeductions", "description": "Allowable deductions before limitation", "supporting_span": "itemized deductions otherwise allowable for the taxable year"}, {"variable_name": "TaxableYear", "description": "Year for which deductions are calculated", "supporting_span": "taxable year"}]  
+
+
+
+
+
+
+
+
+}

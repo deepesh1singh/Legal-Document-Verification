@@ -1,0 +1,59 @@
+{
+  "unit_id": "section_151_a",
+  "section_id": "section_151",
+  "unit_label": "151(a)",
+  "statute_text": "\u00a7151. Allowance of deductions for personal exemptions\n\n(a) Allowance of deductions\n\nIn the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+  "variables": [
+    {
+      "variable_name": "Individual",
+      "description": "The taxpayer for whom exemptions are claimed",
+      "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_individual_taxpayer",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual"
+      ],
+      "description": "The taxpayer is an individual eligible for personal exemptions",
+      "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_personal_exemptions",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Individual"
+      ],
+      "description": "The individual has personal exemptions as deductions",
+      "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "exemption_amount_for_individual",
+      "predicate_type": "datatype",
+      "arguments": [
+        "Individual",
+        "decimal"
+      ],
+      "description": "The amount of personal exemptions for an individual",
+      "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_151_a_rule_1",
+      "conditions": [
+        "is_individual_taxpayer(Individual)"
+      ],
+      "conclusion": "has_personal_exemptions(Individual)",
+      "constants": {},
+      "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "explanation": "Individual taxpayers are allowed personal exemptions as deductions."
+    }
+  ],
+  "warnings": []
+}

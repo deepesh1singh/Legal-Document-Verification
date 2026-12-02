@@ -1,0 +1,299 @@
+{
+  "unit_id": "section_63_c",
+  "section_id": "section_63",
+  "unit_label": "63(c)",
+  "statute_text": "§63. Taxable income defined\n\n(c) Standard deduction\n\nFor purposes of this subtitle-\n\n(1) In general\n\nExcept as otherwise provided in this subsection, the term \"standard deduction\" means the sum of-\n\n(A) the basic standard deduction, and\n\n(B) the additional standard deduction.\n\n(2) Basic standard deduction\n\nFor purposes of paragraph (1), the basic standard deduction is-\n\n(A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of-\n\n(i) a joint return, or\n\n(ii) a surviving spouse (as defined in section 2(a)),\n\n(B) $4,400 in the case of a head of household (as defined in section 2(b)), or\n\n(C) $3,000 in any other case.\n\n(3) Additional standard deduction for aged and blind\n\nFor purposes of paragraph (1), the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).\n\n(5) Limitation on basic standard deduction in the case of certain dependents\n\nIn the case of an individual with respect to whom a deduction under section 151 is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of-\n\n(A) $500, or\n\n(B) the sum of $250 and such individual's earned income.\n\n(6) Certain individuals, etc., not eligible for standard deduction\n\nIn the case of-\n\n(A) a married individual filing a separate return where either spouse itemizes deductions,\n\n(B) a nonresident alien individual, or\n\n(D) an estate or trust, common trust fund, or partnership,\n\nthe standard deduction shall be zero.\n\n(7) Special rules for taxable years 2018 through 2025\n\nIn the case of a taxable year beginning after December 31, 2017, and before January 1, 2026-\n\nParagraph (2) shall be applied-\n\n(i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and\n\n(ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_63_c_rule_1",
+      "conditions": [
+        "s63_c_1(Taxp, Taxy, Standed)"
+      ],
+      "conclusion": "s63_c(Taxp, Taxy, Standed)",
+      "constants": {},
+      "supporting_span": "(c) Standard deduction For purposes of this subtitle-",
+      "span_source": "comment",
+      "predicate": "s63_c/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_2",
+      "conditions": [
+        "(s63_c_6(Taxp, Taxy, Standed) OR (NOT s63_c_6(Taxp, Taxy, _) AND s63_c_1_A(Taxp, Taxy, Bassd) AND s63_c_1_B(Taxp, Taxy, Addsd) AND Standed is Bassd + Addsd))"
+      ],
+      "conclusion": "s63_c_1(Taxp, Taxy, Standed)",
+      "constants": {},
+      "supporting_span": "(1) In general Except as otherwise provided in this subsection, the term \"standard deduction\" means the sum of-",
+      "span_source": "comment",
+      "predicate": "s63_c_1/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_3",
+      "conditions": [
+        "s63_c_2(Taxp, Taxy, Basic_amount)",
+        "((s63_c_5(Taxp, _, _, Taxy, Max_amount) AND Bassd is min(Basic_amount, Max_amount)) OR (NOT s63_c_5(Taxp, _, _, Taxy, _) AND Bassd is Basic_amount))"
+      ],
+      "conclusion": "s63_c_1_A(Taxp, Taxy, Bassd)",
+      "constants": {},
+      "supporting_span": "(A) the basic standard deduction, and",
+      "span_source": "comment",
+      "predicate": "s63_c_1_A/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_4",
+      "conditions": [
+        "s63_c_3(Taxp, Addsd, Taxy)"
+      ],
+      "conclusion": "s63_c_1_B(Taxp, Taxy, Addsd)",
+      "constants": {},
+      "supporting_span": "(B) the additional standard deduction.",
+      "span_source": "comment",
+      "predicate": "s63_c_1_B/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_5",
+      "conditions": [
+        "((s63_c_2_A(Taxp, Taxy, Multiplier) AND NOT s63_c_2_B(Taxp, Taxy, _) AND s63_c_2_C(Taxy, Default_amount) AND Bassd is Multiplier * Default_amount) OR (NOT s63_c_2_A(Taxp, Taxy, _) AND s63_c_2_B(Taxp, Taxy, Bassd)) OR (NOT s63_c_2_A(Taxp, Taxy, _) AND NOT s63_c_2_B(Taxp, Taxy, _) AND s63_c_2_C(Taxy, Bassd)))"
+      ],
+      "conclusion": "s63_c_2(Taxp, Taxy, Bassd)",
+      "constants": {},
+      "supporting_span": "(2) Basic standard deduction For purposes of paragraph (1), the basic standard deduction is-",
+      "span_source": "comment",
+      "predicate": "s63_c_2/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_6",
+      "conditions": [
+        "(s63_c_2_A_i(Taxp, _, Taxy) OR s63_c_2_A_ii(Taxp, Taxy))",
+        "Multiplier is 2"
+      ],
+      "conclusion": "s63_c_2_A(Taxp, Taxy, Multiplier)",
+      "constants": {
+        "multiplier": "2"
+      },
+      "supporting_span": "(A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of-",
+      "span_source": "comment",
+      "predicate": "s63_c_2_A/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_7",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "joint_return_(Joint_return)",
+        "agent_(Joint_return, Taxp)",
+        "agent_(Joint_return, Spouse)",
+        "first_day_year(Taxy, First_day)",
+        "start_(Joint_return, First_day)",
+        "last_day_year(Taxy, Last_day)",
+        "end_(Joint_return, Last_day)"
+      ],
+      "conclusion": "s63_c_2_A_i(Taxp, Joint_return, Taxy)",
+      "constants": {},
+      "supporting_span": "(i) a joint return, or",
+      "span_source": "comment",
+      "predicate": "s63_c_2_A_i/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_8",
+      "conditions": [
+        "s2_a(Taxp, _, Taxy)"
+      ],
+      "conclusion": "s63_c_2_A_ii(Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(ii) a surviving spouse (as defined in section 2(a)),",
+      "span_source": "comment",
+      "predicate": "s63_c_2_A_ii/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_9",
+      "conditions": [
+        "s2_b(Taxp, _, Taxy)",
+        "(s63_c_7_i(Taxy, Bassd) OR (NOT s63_c_7_i(Taxy, _) AND Bassd is 4400))"
+      ],
+      "conclusion": "s63_c_2_B(Taxp, Taxy, Bassd)",
+      "constants": {
+        "amount": "4400"
+      },
+      "supporting_span": "(B) $4,400 in the case of a head of household (as defined in section 2(b)), or",
+      "span_source": "comment",
+      "predicate": "s63_c_2_B/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_10",
+      "conditions": [
+        "(s63_c_7_ii(Taxy, Bassd) OR (NOT s63_c_7_ii(Taxy, _) AND Bassd is 3000))"
+      ],
+      "conclusion": "s63_c_2_C(Taxy, Bassd)",
+      "constants": {
+        "amount": "3000"
+      },
+      "supporting_span": "(C) $3,000 in any other case.",
+      "span_source": "comment",
+      "predicate": "s63_c_2_C/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_11",
+      "conditions": [
+        "s63_f(Taxp, Addsd, Taxy)"
+      ],
+      "conclusion": "s63_c_3(Taxp, Addsd, Taxy)",
+      "constants": {},
+      "supporting_span": "(3) Additional standard deduction for aged and blind For purposes of paragraph (1), the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).",
+      "span_source": "comment",
+      "predicate": "s63_c_3/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_12",
+      "conditions": [
+        "(s151_b_applies(S45, Taxp, Taxy) OR s151_c_applies(S45, Taxp, Taxy))",
+        "Amount1 is 500",
+        "gross_income(Taxp, Taxy, Grossinc)",
+        "Amount2 is 250 + Grossinc",
+        "Bassd is max(Amount1, Amount2)"
+      ],
+      "conclusion": "s63_c_5(Taxp, S45, Grossinc, Taxy, Bassd)",
+      "constants": {
+        "amount": "500",
+        "base_amount": "250"
+      },
+      "supporting_span": "(5) Limitation on basic standard deduction in the case of certain dependents In the case of an individual with respect to whom a deduction under section 151 is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of- (A) $500, or (B) the sum of $250 and such individual's earned income.",
+      "span_source": "comment",
+      "predicate": "s63_c_5/5",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_13",
+      "conditions": [
+        "(s63_c_6_A(Taxp, _, _, Taxy) OR s63_c_6_B(Taxp, Taxy) OR s63_c_6_D(Taxp, Taxy))",
+        "Standed is 0"
+      ],
+      "conclusion": "s63_c_6(Taxp, Taxy, Standed)",
+      "constants": {
+        "value": "0"
+      },
+      "supporting_span": "(6) Certain individuals, etc., not eligible for standard deduction",
+      "span_source": "comment",
+      "predicate": "s63_c_6/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_14",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND start_(Joint_return, First_day_year) AND end_(Joint_return, Last_day_year))",
+        "deduction_(Itemded)",
+        "(agent_(Itemded, Taxp) OR agent_(Itemded, Spouse))",
+        "start_(Itemded, Start)",
+        "is_before(First_day_year, Start)",
+        "is_before(Start, Last_day_year)"
+      ],
+      "conclusion": "s63_c_6_A(Taxp, Spouse, Itemded, Taxy)",
+      "constants": {},
+      "supporting_span": "In the case of- (A) a married individual filing a separate return where either spouse itemizes deductions,",
+      "span_source": "comment",
+      "predicate": "s63_c_6_A/4",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_15",
+      "conditions": [
+        "nonresident_alien_(Taxp_is_nra)",
+        "agent_(Taxp_is_nra, Taxp)",
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "(NOT start_(Taxp_is_nra, _) OR (start_(Taxp_is_nra, Start_nra) AND is_before(Start_nra, Last_day_year)))",
+        "(NOT end_(Taxp_is_nra, _) OR (end_(Taxp_is_nra, End_nra) AND is_before(First_day_year, End_nra)))"
+      ],
+      "conclusion": "s63_c_6_B(Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) a nonresident alien individual, or",
+      "span_source": "comment",
+      "predicate": "s63_c_6_B/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_16",
+      "conditions": [
+        "business_trust_(Taxp_is_trust)",
+        "agent_(Taxp_is_trust, Taxp)",
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "(NOT start_(Taxp_is_trust, _) OR (start_(Taxp_is_trust, Start_trust) AND is_before(Start_trust, Last_day_year)))",
+        "(NOT end_(Taxp_is_trust, _) OR (end_(Taxp_is_trust, End_trust) AND is_before(First_day_year, End_trust)))"
+      ],
+      "conclusion": "s63_c_6_D(Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(D) an estate or trust, common trust fund, or partnership,",
+      "span_source": "comment",
+      "predicate": "s63_c_6_D/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_17",
+      "conditions": [
+        "Taxy > 2017",
+        "Taxy < 2026",
+        "Amount is 18000"
+      ],
+      "conclusion": "s63_c_7_i(Taxy, Amount)",
+      "constants": {
+        "threshold_low": "2017",
+        "threshold_high": "2026",
+        "amount": "18000"
+      },
+      "supporting_span": "the standard deduction shall be zero. (7) Special rules for taxable years 2018 through 2025 In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026- Paragraph (2) shall be applied- (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and",
+      "span_source": "comment",
+      "predicate": "s63_c_7_i/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_c_rule_18",
+      "conditions": [
+        "Taxy > 2017",
+        "Taxy < 2026",
+        "Amount is 12000"
+      ],
+      "conclusion": "s63_c_7_ii(Taxy, Amount)",
+      "constants": {
+        "threshold_low": "2017",
+        "threshold_high": "2026",
+        "amount": "12000"
+      },
+      "supporting_span": "(ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+      "span_source": "comment",
+      "predicate": "s63_c_7_ii/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    }
+  ]
+}

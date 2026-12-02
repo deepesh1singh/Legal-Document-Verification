@@ -1,0 +1,46 @@
+{
+  "unit_id": "section_151_full",
+  "section_id": "section_151",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_151_full_rule_1",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "((s7703(Taxp, Spouse, _, Taxy) AND joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND start_(Joint_return, First_day_year) AND end_(Joint_return, Last_day_year) AND s151_individual(Taxp, Total_ex_taxpayer, Indiv_list_taxpayer, Ex_list_taxpayer, Taxy) AND s151_individual(Spouse, Total_ex_spouse, Indiv_list_spouse, Ex_list_spouse, Taxy) AND S2 is Total_ex_taxpayer + Total_ex_spouse AND append(Indiv_list_taxpayer, Indiv_list_spouse, Person_list) AND append(Ex_list_taxpayer, Ex_list_spouse, Exemptions_list)) OR (NOT (s7703(Taxp, Spouse, _, Taxy) AND joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND start_(Joint_return, First_day_year) AND end_(Joint_return, Last_day_year)) AND s151_individual(Taxp, S2, Person_list, Exemptions_list, Taxy)))"
+      ],
+      "conclusion": "s151(Taxp, S2, Person_list, Exemptions_list, Taxy)",
+      "constants": {},
+      "supporting_span": "§151. Allowance of deductions for personal exemptions",
+      "span_source": "comment",
+      "predicate": "s151/5",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_full_rule_2",
+      "conditions": [
+        "s151_b(Taxp, Exemption_amount_self, Taxy)",
+        "findall((Person, Exemption), s151_b(Taxp, Person, Exemption, Taxy), List_b)",
+        "append([(Taxp, Exemption_amount_self)], List_b, List_b_2)",
+        "list_to_set(List_b_2, Set_b)",
+        "findall((Person, Exemption), s151_c(Taxp, Person, Exemption, Taxy), List_c)",
+        "list_to_set(List_c, Set_c)",
+        "append(Set_b, Set_c, List_all_exemptions)",
+        "findall(Person, member((Person, _), List_all_exemptions), Person_list)",
+        "findall(Exemption, member((_, Exemption), List_all_exemptions), Exemptions_list)",
+        "sum_list(Exemptions_list, S2)"
+      ],
+      "conclusion": "s151_individual(Taxp, S2, Person_list, Exemptions_list, Taxy)",
+      "constants": {},
+      "supporting_span": "",
+      "span_source": "none",
+      "predicate": "s151_individual/5",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    }
+  ]
+}

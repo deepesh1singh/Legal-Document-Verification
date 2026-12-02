@@ -1,0 +1,30 @@
+{
+  "unit_id": "section_3301_full",
+  "variables": [
+    {
+      "variable_name": "Employer",
+      "description": "Entity required to pay excise tax",
+      "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax"
+    },
+    {
+      "variable_name": "CalendarYear",
+      "description": "Taxable period for excise tax calculation",
+      "supporting_span": "for each calendar year"
+    },
+    {
+      "variable_name": "ExciseTaxRate",
+      "description": "Percentage rate applied to wages for tax calculation",
+      "supporting_span": "equal to 6 percent of the total wages"
+    },
+    {
+      "variable_name": "TotalWages",
+      "description": "Amount of wages subject to excise tax",
+      "supporting_span": "equal to 6 percent of the total wages"
+    },
+    {
+      "variable_name": "Employment",
+      "description": "Relationship between employer and employee",
+      "supporting_span": "with respect to employment (as defined in section 3306(c))"
+    }
+  ]
+}

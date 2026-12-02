@@ -1,0 +1,445 @@
+{
+  "unit_id": "section_63_c",
+  "section_id": "section_63",
+  "unit_label": "63(c)",
+  "statute_text": "\u00a763. Taxable income defined\n\n(c) Standard deduction\n\nFor purposes of this subtitle-\n\n(1) In general\n\nExcept as otherwise provided in this subsection, the term \"standard deduction\" means the sum of-\n\n(A) the basic standard deduction, and\n\n(B) the additional standard deduction.\n\n(2) Basic standard deduction\n\nFor purposes of paragraph (1), the basic standard deduction is-\n\n(A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of-\n\n(i) a joint return, or\n\n(ii) a surviving spouse (as defined in section 2(a)),\n\n(B) $4,400 in the case of a head of household (as defined in section 2(b)), or\n\n(C) $3,000 in any other case.\n\n(3) Additional standard deduction for aged and blind\n\nFor purposes of paragraph (1), the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).\n\n(5) Limitation on basic standard deduction in the case of certain dependents\n\nIn the case of an individual with respect to whom a deduction under section 151 is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of-\n\n(A) $500, or\n\n(B) the sum of $250 and such individual's earned income.\n\n(6) Certain individuals, etc., not eligible for standard deduction\n\nIn the case of-\n\n(A) a married individual filing a separate return where either spouse itemizes deductions,\n\n(B) a nonresident alien individual, or\n\n(D) an estate or trust, common trust fund, or partnership,\n\nthe standard deduction shall be zero.\n\n(7) Special rules for taxable years 2018 through 2025\n\nIn the case of a taxable year beginning after December 31, 2017, and before January 1, 2026-\n\nParagraph (2) shall be applied-\n\n(i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and\n\n(ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+  "variables": [
+    {
+      "variable_name": "StandardDeduction",
+      "description": "The sum of the basic standard deduction and the additional standard deduction.",
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction."
+    },
+    {
+      "variable_name": "BasicStandardDeduction",
+      "description": "The basic standard deduction amount for a taxpayer.",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a)), (B) $4,400 in the case of a head of household (as defined in section 2(b)), or (C) $3,000 in any other case."
+    },
+    {
+      "variable_name": "AdditionalStandardDeduction",
+      "description": "The additional standard deduction for aged and blind taxpayers.",
+      "supporting_span": "the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f)."
+    },
+    {
+      "variable_name": "HeadOfHousehold",
+      "description": "A taxpayer who is a head of household as defined in section 2(b).",
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))"
+    },
+    {
+      "variable_name": "SurvivingSpouse",
+      "description": "A surviving spouse as defined in section 2(a).",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))"
+    },
+    {
+      "variable_name": "JointReturn",
+      "description": "A joint return as defined in the statute.",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "The taxable year for which the standard deduction is calculated.",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))"
+    },
+    {
+      "variable_name": "EarnedIncome",
+      "description": "The earned income of an individual for a taxable year.",
+      "supporting_span": "the sum of $250 and such individual's earned income."
+    },
+    {
+      "variable_name": "Dependent",
+      "description": "An individual with respect to whom a deduction under section 151 is allowable to another taxpayer.",
+      "supporting_span": "In the case of an individual with respect to whom a deduction under section 151 is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins"
+    },
+    {
+      "variable_name": "EligibleIndividual",
+      "description": "An individual not eligible for the standard deduction.",
+      "supporting_span": "In the case of- (A) a married individual filing a separate return where either spouse itemizes deductions, (B) a nonresident alien individual, or (D) an estate or trust, common trust fund, or partnership, the standard deduction shall be zero."
+    },
+    {
+      "variable_name": "MarriedIndividual",
+      "description": "A married individual filing a separate return where either spouse itemizes deductions.",
+      "supporting_span": "In the case of- (A) a married individual filing a separate return where either spouse itemizes deductions"
+    },
+    {
+      "variable_name": "NonresidentAlienIndividual",
+      "description": "A nonresident alien individual.",
+      "supporting_span": "In the case of- (B) a nonresident alien individual"
+    },
+    {
+      "variable_name": "EstateOrTrust",
+      "description": "An estate, trust, common trust fund, or partnership.",
+      "supporting_span": "In the case of- (D) an estate or trust, common trust fund, or partnership"
+    },
+    {
+      "variable_name": "SpecialRules",
+      "description": "Special rules for taxable years 2018 through 2025.",
+      "supporting_span": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026"
+    },
+    {
+      "variable_name": "AdjustedBasicStandardDeduction",
+      "description": "The adjusted basic standard deduction amount for the special rules period.",
+      "supporting_span": "Paragraph (2) shall be applied- (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C)."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "standard_deduction_defined",
+      "predicate_type": "definition",
+      "arguments": [
+        "StandardDeduction"
+      ],
+      "description": "The standard deduction is the sum of the basic standard deduction and the additional standard deduction.",
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "basic_standard_deduction_defined",
+      "predicate_type": "definition",
+      "arguments": [
+        "BasicStandardDeduction"
+      ],
+      "description": "The basic standard deduction is the amount specified for different cases.",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a)), (B) $4,400 in the case of a head of household (as defined in section 2(b)), or (C) $3,000 in any other case.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "additional_standard_deduction_defined",
+      "predicate_type": "definition",
+      "arguments": [
+        "AdditionalStandardDeduction"
+      ],
+      "description": "The additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).",
+      "supporting_span": "the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).",
+      "constants": {}
+    },
+    {
+      "predicate_name": "basic_standard_deduction_for_joint_return",
+      "predicate_type": "status",
+      "arguments": [
+        "JointReturn",
+        "BasicStandardDeduction"
+      ],
+      "description": "A joint return has a basic standard deduction of 200 percent of the dollar amount in effect under subparagraph (C).",
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))",
+      "constants": {}
+    },
+    {
+      "predicate_name": "basic_standard_deduction_for_head_of_household",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "BasicStandardDeduction"
+      ],
+      "description": "A head of household has a basic standard deduction of $4,400.",
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))",
+      "constants": {}
+    },
+    {
+      "predicate_name": "basic_standard_deduction_for_other_cases",
+      "predicate_type": "status",
+      "arguments": [
+        "TaxableYear",
+        "BasicStandardDeduction"
+      ],
+      "description": "In other cases, the basic standard deduction is $3,000 for the taxable year.",
+      "supporting_span": "the basic standard deduction is- (C) $3,000 in any other case.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "basic_standard_deduction_limit_for_dependent",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent",
+        "BasicStandardDeduction"
+      ],
+      "description": "The basic standard deduction for a dependent does not exceed the greater of $500 or the sum of $250 and earned income.",
+      "supporting_span": "the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of- (A) $500, or (B) the sum of $250 and such individual's earned income.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "standard_deduction_zero_for_eligible_individuals",
+      "predicate_type": "status",
+      "arguments": [
+        "EligibleIndividual",
+        "StandardDeduction"
+      ],
+      "description": "Certain individuals are not eligible for the standard deduction.",
+      "supporting_span": "the standard deduction shall be zero.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "special_rules_for_taxable_years_2018_to_2025",
+      "predicate_type": "cross_reference",
+      "arguments": [
+        "SpecialRules"
+      ],
+      "description": "Special rules apply for taxable years 2018 through 2025.",
+      "supporting_span": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026",
+      "constants": {}
+    },
+    {
+      "predicate_name": "adjusted_basic_standard_deduction_for_special_rules",
+      "predicate_type": "status",
+      "arguments": [
+        "SpecialRules",
+        "AdjustedBasicStandardDeduction"
+      ],
+      "description": "Adjusted basic standard deduction amounts under special rules.",
+      "supporting_span": "Paragraph (2) shall be applied- (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_63_c_rule_1",
+      "conditions": [
+        "basic_standard_deduction_defined(BasicStandardDeduction)"
+      ],
+      "conclusion": "standard_deduction_defined(StandardDeduction)",
+      "constants": {
+        "threshold": "$3,000",
+        "rate": "200 percent"
+      },
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",
+      "explanation": "Defines the standard deduction as the sum of the basic and additional standard deductions."
+    },
+    {
+      "rule_id": "section_63_c_rule_3",
+      "conditions": [
+        "other_case(TaxableYear)"
+      ],
+      "conclusion": "basic_standard_deduction_defined(BasicStandardDeduction)",
+      "constants": {
+        "threshold": "$3,000",
+        "rate": "200 percent"
+      },
+      "supporting_span": "the basic standard deduction is- (C) $3,000 in any other case.",
+      "explanation": "Defines the basic standard deduction for other cases as $3,000."
+    },
+    {
+      "rule_id": "section_63_c_rule_5",
+      "conditions": [
+        "eligible_individual(EligibleIndividual)"
+      ],
+      "conclusion": "standard_deduction_zero_for_eligible_individuals(EligibleIndividual)",
+      "constants": {},
+      "supporting_span": "the standard deduction shall be zero.",
+      "explanation": "Certain individuals are not eligible for the standard deduction."
+    },
+    {
+      "rule_id": "section_63_c_rule_2",
+      "conditions": [
+        "head_of_household(HeadOfHousehold)"
+      ],
+      "conclusion": "basic_standard_deduction_defined(BasicStandardDeduction)",
+      "constants": {
+        "threshold": "$4,400",
+        "rate": "200 percent"
+      },
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))",
+      "explanation": "Defines the basic standard deduction for a head of household as $4,400."
+    },
+    {
+      "rule_id": "section_63_c_rule_6",
+      "conditions": [
+        "taxable_year_2018_to_2025(TaxableYear)"
+      ],
+      "conclusion": "adjusted_basic_standard_deduction_for_special_rules(SpecialRules)",
+      "constants": {
+        "threshold": "$18,000",
+        "rate": "$12,000"
+      },
+      "supporting_span": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026",
+      "explanation": "Special rules for taxable years 2018 through 2025 adjust basic standard deduction amounts."
+    },
+    {
+      "rule_id": "section_63_c_rule_4",
+      "conditions": [
+        "dependent(Dependent)"
+      ],
+      "conclusion": "basic_standard_deduction_limit_for_dependent(Dependent)",
+      "constants": {
+        "threshold": "$500",
+        "rate": "$250"
+      },
+      "supporting_span": "the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of- (A) $500, or (B) the sum of $250 and such individual's earned income.",
+      "explanation": "Limits the basic standard deduction for dependents to the greater of $500 or $250 plus earned income."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_63_c",
+      "rule_id": "section_63_c_rule_1",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "standard_deduction_defined(StandardDeduction)"
+    },
+    {
+      "unit_id": "section_63_c",
+      "rule_id": "section_63_c_rule_5",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "standard_deduction_zero_for_eligible_individuals(EligibleIndividual)"
+    },
+    {
+      "unit_id": "section_63_c",
+      "rule_id": "section_63_c_rule_4",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "basic_standard_deduction_limit_for_dependent(Dependent)"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 0,
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 1,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a)), (B) $4,400 in the case of a head of household (as defined in section 2(b)), or (C) $3,000 in any other case.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 3,
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 4,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 5,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 6,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 9,
+      "supporting_span": "In the case of- (A) a married individual filing a separate return where either spouse itemizes deductions, (B) a nonresident alien individual, or (D) an estate or trust, common trust fund, or partnership, the standard deduction shall be zero.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 10,
+      "supporting_span": "In the case of- (A) a married individual filing a separate return where either spouse itemizes deductions",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 11,
+      "supporting_span": "In the case of- (B) a nonresident alien individual",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 12,
+      "supporting_span": "In the case of- (D) an estate or trust, common trust fund, or partnership",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "variables",
+      "index": 14,
+      "supporting_span": "Paragraph (2) shall be applied- (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 0,
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 1,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a)), (B) $4,400 in the case of a head of household (as defined in section 2(b)), or (C) $3,000 in any other case.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 3,
+      "supporting_span": "the basic standard deduction is- (A) 200 percent of the dollar amount in effect under subparagraph (C) for the taxable year in the case of- (i) a joint return, or (ii) a surviving spouse (as defined in section 2(a))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 4,
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 5,
+      "supporting_span": "the basic standard deduction is- (C) $3,000 in any other case.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 6,
+      "supporting_span": "the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of- (A) $500, or (B) the sum of $250 and such individual's earned income.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "predicates",
+      "index": 9,
+      "supporting_span": "Paragraph (2) shall be applied- (i) by substituting \"$18,000\" for \"$4,400\" in subparagraph (B), and (ii) by substituting \"$12,000\" for \"$3,000\" in subparagraph (C).",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "rules",
+      "index": 0,
+      "supporting_span": "the term \"standard deduction\" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "rules",
+      "index": 1,
+      "supporting_span": "the basic standard deduction is- (C) $3,000 in any other case.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "rules",
+      "index": 3,
+      "supporting_span": "the basic standard deduction is- (B) $4,400 in the case of a head of household (as defined in section 2(b))",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_63_c",
+      "stage": "rules",
+      "index": 5,
+      "supporting_span": "the basic standard deduction applicable to such individual for such individual's taxable year shall not exceed the greater of- (A) $500, or (B) the sum of $250 and such individual's earned income.",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

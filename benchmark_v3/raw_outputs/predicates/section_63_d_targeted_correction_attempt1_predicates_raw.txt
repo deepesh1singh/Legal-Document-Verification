@@ -1,0 +1,10 @@
+{"unit_id": "section_63_d", "predicates": [{"predicate_name": "itemized_deductions_defined_by_section", "predicate_type": "definition", "arguments": ["ItemizedDeductions"], "description": "Itemized deductions are defined by section 63(d) as deductions allowable under this chapter excluding specified items.", "supporting_span": "the term \"itemized deductions\" means the deductions allowable under this chapter other than-", "constants": {}}, {"predicate_name": "itemized_deductions_exclude_adjusted_gross_income", "predicate_type": "exception", "arguments": ["AdjustedGrossIncome"], "description": "Itemized deductions exclude adjusted gross income deductions.", "supporting_span": "the deductions allowable in arriving at adjusted gross income, and", "constants": {}}, {"predicate_name": "itemized_deductions_exclude_personal_exemptions", "predicate_type": "exception", "arguments": ["PersonalExemptions"], "description": "Itemized deductions exclude personal exemptions provided by section 151.", "supporting_span": "the deduction for personal exemptions provided by section 151.", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

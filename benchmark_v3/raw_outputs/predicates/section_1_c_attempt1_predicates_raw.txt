@@ -1,0 +1,10 @@
+{"unit_id": "section_1_c", "predicates": [{"predicate_name": "is_unmarried_individual", "predicate_type": "status", "arguments": ["Individual"], "description": "An individual who is not married", "supporting_span": "every individual (other than a surviving spouse as defined in section 2(a) or the head of a household as defined in section 2(b)) who is not a married individual (as defined in section 7703)", "constants": {}}, {"predicate_name": "taxable_income_amount", "predicate_type": "datatype", "arguments": ["Individual", "TaxableIncomeAmount"], "description": "The actual amount of taxable income for an individual", "supporting_span": "taxable income is not over $22,100", "constants": {}}, {"predicate_name": "tax_liability_for_individual", "predicate_type": "definition", "arguments": ["Individual", "TaxableIncomeAmount", "TaxRate15Percent"], "description": "Tax liability calculated as 15% of taxable income", "supporting_span": "15% of taxable income if the taxable income is not over $22,100", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,125 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "employment_defined_by_section",
+      "predicate_type": "definition",
+      "arguments": ["Employment", "string"],
+      "description": "Defines the term Employment under section 3306(c)",
+      "supporting_span": "For purposes of this chapter, the term \"employment\" means any service, of whatever nature,",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "employment_within_us",
+      "predicate_type": "status",
+      "arguments": ["Employment", "Employer"],
+      "description": "Employment performed within the United States",
+      "supporting_span": "performed by an employee for the person employing him, irrespective of the citizenship or residence of either, within the United States",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employment_outside_us",
+      "predicate_type": "status",
+      "arguments": ["Employment", "EmploymentOutsideUS"],
+      "description": "Employment performed outside the United States by a U.S. citizen for an American employer",
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+      "constants": {}
+    },
+    {
+      "predicate_name": "excludes_agricultural_labor",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "AgriculturalLabor"],
+      "description": "Excludes agricultural labor from employment definition",
+      "supporting_span": "except- (1) agricultural labor unless-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "paid_remuneration_cash_20000",
+      "predicate_type": "status",
+      "arguments": ["Employment", "CashRemuneration"],
+      "description": "Employment where remuneration of $20,000 or more was paid in cash",
+      "supporting_span": "during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B))",
+      "constants": {}
+    },
+    {
+      "predicate_name": "employed_5_or_more_individuals",
+      "predicate_type": "status",
+      "arguments": ["Employment", "EmploymentPeriod"],
+      "description": "Employment involving 5 or more individuals employed for some portion of the day on 10 different days",
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B)) for some portion of the day (whether or not at the same moment of time) 5 or more individuals",
+      "constants": {}
+    },
+    {
+      "predicate_name": "excludes_alien_agricultural_labor",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "AlienAgriculturalLabor"],
+      "description": "Excludes agricultural labor performed by aliens admitted under specific immigration provisions",
+      "supporting_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+      "constants": {}
+    },
+    {
+      "predicate_name": "excludes_domestic_service",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes domestic service in private homes, colleges, etc.",
+      "supporting_span": "except- (2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who paid cash remuneration of $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_family_members",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of family members",
+      "support,span": "except- (5) (A) service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_government",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of government entities",
+      "supporting_span": "except- (6) service performed in the employ of the United States Government; (7) service performed in the employ of a State, or any political subdivision thereof",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_educational_institutions",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of educational institutions under certain conditions",
+      "supporting_span": "except- (10) (A) service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_foreign_government",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of foreign governments",
+      "supporting_span": "except- (11) service performed in the employ of a foreign government (including service as a consular or other officer or employee or a nondiplomatic representative)",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_international_organizations",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of international organizations",
+      "supporting_span": "except- (16) service performed in the employ of an international organization",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_service_to_penal_institutions",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed in the employ of penal institutions",
+      "supporting_span": "except- (21) service performed by a person committed to a penal institution",
+      "constants": {"string": "section 3306(c)"}
+    },
+    {
+      "predicate_name": "excludes_student_nurse_service",
+      "predicate_type": "exception",
+      "arguments": ["Employment", "string"],
+      "description": "Excludes service performed by student nurses in the employ of hospitals or training schools",
+      "supporting_span": "except- (13) service performed as a student nurse in the employ of a hospital or a nurses' training school by an individual who is enrolled and is regularly attending classes in a nurses' training school",
+      "constants": {"string": "section 3306(c)"}
+    }
+  ]
+}

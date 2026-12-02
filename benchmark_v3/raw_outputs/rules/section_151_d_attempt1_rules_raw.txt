@@ -1,0 +1,10 @@
+{"unit_id": "section_151_d", "rules": [{"rule_id": "section_151_d_rule_1", "conditions": ["exemption_amount_definition(ExemptionAmount)"], "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)", "constants": {"ExemptionAmount": 2000}, "supporting_span": "the term \"exemption amount\" means $2,000.", "explanation": "Defines the base exemption amount for individuals"}, {"rule_id": "section_151_d_rule_2", "conditions": ["exemption_amount_disallowed_for_dependent(TaxableYear, TaxableYear)"], "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)", "constants": {"ExemptionAmount": 0}, "supporting_span": "the exemption amount applicable to such individual for such individual's taxable year shall be zero", "explanation": "Exemption amount is zero when the individual has a dependent with allowable deduction"}, {"rule_id": "section_151_d_rule_3", "conditions": ["exemption_amount_reduced_by_percentage(TaxableYear, AdjustedGrossIncome, ApplicablePercentage)"], "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)", "constants": {"ExemptionAmount": 0}, "supporting_span": "the exemption amount shall be reduced by the applicable percentage", "explanation": "Exemption amount is reduced based on adjusted gross income exceeding applicable amount"}, {"rule_id": "section_151_d_rule_4", "conditions": ["exemption_amount_definition(ExemptionAmount)"], "conclusion": "exemption_amount_for_taxable_year(TaxableYear2018To2025, ExemptionAmount)", "constants": {"ExemptionAmount": 0}, "supporting_span": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, the term \"exemption amount\" means zero.", "explanation": "Special rules for taxable years 2018 through 2025"}]  
+
+
+
+
+
+
+
+
+}

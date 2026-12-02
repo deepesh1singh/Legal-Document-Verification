@@ -1,0 +1,165 @@
+{
+  "unit_id": "section_63_f",
+  "section_id": "section_63",
+  "unit_label": "63(f)",
+  "statute_text": "§63. Taxable income defined\n\n(f) Aged or blind additional amounts\n\n(1) Additional amounts for the aged\n\nThe taxpayer shall be entitled to an additional amount of $600-\n\n(A) for himself if he has attained age 65 before the close of his taxable year, and\n\n(B) for the spouse of the taxpayer if the spouse has attained age 65 before the close of the taxable year and an additional exemption is allowable to the taxpayer for such spouse under section 151(b).\n\n(2) Additional amount for blind\n\nThe taxpayer shall be entitled to an additional amount of $600-\n\n(A) for himself if he is blind at the close of the taxable year, and\n\n(B) for the spouse of the taxpayer if the spouse is blind as of the close of the taxable year and an additional exemption is allowable to the taxpayer for such spouse under section 151(b).\n\nFor purposes of subparagraph (B), if the spouse dies during the taxable year the determination of whether such spouse is blind shall be made as of the time of such death.\n\n(3) Higher amount for certain unmarried individuals\n\nIn the case of an individual who is not married and is not a surviving spouse, paragraphs (1) and (2) shall be applied by substituting \"$750\" for \"$600\".",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_63_f_rule_1",
+      "conditions": [
+        "s63_f_1(Taxp, Taxy, Counts_aged)",
+        "s63_f_2(Taxp, Taxy, Counts_blind)",
+        "(s63_f_3(Taxp, Taxy, Amount) OR (NOT s63_f_3(Taxp, Taxy, _) AND Amount is 600))",
+        "Additional_amounts is (Counts_blind + Counts_aged) * Amount"
+      ],
+      "conclusion": "s63_f(Taxp, Additional_amounts, Taxy)",
+      "constants": {
+        "amount": "600"
+      },
+      "supporting_span": "(f) Aged or blind additional amounts",
+      "span_source": "comment",
+      "predicate": "s63_f/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_2",
+      "conditions": [
+        "(IF s63_f_1_A(Taxp, Taxy) THEN Count1 is 1 ELSE Count1 is 0)",
+        "(IF s63_f_1_B(Taxp, _, Taxy) THEN Count2 is 1 ELSE Count2 is 0)",
+        "Counts is Count1 + Count2"
+      ],
+      "conclusion": "s63_f_1(Taxp, Taxy, Counts)",
+      "constants": {
+        "value_1": "1",
+        "value_2": "0"
+      },
+      "supporting_span": "(1) Additional amounts for the aged The taxpayer shall be entitled to an additional amount of $600-",
+      "span_source": "comment",
+      "predicate": "s63_f_1/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_3",
+      "conditions": [
+        "birth_(Taxp_birth)",
+        "agent_(Taxp_birth, Taxp)",
+        "start_(Taxp_birth, Day_of_birth)",
+        "last_day_year(Taxy, Last_day_year)",
+        "duration(Day_of_birth, Last_day_year, Time_since_birth)",
+        "Taxy65 is Taxy + 65",
+        "last_day_year(Taxy65, Last_day_year65)",
+        "duration(Last_day_year, Last_day_year65, Sixtyfive_years)",
+        "Time_since_birth >= Sixtyfive_years"
+      ],
+      "conclusion": "s63_f_1_A(Taxp, Taxy)",
+      "constants": {
+        "age": "65"
+      },
+      "supporting_span": "(A) for himself if he has attained age 65 before the close of his taxable year, and",
+      "span_source": "comment",
+      "predicate": "s63_f_1_A/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_4",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "birth_(Spouse_birth)",
+        "agent_(Spouse_birth, Spouse)",
+        "start_(Spouse_birth, Day_of_birth)",
+        "last_day_year(Taxy, Last_day_year)",
+        "duration(Day_of_birth, Last_day_year, Time_since_birth)",
+        "Taxy65 is Taxy + 65",
+        "last_day_year(Taxy65, Last_day_year65)",
+        "duration(Last_day_year, Last_day_year65, Sixtyfive_years)",
+        "Time_since_birth >= Sixtyfive_years",
+        "s151_b_applies(Taxp, Spouse, Taxy)"
+      ],
+      "conclusion": "s63_f_1_B(Taxp, Spouse, Taxy)",
+      "constants": {
+        "age": "65"
+      },
+      "supporting_span": "(B) for the spouse of the taxpayer if the spouse has attained age 65 before the close of the taxable year and an additional exemption is allowable to the taxpayer for such spouse under section 151(b).",
+      "span_source": "comment",
+      "predicate": "s63_f_1_B/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_5",
+      "conditions": [
+        "(IF s63_f_2_A(Taxp, Taxy) THEN Count1 is 1 ELSE Count1 is 0)",
+        "(IF s63_f_2_B(Taxp, _, Taxy) THEN Count2 is 600 ELSE Count2 is 0)",
+        "Counts is Count1 + Count2"
+      ],
+      "conclusion": "s63_f_2(Taxp, Taxy, Counts)",
+      "constants": {
+        "value_1": "1",
+        "value_2": "0",
+        "amount": "600"
+      },
+      "supporting_span": "(2) Additional amount for blind The taxpayer shall be entitled to an additional amount of $600-",
+      "span_source": "comment",
+      "predicate": "s63_f_2/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_6",
+      "conditions": [
+        "blindness_(Taxp_is_blind)",
+        "agent_(Taxp_is_blind, Taxp)",
+        "start_(Taxp_is_blind, Start_time)",
+        "last_day_year(Taxy, Last_day_year)",
+        "is_before(Start_time, Last_day_year)"
+      ],
+      "conclusion": "s63_f_2_A(Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(A) for himself if he is blind at the close of the taxable year, and",
+      "span_source": "comment",
+      "predicate": "s63_f_2_A/2",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_7",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "blindness_(Spouse_is_blind)",
+        "agent_(Spouse_is_blind, Spouse)",
+        "start_(Spouse_is_blind, Start_time)",
+        "last_day_year(Taxy, Last_day_year)",
+        "is_before(Start_time, Last_day_year)",
+        "s151_b_applies(Taxp, Spouse, Taxy)"
+      ],
+      "conclusion": "s63_f_2_B(Taxp, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) for the spouse of the taxpayer if the spouse is blind as of the close of the taxable year and an additional exemption is allowable to the taxpayer for such spouse under section 151(b).",
+      "span_source": "comment",
+      "predicate": "s63_f_2_B/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_f_rule_8",
+      "conditions": [
+        "NOT s7703(Taxp, _, _, Taxy)",
+        "NOT s2_a(Taxp, _, Taxy)",
+        "Amount is 750"
+      ],
+      "conclusion": "s63_f_3(Taxp, Taxy, Amount)",
+      "constants": {
+        "amount": "750"
+      },
+      "supporting_span": "For purposes of subparagraph (B), if the spouse dies during the taxable year the determination of whether such spouse is blind shall be made as of the time of such death. (3) Higher amount for certain unmarried individuals In the case of an individual who is not married and is not a surviving spouse, paragraphs (1) and (2) shall be applied by substituting \"$750\" for \"$600\".",
+      "span_source": "comment",
+      "predicate": "s63_f_3/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    }
+  ]
+}

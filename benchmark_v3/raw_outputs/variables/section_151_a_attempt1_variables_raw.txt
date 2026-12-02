@@ -1,0 +1,1 @@
+{"unit_id": "section_151_a", "variables": [{"variable_name": "Individual", "description": "The taxpayer for whom exemptions are claimed", "supporting_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income."}]}

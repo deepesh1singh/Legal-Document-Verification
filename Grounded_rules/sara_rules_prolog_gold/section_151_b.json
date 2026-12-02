@@ -1,0 +1,66 @@
+{
+  "unit_id": "section_151_b",
+  "section_id": "section_151",
+  "unit_label": "151(b)",
+  "statute_text": "§151. Allowance of deductions for personal exemptions\n\n(b) Taxpayer and spouse\n\nAn exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_151_b_rule_1",
+      "conditions": [],
+      "conclusion": "s151_b_applies(_, _)",
+      "constants": {},
+      "supporting_span": "(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "span_source": "comment",
+      "predicate": "s151_b_applies/2",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_b_rule_2",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))",
+        "NOT s152(Spouse, _, Taxy)",
+        "gross_income(Spouse, Taxy, 0)"
+      ],
+      "conclusion": "s151_b_applies(Taxp, Spouse, Taxy)",
+      "constants": {
+        "gross_income": "0"
+      },
+      "supporting_span": "(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "span_source": "same_predicate:s151_b_applies",
+      "predicate": "s151_b_applies/3",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_b_rule_3",
+      "conditions": [
+        "s151_b_applies(Taxp, Taxy)",
+        "s151_d(Taxp, Ea, Taxy)"
+      ],
+      "conclusion": "s151_b(Taxp, Ea, Taxy)",
+      "constants": {},
+      "supporting_span": "(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "span_source": "child_predicate:s151_b_applies",
+      "predicate": "s151_b/3",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_b_rule_4",
+      "conditions": [
+        "s151_b_applies(Taxp, Spouse, Taxy)",
+        "s151_d(Taxp, Ea, Taxy)"
+      ],
+      "conclusion": "s151_b(Taxp, Spouse, Ea, Taxy)",
+      "constants": {},
+      "supporting_span": "(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "span_source": "child_predicate:s151_b_applies",
+      "predicate": "s151_b/4",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    }
+  ]
+}

@@ -1,0 +1,1757 @@
+{
+  "schema_version": "sara-gold-vs-llm-2",
+  "metadata": {
+    "schema_version": "sara-gold-vs-llm-2",
+    "generated_at": "2026-11-06T00:35:58+00:00",
+    "judge_model": "qwen3:8b",
+    "judge_seed": 0,
+    "prompt_version": "sara-semantic-sim-v1",
+    "combined_prompt_version": "combined-v1",
+    "temperature": 0.0,
+    "selection_mode": "per-section",
+    "gold_dir": "D:\\MTP 1\\Legal_Benchmark_Generation\\Grounded_rules\\sara_rules_prolog_gold",
+    "llm_dir": "D:\\MTP 1\\Legal_Benchmark_Generation\\benchmark_v3\\final_outputs\\units",
+    "sections": [
+      "section_3301_full",
+      "section_1_a",
+      "section_1_b",
+      "section_1_c",
+      "section_1_d",
+      "section_3306_a",
+      "section_3306_b",
+      "section_3306_c",
+      "section_63_a",
+      "section_63_b",
+      "section_63_c",
+      "section_63_d",
+      "section_63_f",
+      "section_63_g",
+      "section_2_a",
+      "section_2_b",
+      "section_7703_a",
+      "section_7703_b",
+      "section_151_a",
+      "section_151_b",
+      "section_151_c",
+      "section_151_d",
+      "section_152_a",
+      "section_152_b",
+      "section_152_c",
+      "section_152_d",
+      "section_68_a",
+      "section_68_b",
+      "section_68_f"
+    ],
+    "llm_calls_this_run": 0,
+    "cache_hits_this_run": 1183,
+    "selection": "per section: the single (gold rule, LLM rule) pair with the highest combined similarity; ties broken by rule similarity, then span similarity, then file order",
+    "scores": "rule/span/combined similarity are integers 0-100 given directly by the judge model; none is computed by formula"
+  },
+  "summary": {
+    "selection_mode": "per-section",
+    "sections_compared": 29,
+    "sections_with_a_selected_pair": 28,
+    "sections_without_a_pair": [
+      {
+        "section": "section_63_g",
+        "gold_rules": 0,
+        "llm_rules": 1,
+        "reason": "no rules on one side"
+      }
+    ],
+    "total_gold_rules": 190,
+    "total_llm_rules": 108,
+    "pairs_evaluated": 1091,
+    "mean_rule_similarity": 77.5,
+    "mean_span_similarity": 91.93,
+    "mean_combined_similarity": 88.29,
+    "mean_basis": "mean over the selected pairs only: one pair per section, the one with the highest combined similarity",
+    "per_section": [
+      {
+        "section": "section_3301_full",
+        "unit_label": "3301",
+        "gold_rules": 1,
+        "llm_rules": 1,
+        "pairs_compared": 1,
+        "selected": true,
+        "gold_rule_id": "section_3301_full_rule_1",
+        "llm_rule_id": "section_3301_full_rule_1",
+        "rule_similarity": 50,
+        "span_similarity": 100,
+        "combined_similarity": 40
+      },
+      {
+        "section": "section_1_a",
+        "unit_label": "1(a)",
+        "gold_rules": 9,
+        "llm_rules": 5,
+        "pairs_compared": 45,
+        "selected": true,
+        "gold_rule_id": "section_1_a_rule_5",
+        "llm_rule_id": "section_1_a_rule_1",
+        "rule_similarity": 50,
+        "span_similarity": 85,
+        "combined_similarity": 40
+      },
+      {
+        "section": "section_1_b",
+        "unit_label": "1(b)",
+        "gold_rules": 6,
+        "llm_rules": 5,
+        "pairs_compared": 30,
+        "selected": true,
+        "gold_rule_id": "section_1_b_rule_4",
+        "llm_rule_id": "section_1_b_rule_3",
+        "rule_similarity": 50,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_1_c",
+        "unit_label": "1(c)",
+        "gold_rules": 6,
+        "llm_rules": 5,
+        "pairs_compared": 30,
+        "selected": true,
+        "gold_rule_id": "section_1_c_rule_2",
+        "llm_rule_id": "section_1_c_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_1_d",
+        "unit_label": "1(d)",
+        "gold_rules": 6,
+        "llm_rules": 5,
+        "pairs_compared": 30,
+        "selected": true,
+        "gold_rule_id": "section_1_d_rule_2",
+        "llm_rule_id": "section_1_d_rule_1",
+        "rule_similarity": 70,
+        "span_similarity": 100,
+        "combined_similarity": 85
+      },
+      {
+        "section": "section_3306_a",
+        "unit_label": "3306(a)",
+        "gold_rules": 14,
+        "llm_rules": 4,
+        "pairs_compared": 56,
+        "selected": true,
+        "gold_rule_id": "section_3306_a_rule_2",
+        "llm_rule_id": "section_3306_a_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 70,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_3306_b",
+        "unit_label": "3306(b)",
+        "gold_rules": 11,
+        "llm_rules": 9,
+        "pairs_compared": 99,
+        "selected": true,
+        "gold_rule_id": "section_3306_b_rule_10",
+        "llm_rule_id": "section_3306_b_rule_8",
+        "rule_similarity": 70,
+        "span_similarity": 85,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_3306_c",
+        "unit_label": "3306(c)",
+        "gold_rules": 23,
+        "llm_rules": 13,
+        "pairs_compared": 299,
+        "selected": true,
+        "gold_rule_id": "section_3306_c_rule_8",
+        "llm_rule_id": "section_3306_c_rule_5",
+        "rule_similarity": 70,
+        "span_similarity": 98,
+        "combined_similarity": 85
+      },
+      {
+        "section": "section_63_a",
+        "unit_label": "63(a)",
+        "gold_rules": 1,
+        "llm_rules": 1,
+        "pairs_compared": 1,
+        "selected": true,
+        "gold_rule_id": "section_63_a_rule_1",
+        "llm_rule_id": "section_63_a_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_63_b",
+        "unit_label": "63(b)",
+        "gold_rules": 3,
+        "llm_rules": 2,
+        "pairs_compared": 6,
+        "selected": true,
+        "gold_rule_id": "section_63_b_rule_1",
+        "llm_rule_id": "section_63_b_rule_2",
+        "rule_similarity": 95,
+        "span_similarity": 70,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_63_c",
+        "unit_label": "63(c)",
+        "gold_rules": 18,
+        "llm_rules": 6,
+        "pairs_compared": 108,
+        "selected": true,
+        "gold_rule_id": "section_63_c_rule_13",
+        "llm_rule_id": "section_63_c_rule_5",
+        "rule_similarity": 70,
+        "span_similarity": 20,
+        "combined_similarity": 96
+      },
+      {
+        "section": "section_63_d",
+        "unit_label": "63(d)",
+        "gold_rules": 2,
+        "llm_rules": 2,
+        "pairs_compared": 4,
+        "selected": true,
+        "gold_rule_id": "section_63_d_rule_2",
+        "llm_rule_id": "section_63_d_rule_2",
+        "rule_similarity": 85,
+        "span_similarity": 70,
+        "combined_similarity": 60
+      },
+      {
+        "section": "section_63_f",
+        "unit_label": "63(f)",
+        "gold_rules": 8,
+        "llm_rules": 3,
+        "pairs_compared": 24,
+        "selected": true,
+        "gold_rule_id": "section_63_f_rule_3",
+        "llm_rule_id": "section_63_f_rule_1",
+        "rule_similarity": 70,
+        "span_similarity": 85,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_63_g",
+        "unit_label": "63(g)",
+        "gold_rules": 0,
+        "llm_rules": 1,
+        "pairs_compared": 0,
+        "selected": false
+      },
+      {
+        "section": "section_2_a",
+        "unit_label": "2(a)",
+        "gold_rules": 7,
+        "llm_rules": 2,
+        "pairs_compared": 14,
+        "selected": true,
+        "gold_rule_id": "section_2_a_rule_7",
+        "llm_rule_id": "section_2_a_rule_2",
+        "rule_similarity": 70,
+        "span_similarity": 95,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_2_b",
+        "unit_label": "2(b)",
+        "gold_rules": 14,
+        "llm_rules": 10,
+        "pairs_compared": 140,
+        "selected": true,
+        "gold_rule_id": "section_2_b_rule_10",
+        "llm_rule_id": "section_2_b_rule_8",
+        "rule_similarity": 25,
+        "span_similarity": 100,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_7703_a",
+        "unit_label": "7703(a)",
+        "gold_rules": 3,
+        "llm_rules": 3,
+        "pairs_compared": 9,
+        "selected": true,
+        "gold_rule_id": "section_7703_a_rule_3",
+        "llm_rule_id": "section_7703_rule_3",
+        "rule_similarity": 70,
+        "span_similarity": 100,
+        "combined_similarity": 96
+      },
+      {
+        "section": "section_7703_b",
+        "unit_label": "7703(b)",
+        "gold_rules": 5,
+        "llm_rules": 3,
+        "pairs_compared": 15,
+        "selected": true,
+        "gold_rule_id": "section_7703_b_rule_2",
+        "llm_rule_id": "section_7703_b_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_151_a",
+        "unit_label": "151(a)",
+        "gold_rules": 1,
+        "llm_rules": 1,
+        "pairs_compared": 1,
+        "selected": true,
+        "gold_rule_id": "section_151_a_rule_1",
+        "llm_rule_id": "section_151_a_rule_1",
+        "rule_similarity": 85,
+        "span_similarity": 98,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_151_b",
+        "unit_label": "151(b)",
+        "gold_rules": 4,
+        "llm_rules": 2,
+        "pairs_compared": 8,
+        "selected": true,
+        "gold_rule_id": "section_151_b_rule_2",
+        "llm_rule_id": "section_151_b_rule_2",
+        "rule_similarity": 70,
+        "span_similarity": 100,
+        "combined_similarity": 55
+      },
+      {
+        "section": "section_151_c",
+        "unit_label": "151(c)",
+        "gold_rules": 2,
+        "llm_rules": 1,
+        "pairs_compared": 2,
+        "selected": true,
+        "gold_rule_id": "section_151_c_rule_2",
+        "llm_rule_id": "section_151_c_rule_1",
+        "rule_similarity": 70,
+        "span_similarity": 100,
+        "combined_similarity": 75
+      },
+      {
+        "section": "section_151_d",
+        "unit_label": "151(d)",
+        "gold_rules": 7,
+        "llm_rules": 4,
+        "pairs_compared": 28,
+        "selected": true,
+        "gold_rule_id": "section_151_d_rule_2",
+        "llm_rule_id": "section_151_d_rule_1",
+        "rule_similarity": 85,
+        "span_similarity": 98,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_152_a",
+        "unit_label": "152(a)",
+        "gold_rules": 3,
+        "llm_rules": 2,
+        "pairs_compared": 6,
+        "selected": true,
+        "gold_rule_id": "section_152_a_rule_3",
+        "llm_rule_id": "section_152_a_rule_3",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_152_b",
+        "unit_label": "152(b)",
+        "gold_rules": 3,
+        "llm_rules": 2,
+        "pairs_compared": 6,
+        "selected": true,
+        "gold_rule_id": "section_152_b_rule_2",
+        "llm_rule_id": "section_152_b_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_152_c",
+        "unit_label": "152(c)",
+        "gold_rules": 10,
+        "llm_rules": 6,
+        "pairs_compared": 60,
+        "selected": true,
+        "gold_rule_id": "section_152_c_rule_6",
+        "llm_rule_id": "section_152_c_rule_4",
+        "rule_similarity": 85,
+        "span_similarity": 100,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_152_d",
+        "unit_label": "152(d)",
+        "gold_rules": 14,
+        "llm_rules": 3,
+        "pairs_compared": 42,
+        "selected": true,
+        "gold_rule_id": "section_152_d_rule_4",
+        "llm_rule_id": "section_152_d_rule_2",
+        "rule_similarity": 85,
+        "span_similarity": 100,
+        "combined_similarity": 100
+      },
+      {
+        "section": "section_68_a",
+        "unit_label": "68(a)",
+        "gold_rules": 3,
+        "llm_rules": 2,
+        "pairs_compared": 6,
+        "selected": true,
+        "gold_rule_id": "section_68_a_rule_1",
+        "llm_rule_id": "section_68_a_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_68_b",
+        "unit_label": "68(b)",
+        "gold_rules": 5,
+        "llm_rules": 4,
+        "pairs_compared": 20,
+        "selected": true,
+        "gold_rule_id": "section_68_b_rule_3",
+        "llm_rule_id": "section_68_b_rule_2",
+        "rule_similarity": 85,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      },
+      {
+        "section": "section_68_f",
+        "unit_label": "68(f)",
+        "gold_rules": 1,
+        "llm_rules": 1,
+        "pairs_compared": 1,
+        "selected": true,
+        "gold_rule_id": "section_68_f_rule_1",
+        "llm_rule_id": "section_68_f_rule_1",
+        "rule_similarity": 95,
+        "span_similarity": 100,
+        "combined_similarity": 95
+      }
+    ],
+    "average_rule_similarity": 77.5,
+    "average_span_similarity": 91.93,
+    "average_combined_similarity": 88.29
+  },
+  "selected_pairs": [
+    {
+      "section": "section_3301_full",
+      "unit_label": "3301",
+      "gold_rule_id": "section_3301_full_rule_1",
+      "llm_rule_id": "section_3301_full_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "first_day_year(Caly, First_day_year)",
+          "last_day_year(Caly, Last_day_year)",
+          "s3306_a(Employer, Caly)",
+          "total_wages_employer(Employer, Wages, Employee, Employment, First_day_year, Last_day_year)",
+          "Tax is round(0.06 * Wages)"
+        ],
+        "conclusion": "s3301(Employer, Caly, Wages, Employee, Employment, Tax)",
+        "constants": {
+          "rate": "0.06"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "excise_tax_imposed_on(Employer, CalendarYear)"
+        ],
+        "conclusion": "excise_tax_rate(ExciseTaxRate)",
+        "constants": {
+          "ExciseTaxRate": "6 percent"
+        }
+      },
+      "gold_span": "§3301. Rate of tax There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c)).",
+      "llm_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax, with respect to having individuals in his employ, equal to 6 percent of the total wages (as defined in section 3306(b)) paid by such employer during the calendar year with respect to employment (as defined in section 3306(c))",
+      "rule_similarity": 50,
+      "span_similarity": 100,
+      "combined_similarity": 40,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to excise tax on employers, involve a 6% rate, and connect to section 3301.",
+          "differences": "Rule A specifies the tax calculation and links to section 3306(a), while Rule B lacks detailed conditions and focuses only on the tax rate."
+        },
+        "span": {
+          "matches": "excise tax, 6 percent, total wages, sections 3306(a), (b), (c)",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules differ in conditions and conclusion; B defines a rate while A applies the rate to calculate tax.",
+          "span_assessment": "Spans are identical except for the section header in A."
+        }
+      },
+      "pairs_compared_in_section": 1,
+      "explanation": "Selected because it has the highest combined similarity (40) of all pairs in section_3301_full.\nRule similarity 50: matches - Both rules relate to excise tax on employers, involve a 6% rate, and connect to section 3301. | differences - Rule A specifies the tax calculation and links to section 3306(a), while Rule B lacks detailed conditions and focuses only on the tax rate.\nSpan similarity 100: matches - excise tax, 6 percent, total wages, sections 3306(a), (b), (c) | differences - none\nCombined similarity 40: rules - Rules differ in conditions and conclusion; B defines a rate while A applies the rate to calculate tax. [n/a] | spans - Spans are identical except for the section header in A. [n/a]"
+    },
+    {
+      "section": "section_1_a",
+      "unit_label": "1(a)",
+      "gold_rule_id": "section_1_a_rule_5",
+      "llm_rule_id": "section_1_a_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "Taxinc =< 36900",
+          "Tax is round(Taxinc * 0.15)"
+        ],
+        "conclusion": "s1_a_i(Taxinc, Tax)",
+        "constants": {
+          "threshold": "36900",
+          "rate": "0.15"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_married_individual(MarriedIndividual)"
+        ],
+        "conclusion": "taxable_income_amount(TaxableIncomeAmount)",
+        "constants": {
+          "threshold": "36900"
+        }
+      },
+      "gold_span": "(i) 15% of taxable income if the taxable income is not over $36,900;",
+      "llm_span": "taxable income is not over $36,900",
+      "rule_similarity": 50,
+      "span_similarity": 85,
+      "combined_similarity": 40,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both refer to the same threshold of $36,900 and the same section 1(a)(i) provision.",
+          "differences": "Rule A specifies the tax calculation and applies to married individuals filing jointly, while Rule B only identifies married individuals and their taxable income amount without calculating the tax."
+        },
+        "span": {
+          "matches": "taxable income is not over $36,900",
+          "differences": "A adds 15% of taxable income if"
+        },
+        "combined": {
+          "rule_assessment": "Different conclusions and conditions; one rule calculates tax, the other identifies taxable income.",
+          "span_assessment": "Both spans refer to the same clause (i) but B's span is more general."
+        }
+      },
+      "pairs_compared_in_section": 45,
+      "explanation": "Selected because it has the highest combined similarity (40) of all pairs in section_1_a.\nRule similarity 50: matches - Both refer to the same threshold of $36,900 and the same section 1(a)(i) provision. | differences - Rule A specifies the tax calculation and applies to married individuals filing jointly, while Rule B only identifies married individuals and their taxable income amount without calculating the tax.\nSpan similarity 85: matches - taxable income is not over $36,900 | differences - A adds 15% of taxable income if\nCombined similarity 40: rules - Different conclusions and conditions; one rule calculates tax, the other identifies taxable income. [n/a] | spans - Both spans refer to the same clause (i) but B's span is more general. [n/a]"
+    },
+    {
+      "section": "section_1_b",
+      "unit_label": "1(b)",
+      "gold_rule_id": "section_1_b_rule_4",
+      "llm_rule_id": "section_1_b_rule_3",
+      "gold_rule": {
+        "conditions": [
+          "Taxinc =< 127500",
+          "76400 < Taxinc",
+          "Tax is round(17544 + (Taxinc - 76400) * 0.31)"
+        ],
+        "conclusion": "s1_b_iii(Taxinc, Tax)",
+        "constants": {
+          "threshold_low": "76400",
+          "threshold_high": "127500",
+          "base_amount": "17544",
+          "excess_over": "76400",
+          "rate": "0.31"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, decimal)",
+          "taxable_income_amount(TaxableIncome, decimal) > 76400",
+          "taxable_income_amount(TaxableIncome, decimal) =< 127500"
+        ],
+        "conclusion": "tax_rate_31_percent(TaxRate31Percent)",
+        "constants": {
+          "threshold_low": "76400",
+          "threshold_high": "127500",
+          "base_amount": "17544"
+        }
+      },
+      "gold_span": "(iii) $17,544, plus 31% of the excess over $76,400 if the taxable income is over $76,400 but not over $127,500;",
+      "llm_span": "$17,544, plus 31% of the excess over $76,400 if the taxable income is over $76,400 but not over $127,500",
+      "rule_similarity": 50,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both apply to head of household taxable income between $76,400 and $127,500. Both use the same thresholds and base amount.",
+          "differences": "Rule A calculates the tax amount with the base amount and rate, while Rule B only states the tax rate applies. Rule B lacks the tax calculation formula and the s1_b_iii predicate."
+        },
+        "span": {
+          "matches": "the same content",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicates.",
+          "span_assessment": "Spans are identical in content and reference the same statutory passage."
+        }
+      },
+      "pairs_compared_in_section": 30,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_1_b.\nRule similarity 50: matches - Both apply to head of household taxable income between $76,400 and $127,500. Both use the same thresholds and base amount. | differences - Rule A calculates the tax amount with the base amount and rate, while Rule B only states the tax rate applies. Rule B lacks the tax calculation formula and the s1_b_iii predicate.\nSpan similarity 100: matches - the same content | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicates. [n/a] | spans - Spans are identical in content and reference the same statutory passage. [n/a]"
+    },
+    {
+      "section": "section_1_c",
+      "unit_label": "1(c)",
+      "gold_rule_id": "section_1_c_rule_2",
+      "llm_rule_id": "section_1_c_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "Taxinc =< 22100",
+          "Tax is round(Taxinc * 0.15)"
+        ],
+        "conclusion": "s1_c_i(Taxinc, Tax)",
+        "constants": {
+          "threshold": "22100",
+          "rate": "0.15"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "taxable_income_amount(Individual, TaxableIncomeAmount)"
+        ],
+        "conclusion": "tax_liability_for_individual(Individual, TaxableIncomeAmount, TaxRate15Percent)",
+        "constants": {
+          "threshold": "22100"
+        }
+      },
+      "gold_span": "(i) 15% of taxable income if the taxable income is not over $22,100;",
+      "llm_span": "15% of taxable income if the taxable income is not over $22,100",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both apply the 15% rate to taxable income up to $22,100",
+          "differences": "A specifies tax calculation with rounding; B references a predicate for liability"
+        },
+        "span": {
+          "matches": "15% of taxable income if the taxable income is not over $22,100",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in predicates and granularity.",
+          "span_assessment": "Spans refer to the same statutory text but with slight wording differences."
+        }
+      },
+      "pairs_compared_in_section": 30,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_1_c.\nRule similarity 95: matches - Both apply the 15% rate to taxable income up to $22,100 | differences - A specifies tax calculation with rounding; B references a predicate for liability\nSpan similarity 100: matches - 15% of taxable income if the taxable income is not over $22,100 | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in predicates and granularity. [n/a] | spans - Spans refer to the same statutory text but with slight wording differences. [n/a]"
+    },
+    {
+      "section": "section_1_d",
+      "unit_label": "1(d)",
+      "gold_rule_id": "section_1_d_rule_2",
+      "llm_rule_id": "section_1_d_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "Taxinc =< 18450",
+          "Tax is round(Taxinc * 0.15)"
+        ],
+        "conclusion": "s1_d_i(Taxinc, Tax)",
+        "constants": {
+          "threshold": "18450",
+          "rate": "0.15"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "taxable_income_amount(TaxableIncome, 18450)"
+        ],
+        "conclusion": "tax_rate_bracket(TaxRateBracket, 15)",
+        "constants": {
+          "threshold": "18450",
+          "rate": "15"
+        }
+      },
+      "gold_span": "(i) 15% of taxable income if the taxable income is not over $18,450;",
+      "llm_span": "15% of taxable income if the taxable income is not over $18,450",
+      "rule_similarity": 70,
+      "span_similarity": 100,
+      "combined_similarity": 85,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules apply to taxable income not over $18,450; use threshold 18450 and rate 15%",
+          "differences": "A computes tax directly; B defines bracket and rate. A uses s1_d_i, B uses tax_rate_bracket."
+        },
+        "span": {
+          "matches": "15% of taxable income if the taxable income is not over $18,450",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules differ in structure and conditions; both apply to the same income bracket.",
+          "span_assessment": "Spans refer to the same statutory text with minor wording differences."
+        }
+      },
+      "pairs_compared_in_section": 30,
+      "explanation": "Selected because it has the highest combined similarity (85) of all pairs in section_1_d.\nRule similarity 70: matches - Both rules apply to taxable income not over $18,450; use threshold 18450 and rate 15% | differences - A computes tax directly; B defines bracket and rate. A uses s1_d_i, B uses tax_rate_bracket.\nSpan similarity 100: matches - 15% of taxable income if the taxable income is not over $18,450 | differences - none\nCombined similarity 85: rules - Rules differ in structure and conditions; both apply to the same income bracket. [n/a] | spans - Spans refer to the same statutory text with minor wording differences. [n/a]"
+    },
+    {
+      "section": "section_3306_a",
+      "unit_label": "3306(a)",
+      "gold_rule_id": "section_3306_a_rule_2",
+      "llm_rule_id": "section_3306_a_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "(s3306_a_1_A(Employer, Caly, _) OR s3306_a_1_B(Employer, _, _, Caly))"
+        ],
+        "conclusion": "s3306_a_1(Employer, Caly)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "paid_wages_amount(Employer, 1500)"
+        ],
+        "conclusion": "is_employer(Employer)",
+        "constants": {
+          "threshold": "1500"
+        }
+      },
+      "gold_span": "(1) In general The term \"employer\" means, with respect to any calendar year, any person who-",
+      "llm_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "rule_similarity": 95,
+      "span_similarity": 70,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both define employer based on wage payments in a calendar year.",
+          "differences": "Rule A uses statute references; Rule B uses predicates with a threshold value."
+        },
+        "span": {
+          "matches": "The term \"employer\" means, with respect to any calendar year, any person who-",
+          "differences": "A has (1) In general and B has (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicates.",
+          "span_assessment": "Spans cover the same statutory content but are not identical."
+        }
+      },
+      "pairs_compared_in_section": 56,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_3306_a.\nRule similarity 95: matches - Both define employer based on wage payments in a calendar year. | differences - Rule A uses statute references; Rule B uses predicates with a threshold value.\nSpan similarity 70: matches - The term \"employer\" means, with respect to any calendar year, any person who- | differences - A has (1) In general and B has (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicates. [n/a] | spans - Spans cover the same statutory content but are not identical. [n/a]"
+    },
+    {
+      "section": "section_3306_b",
+      "unit_label": "3306(b)",
+      "gold_rule_id": "section_3306_b_rule_10",
+      "llm_rule_id": "section_3306_b_rule_8",
+      "gold_rule": {
+        "conditions": [
+          "service_(Service)",
+          "purpose_(Service, \"agricultural labor\")",
+          "patient_(Service, Employer)",
+          "agent_(Service, Employee)",
+          "agent_(Remuneration, Employer)",
+          "patient_(Remuneration, Employee)",
+          "purpose_(Remuneration, Service)",
+          "means_(Remuneration, Medium)",
+          "Medium \\== \"cash\""
+        ],
+        "conclusion": "s3306_b_11(Remuneration, Service, Medium)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "remuneration_paid_in_non_cash_medium(R)"
+        ],
+        "conclusion": "is_excluded_remuneration(R)",
+        "constants": {}
+      },
+      "gold_span": "other than any such payment or series of payments which would have been paid if the employee's employment relationship had not been so terminated; (11) remuneration for agricultural labor paid in any medium other than cash;",
+      "llm_span": "remuneration for agricultural labor paid in any medium other than cash",
+      "rule_similarity": 70,
+      "span_similarity": 85,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address remuneration paid in non-cash medium and its exclusion from wages definition.",
+          "differences": "Rule A specifies agricultural labor context and multiple entity relationships, while Rule B is more general and uses different predicate names."
+        },
+        "span": {
+          "matches": "remuneration for agricultural labor paid in any medium other than cash",
+          "differences": "A has additional clauses about payments upon termination"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in meaning and structure, with different predicate names.",
+          "span_assessment": "Spans both reference the same statutory provision and content."
+        }
+      },
+      "pairs_compared_in_section": 99,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_3306_b.\nRule similarity 70: matches - Both rules address remuneration paid in non-cash medium and its exclusion from wages definition. | differences - Rule A specifies agricultural labor context and multiple entity relationships, while Rule B is more general and uses different predicate names.\nSpan similarity 85: matches - remuneration for agricultural labor paid in any medium other than cash | differences - A has additional clauses about payments upon termination\nCombined similarity 100: rules - Rules are equivalent in meaning and structure, with different predicate names. [n/a] | spans - Spans both reference the same statutory provision and content. [n/a]"
+    },
+    {
+      "section": "section_3306_c",
+      "unit_label": "3306(c)",
+      "gold_rule_id": "section_3306_c_rule_8",
+      "llm_rule_id": "section_3306_c_rule_5",
+      "gold_rule": {
+        "conditions": [
+          "NOT ((type_(Service, \"agricultural labor\") OR purpose_(Service, \"agricultural labor\")) AND citizenship_(Employee_citizenship) AND agent_(Employee_citizenship, Employee) AND patient_(Employee_citizenship, Country) AND Country \\== \"usa\" AND migration_(Employee_migration) AND agent_(Employee_migration, Employee) AND destination_(Employee_migration, \"usa\") AND purpose_(Employee_migration, \"agricultural labor\"))"
+        ],
+        "conclusion": "s3306_c_1_B(Service, Employee)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "NOT agricultural_labor_not_performed_by_alien(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        }
+      },
+      "gold_span": "(B) such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor.",
+      "llm_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+      "rule_similarity": 70,
+      "span_similarity": 98,
+      "combined_similarity": 85,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to the definition of employment under section 3306(c) and exclude agricultural labor by aliens.",
+          "differences": "Rule A specifies conditions on citizenship, migration, and purpose, while Rule B uses predicates referencing section 3306(c) and excludes agricultural labor under broader conditions."
+        },
+        "span": {
+          "matches": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor",
+          "differences": "pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in logical structure and predicate naming.",
+          "span_assessment": "Spans refer to the same statutory content but with different wording and additional details."
+        }
+      },
+      "pairs_compared_in_section": 299,
+      "explanation": "Selected because it has the highest combined similarity (85) of all pairs in section_3306_c.\nRule similarity 70: matches - Both rules relate to the definition of employment under section 3306(c) and exclude agricultural labor by aliens. | differences - Rule A specifies conditions on citizenship, migration, and purpose, while Rule B uses predicates referencing section 3306(c) and excludes agricultural labor under broader conditions.\nSpan similarity 98: matches - such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor | differences - pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act\nCombined similarity 85: rules - Rules are equivalent in effect but differ in logical structure and predicate naming. [n/a] | spans - Spans refer to the same statutory content but with different wording and additional details. [n/a]"
+    },
+    {
+      "section": "section_63_a",
+      "unit_label": "63(a)",
+      "gold_rule_id": "section_63_a_rule_1",
+      "llm_rule_id": "section_63_a_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "gross_income(Taxp, Taxy, Grossinc)",
+          "s63_d(Taxp, _, Total_deduction, Taxy)",
+          "s68(Taxp, Total_deduction, Total_deduction_reduced, Taxy)",
+          "s151(Taxp, Exemption_151, _, _, Taxy)",
+          "Ded63 is Total_deduction_reduced + Exemption_151",
+          "Taxable_income_tmp is Grossinc - Ded63",
+          "Taxinc is max(Taxable_income_tmp, 0)"
+        ],
+        "conclusion": "s63_a(Taxp, Taxy, Taxinc, Grossinc, Ded63)",
+        "constants": {
+          "minimum": "0"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_taxable_income_defined(TaxableIncome)"
+        ],
+        "conclusion": "taxable_income_calculated_as(TaxableIncome, GrossIncome, Deductions)",
+        "constants": {}
+      },
+      "gold_span": "(a) In general Except as provided in subsection (b), for purposes of this subtitle, the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction).",
+      "llm_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both define taxable income as gross income minus deductions",
+          "differences": "Rule A includes specific deductions and exemptions with detailed steps; Rule B is a general statement"
+        },
+        "span": {
+          "matches": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicates",
+          "span_assessment": "Spans are nearly identical but B's span is a subset of A's"
+        }
+      },
+      "pairs_compared_in_section": 1,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_63_a.\nRule similarity 95: matches - Both define taxable income as gross income minus deductions | differences - Rule A includes specific deductions and exemptions with detailed steps; Rule B is a general statement\nSpan similarity 100: matches - the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction) | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicates [n/a] | spans - Spans are nearly identical but B's span is a subset of A's [n/a]"
+    },
+    {
+      "section": "section_63_b",
+      "unit_label": "63(b)",
+      "gold_rule_id": "section_63_b_rule_1",
+      "llm_rule_id": "section_63_b_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "NOT s63_d(Taxp, _, _, Taxy)",
+          "gross_income(Taxp, Taxy, Grossinc)",
+          "s63_b_1(Taxp, Taxy, Amount1)",
+          "s63_b_2(Taxp, Taxy, Amount2)",
+          "Taxable_income_tmp is Grossinc - Amount1 - Amount2",
+          "Taxinc is max(Taxable_income_tmp, 0)"
+        ],
+        "conclusion": "s63_b(Taxp, Taxy, Taxinc, Grossinc)",
+        "constants": {
+          "minimum": "0"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "does_not_itemize_deductions(Individual)"
+        ],
+        "conclusion": "taxable_income_calculated_as(Individual, TaxableYear, AdjustedGrossIncome)",
+        "constants": {}
+      },
+      "gold_span": "(b) Individuals who do not itemize their deductions In the case of an individual who does not elect to itemize his deductions for the taxable year, for purposes of this subtitle, the term \"taxable income\" means adjusted gross income, minus-",
+      "llm_span": "the term \"taxable income\" means adjusted gross income, minus-",
+      "rule_similarity": 95,
+      "span_similarity": 70,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules calculate taxable income as adjusted gross income minus standard and personal exemptions for non-itemizers.",
+          "differences": "Rule A includes detailed computation steps and a minimum zero check, while Rule B references a predicate with implied calculation steps."
+        },
+        "span": {
+          "matches": "the term 'taxable income' means adjusted gross income, minus-",
+          "differences": "A has 'Individuals who do not itemize their deductions In the case of an individual who does not elect to itemize his deductions for the taxable year,'"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicates.",
+          "span_assessment": "Spans both reference the same statutory content but with different excerpts."
+        }
+      },
+      "pairs_compared_in_section": 6,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_63_b.\nRule similarity 95: matches - Both rules calculate taxable income as adjusted gross income minus standard and personal exemptions for non-itemizers. | differences - Rule A includes detailed computation steps and a minimum zero check, while Rule B references a predicate with implied calculation steps.\nSpan similarity 70: matches - the term 'taxable income' means adjusted gross income, minus- | differences - A has 'Individuals who do not itemize their deductions In the case of an individual who does not elect to itemize his deductions for the taxable year,'\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicates. [n/a] | spans - Spans both reference the same statutory content but with different excerpts. [n/a]"
+    },
+    {
+      "section": "section_63_c",
+      "unit_label": "63(c)",
+      "gold_rule_id": "section_63_c_rule_13",
+      "llm_rule_id": "section_63_c_rule_5",
+      "gold_rule": {
+        "conditions": [
+          "(s63_c_6_A(Taxp, _, _, Taxy) OR s63_c_6_B(Taxp, Taxy) OR s63_c_6_D(Taxp, Taxy))",
+          "Standed is 0"
+        ],
+        "conclusion": "s63_c_6(Taxp, Taxy, Standed)",
+        "constants": {
+          "value": "0"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "eligible_individual(EligibleIndividual)"
+        ],
+        "conclusion": "standard_deduction_zero_for_eligible_individuals(EligibleIndividual)",
+        "constants": {}
+      },
+      "gold_span": "(6) Certain individuals, etc., not eligible for standard deduction",
+      "llm_span": "the standard deduction shall be zero.",
+      "rule_similarity": 70,
+      "span_similarity": 20,
+      "combined_similarity": 96,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules state that certain individuals are not eligible for the standard deduction.",
+          "differences": "Rule A specifies the conditions under s63(c)(6) while Rule B uses a predicate with no direct statutory reference."
+        },
+        "span": {
+          "matches": "standard deduction",
+          "differences": "A refers to certain individuals, B states deduction is zero"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect, same conclusion and conditions, but different predicates and variable names.",
+          "span_assessment": "Spans both refer to the same provision and the same legal effect."
+        }
+      },
+      "pairs_compared_in_section": 108,
+      "explanation": "Selected because it has the highest combined similarity (96) of all pairs in section_63_c.\nRule similarity 70: matches - Both rules state that certain individuals are not eligible for the standard deduction. | differences - Rule A specifies the conditions under s63(c)(6) while Rule B uses a predicate with no direct statutory reference.\nSpan similarity 20: matches - standard deduction | differences - A refers to certain individuals, B states deduction is zero\nCombined similarity 96: rules - Rules are equivalent in effect, same conclusion and conditions, but different predicates and variable names. [n/a] | spans - Spans both refer to the same provision and the same legal effect. [n/a]"
+    },
+    {
+      "section": "section_63_d",
+      "unit_label": "63(d)",
+      "gold_rule_id": "section_63_d_rule_2",
+      "llm_rule_id": "section_63_d_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "s151(Taxp, _, _, Ded151, Taxy)"
+        ],
+        "conclusion": "s63_d_2(Taxp, Ded151, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "NOT personal_exemption_deduction_excluded(PersonalExemptions)"
+        ],
+        "conclusion": "is_itemized_deduction_excluded(ItemizedDeductions)",
+        "constants": {}
+      },
+      "gold_span": "(1) the deductions allowable in arriving at adjusted gross income, and (2) the deduction for personal exemptions provided by section 151.",
+      "llm_span": "the deduction for personal exemptions provided by section 151",
+      "rule_similarity": 85,
+      "span_similarity": 70,
+      "combined_similarity": 60,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address exclusion of personal exemptions from itemized deductions",
+          "differences": "Rule A references s151 directly; Rule B uses a predicate about exclusion and a separate predicate for itemized exclusion"
+        },
+        "span": {
+          "matches": "the deduction for personal exemptions provided by section 151",
+          "differences": "the deductions allowable in arriving at adjusted gross income"
+        },
+        "combined": {
+          "rule_assessment": "Rules differ in structure and conditions; both exclude personal exemptions but with different logical framing.",
+          "span_assessment": "Span A includes both parts of the statute, while Span B only cites the second part."
+        }
+      },
+      "pairs_compared_in_section": 4,
+      "explanation": "Selected because it has the highest combined similarity (60) of all pairs in section_63_d.\nRule similarity 85: matches - Both rules address exclusion of personal exemptions from itemized deductions | differences - Rule A references s151 directly; Rule B uses a predicate about exclusion and a separate predicate for itemized exclusion\nSpan similarity 70: matches - the deduction for personal exemptions provided by section 151 | differences - the deductions allowable in arriving at adjusted gross income\nCombined similarity 60: rules - Rules differ in structure and conditions; both exclude personal exemptions but with different logical framing. [n/a] | spans - Span A includes both parts of the statute, while Span B only cites the second part. [n/a]"
+    },
+    {
+      "section": "section_63_f",
+      "unit_label": "63(f)",
+      "gold_rule_id": "section_63_f_rule_3",
+      "llm_rule_id": "section_63_f_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "birth_(Taxp_birth)",
+          "agent_(Taxp_birth, Taxp)",
+          "start_(Taxp_birth, Day_of_birth)",
+          "last_day_year(Taxy, Last_day_year)",
+          "duration(Day_of_birth, Last_day_year, Time_since_birth)",
+          "Taxy65 is Taxy + 65",
+          "last_day_year(Taxy65, Last_day_year65)",
+          "duration(Last_day_year, Last_day_year65, Sixtyfive_years)",
+          "Time_since_birth >= Sixtyfive_years"
+        ],
+        "conclusion": "s63_f_1_A(Taxp, Taxy)",
+        "constants": {
+          "age": "65"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_aged_individual(Taxpayer)"
+        ],
+        "conclusion": "aged_or_blind_additional_amount(Taxpayer,600)",
+        "constants": {
+          "amount": "600"
+        }
+      },
+      "gold_span": "(A) for himself if he has attained age 65 before the close of his taxable year, and",
+      "llm_span": "The taxpayer shall be entitled to an additional amount of $600- for himself if he has attained age 65 before the close of his taxable year",
+      "rule_similarity": 70,
+      "span_similarity": 85,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to the aged additional amount for taxpayers who have attained age 65 before the close of the taxable year.",
+          "differences": "Rule A uses a complex birth date calculation to determine age 65, while Rule B directly states the condition of being an aged individual. Rule B also mentions the additional amount of $600, while Rule A does not specify the amount."
+        },
+        "span": {
+          "matches": "if he has attained age 65 before the close of his taxable year",
+          "differences": "A: for himself; B: additional amount of $600-"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in granularity and structure.",
+          "span_assessment": "Spans refer to the same provision but different excerpts."
+        }
+      },
+      "pairs_compared_in_section": 24,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_63_f.\nRule similarity 70: matches - Both rules relate to the aged additional amount for taxpayers who have attained age 65 before the close of the taxable year. | differences - Rule A uses a complex birth date calculation to determine age 65, while Rule B directly states the condition of being an aged individual. Rule B also mentions the additional amount of $600, while Rule A does not specify the amount.\nSpan similarity 85: matches - if he has attained age 65 before the close of his taxable year | differences - A: for himself; B: additional amount of $600-\nCombined similarity 95: rules - Rules are equivalent in effect but differ in granularity and structure. [n/a] | spans - Spans refer to the same provision but different excerpts. [n/a]"
+    },
+    {
+      "section": "section_2_a",
+      "unit_label": "2(a)",
+      "gold_rule_id": "section_2_a_rule_7",
+      "llm_rule_id": "section_2_a_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "NOT (nonresident_alien_(Someone_is_nra) AND (agent_(Someone_is_nra, Taxp) OR agent_(Someone_is_nra, Spouse)) AND (NOT start_(Someone_is_nra, _) OR (start_(Someone_is_nra, Start_nra) AND last_day_year(Taxy, Last_day_year) AND is_before(Start_nra, Last_day_year))) AND (NOT end_(Someone_is_nra, _) OR (end_(Someone_is_nra, End_nra) AND first_day_year(Taxy, First_day_year) AND is_before(First_day_year, End_nra))))"
+        ],
+        "conclusion": "s2_a_2_B(Taxp, Spouse, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "NOT is_eligible_for_joint_return(Taxpayer, JointReturnEligibility)"
+        ],
+        "conclusion": "is_surviving_spouse_trigger(Taxpayer, SurvivingSpouse)",
+        "constants": {}
+      },
+      "gold_span": "(B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "llm_span": "Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse- (A) if the taxpayer has remarried at any time before the close of the taxable year, or (B) unless, for the taxpayer's taxable year during which his spouse died, a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien.",
+      "rule_similarity": 70,
+      "span_similarity": 95,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to surviving spouse criteria and joint return eligibility.",
+          "differences": "Rule A checks NRA status and dates, Rule B checks joint return eligibility."
+        },
+        "span": {
+          "matches": "a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien",
+          "differences": "Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse- (A) if the taxpayer has remarried at any time before the close of the taxable year, or (B)"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in predicate names and structure.",
+          "span_assessment": "Spans cover the same statutory content but B includes more text from the same section."
+        }
+      },
+      "pairs_compared_in_section": 14,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_2_a.\nRule similarity 70: matches - Both rules relate to surviving spouse criteria and joint return eligibility. | differences - Rule A checks NRA status and dates, Rule B checks joint return eligibility.\nSpan similarity 95: matches - a joint return could have been made. A husband and wife may make a single return jointly of income taxes, even though one of the spouses has neither gross income nor deductions, except that no joint return shall be made if either the husband or wife at any time during the taxable year is a nonresident alien | differences - Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse- (A) if the taxpayer has remarried at any time before the close of the taxable year, or (B)\nCombined similarity 95: rules - Rules are equivalent in effect but differ in predicate names and structure. [n/a] | spans - Spans cover the same statutory content but B includes more text from the same section. [n/a]"
+    },
+    {
+      "section": "section_2_b",
+      "unit_label": "2(b)",
+      "gold_rule_id": "section_2_b_rule_10",
+      "llm_rule_id": "section_2_b_rule_8",
+      "gold_rule": {
+        "conditions": [
+          "first_day_year(Taxy, First_day_year)",
+          "last_day_year(Taxy, Last_day_year)",
+          "marriage_(Marriage)",
+          "agent_(Marriage, Taxp)",
+          "agent_(Marriage, Spouse)",
+          "nonresident_alien_(Spouse_is_nra)",
+          "agent_(Spouse_is_nra, Spouse)",
+          "(NOT start_(Spouse_is_nra, _) OR (start_(Spouse_is_nra, Start_nra) AND is_before(Start_nra, Last_day_year)))",
+          "(NOT end_(Spouse_is_nra, _) OR (end_(Spouse_is_nra, Stop_nra) AND is_before(First_day_year, Stop_nra)))"
+        ],
+        "conclusion": "s2_b_2_B(Taxp, Spouse, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_spouse_nonresident_alien(HeadOfHousehold, TaxableYear)"
+        ],
+        "conclusion": "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)",
+        "constants": {}
+      },
+      "gold_span": "(B) a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien; and",
+      "llm_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable, his spouse is a nonresident alien",
+      "rule_similarity": 25,
+      "span_similarity": 100,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address marital status of a taxpayer regarding nonresident alien spouse.",
+          "differences": "Rule B's conclusion contradicts Rule A's conclusion; Rule B's condition is a simplified version of Rule A's complex conditions."
+        },
+        "span": {
+          "matches": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable, his spouse is a nonresident alien",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect, same conclusion and conditions, with minor differences in condition phrasing.",
+          "span_assessment": "Spans are identical in meaning, both citing the same statutory provision (2(b)(2)(B))."
+        }
+      },
+      "pairs_compared_in_section": 140,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_2_b.\nRule similarity 25: matches - Both rules address marital status of a taxpayer regarding nonresident alien spouse. | differences - Rule B's conclusion contradicts Rule A's conclusion; Rule B's condition is a simplified version of Rule A's complex conditions.\nSpan similarity 100: matches - a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable, his spouse is a nonresident alien | differences - none\nCombined similarity 100: rules - Rules are equivalent in effect, same conclusion and conditions, with minor differences in condition phrasing. [n/a] | spans - Spans are identical in meaning, both citing the same statutory provision (2(b)(2)(B)). [n/a]"
+    },
+    {
+      "section": "section_7703_a",
+      "unit_label": "7703(a)",
+      "gold_rule_id": "section_7703_a_rule_3",
+      "llm_rule_id": "section_7703_rule_3",
+      "gold_rule": {
+        "conditions": [
+          "marriage_(Marriage)",
+          "agent_(Marriage, Taxp)",
+          "agent_(Marriage, Spouse)",
+          "Taxp \\== Spouse",
+          "legal_separation_(S19)",
+          "patient_(S19, Marriage)",
+          "(agent_(S19, \"decree of divorce\") OR agent_(S19, \"decree of separate maintenance\"))",
+          "start_(S19, Divorce_time)",
+          "last_day_year(Taxy, Last_day_year)",
+          "is_before(Divorce_time, Last_day_year)"
+        ],
+        "conclusion": "s7703_a_2(Taxp, Spouse, Marriage, S19, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_legally_separated(I, D)"
+        ],
+        "conclusion": "NOT is_married_as_of_taxable_year(I, Y)",
+        "constants": {}
+      },
+      "gold_span": "(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married.",
+      "llm_span": "(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+      "rule_similarity": 70,
+      "span_similarity": 100,
+      "combined_similarity": 96,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address marital status determination under §7703(a)(2).",
+          "differences": "Rule A requires specific event and decree details; Rule B is a general negation of marital status as of taxable year."
+        },
+        "span": {
+          "matches": "an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect, same conclusion and core conditions, with minor differences in condition phrasing.",
+          "span_assessment": "Spans are identical, both citing the same statutory passage."
+        }
+      },
+      "pairs_compared_in_section": 9,
+      "explanation": "Selected because it has the highest combined similarity (96) of all pairs in section_7703_a.\nRule similarity 70: matches - Both rules address marital status determination under §7703(a)(2). | differences - Rule A requires specific event and decree details; Rule B is a general negation of marital status as of taxable year.\nSpan similarity 100: matches - an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married | differences - none\nCombined similarity 96: rules - Rules are equivalent in effect, same conclusion and core conditions, with minor differences in condition phrasing. [n/a] | spans - Spans are identical, both citing the same statutory passage. [n/a]"
+    },
+    {
+      "section": "section_7703_b",
+      "unit_label": "7703(b)",
+      "gold_rule_id": "section_7703_b_rule_2",
+      "llm_rule_id": "section_7703_b_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "first_day_year(Taxy, First_day_year)",
+          "last_day_year(Taxy, Last_day_year)",
+          "NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND start_(Joint_return, First_day_year) AND end_(Joint_return, Last_day_year))",
+          "residence_(Taxp_residence)",
+          "agent_(Taxp_residence, Taxp)",
+          "patient_(Taxp_residence, Household)",
+          "residence_(Child_lives_at_home)",
+          "agent_(Child_lives_at_home, Dependent)",
+          "patient_(Child_lives_at_home, Household)",
+          "start_(Child_lives_at_home, Start_time)",
+          "latest([Start_time, First_day_year], Start)",
+          "(NOT end_(Child_lives_at_home, _) OR end_(Child_lives_at_home, End_time))",
+          "earliest([End_time, Last_day_year], End)",
+          "duration(Start, End, Duration)",
+          "duration(First_day_year, Last_day_year, Taxy_duration)",
+          "Half_year_duration is Taxy_duration rdiv 2",
+          "Duration >= Half_year_duration",
+          "s152_a_1(Dependent, Taxp, Taxy)"
+        ],
+        "conclusion": "s7703_b_1(Taxp, Household, Dependent, Taxy)",
+        "constants": {
+          "divisor": "2"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_married_individual(MarriedIndividual)",
+          "furnishes_over_one_half_cost_of_maintaining_household(FurnishesOverOneHalfCostOfMaintainingHousehold)",
+          "spouse_not_member_of_household(SpouseNotMemberOfHousehold)"
+        ],
+        "conclusion": "not_considered_married(MarriedIndividual)",
+        "constants": {}
+      },
+      "gold_span": "(1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,",
+      "llm_span": "(1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address marital status determination under §7703(b) for individuals living apart from their spouse.",
+          "differences": "Rule A includes detailed event-based conditions about household residence and financial support, while Rule B abstracts these into predicates with notes explaining their meaning."
+        },
+        "span": {
+          "matches": "an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in granularity and logical structure.",
+          "span_assessment": "Spans are identical and correctly grounded in the same statutory passage."
+        }
+      },
+      "pairs_compared_in_section": 15,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_7703_b.\nRule similarity 95: matches - Both rules address marital status determination under §7703(b) for individuals living apart from their spouse. | differences - Rule A includes detailed event-based conditions about household residence and financial support, while Rule B abstracts these into predicates with notes explaining their meaning.\nSpan similarity 100: matches - an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151 | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in granularity and logical structure. [n/a] | spans - Spans are identical and correctly grounded in the same statutory passage. [n/a]"
+    },
+    {
+      "section": "section_151_a",
+      "unit_label": "151(a)",
+      "gold_rule_id": "section_151_a_rule_1",
+      "llm_rule_id": "section_151_a_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "s151(Taxp, S2, _, _, Taxy)"
+        ],
+        "conclusion": "s151_a(Taxp, S2, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_individual_taxpayer(Individual)"
+        ],
+        "conclusion": "has_personal_exemptions(Individual)",
+        "constants": {}
+      },
+      "gold_span": "(a) Allowance of deductions In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "llm_span": "In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "rule_similarity": 85,
+      "span_similarity": 98,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to personal exemptions for individuals, and both conclude that the individual has personal exemptions as deductions.",
+          "differences": "Rule A uses s151 predicate with parameters, while Rule B uses is_individual_taxpayer and has_personal_exemptions, which are different predicates and conditions."
+        },
+        "span": {
+          "matches": "exemptions provided by this section shall be allowed as deductions in computing taxable income",
+          "differences": "A has a heading (a) which is not in B"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in predicates and structure",
+          "span_assessment": "Spans are nearly identical but B's span is a subset of A's span"
+        }
+      },
+      "pairs_compared_in_section": 1,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_151_a.\nRule similarity 85: matches - Both rules relate to personal exemptions for individuals, and both conclude that the individual has personal exemptions as deductions. | differences - Rule A uses s151 predicate with parameters, while Rule B uses is_individual_taxpayer and has_personal_exemptions, which are different predicates and conditions.\nSpan similarity 98: matches - exemptions provided by this section shall be allowed as deductions in computing taxable income | differences - A has a heading (a) which is not in B\nCombined similarity 95: rules - Rules are equivalent in effect but differ in predicates and structure [n/a] | spans - Spans are nearly identical but B's span is a subset of A's span [n/a]"
+    },
+    {
+      "section": "section_151_b",
+      "unit_label": "151(b)",
+      "gold_rule_id": "section_151_b_rule_2",
+      "llm_rule_id": "section_151_b_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "s7703(Taxp, Spouse, _, Taxy)",
+          "NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))",
+          "NOT s152(Spouse, _, Taxy)",
+          "gross_income(Spouse, Taxy, 0)"
+        ],
+        "conclusion": "s151_b_applies(Taxp, Spouse, Taxy)",
+        "constants": {
+          "gross_income": "0"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "NOT is_married_individual(Taxpayer)",
+          "has_no_gross_income(Spouse)",
+          "is_not_dependent_of_another(Spouse)"
+        ],
+        "conclusion": "exemption_amount_for_spouse(Spouse)",
+        "constants": {}
+      },
+      "gold_span": "(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "llm_span": "An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+      "rule_similarity": 70,
+      "span_similarity": 100,
+      "combined_similarity": 55,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address spouse exemptions under §151(b), require spouse to have no gross income and not be a dependent, and involve conditions about joint returns.",
+          "differences": "Rule A includes specific joint return conditions and negates s152, while Rule B uses simpler predicates and omits some conditions."
+        },
+        "span": {
+          "matches": "An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rule B lacks the joint return condition and uses different predicates; Rule A includes the joint return and dependency conditions.",
+          "span_assessment": "Span B is a subset of Span A's text, both referencing the same statutory provision."
+        }
+      },
+      "pairs_compared_in_section": 8,
+      "explanation": "Selected because it has the highest combined similarity (55) of all pairs in section_151_b.\nRule similarity 70: matches - Both rules address spouse exemptions under §151(b), require spouse to have no gross income and not be a dependent, and involve conditions about joint returns. | differences - Rule A includes specific joint return conditions and negates s152, while Rule B uses simpler predicates and omits some conditions.\nSpan similarity 100: matches - An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer. | differences - none\nCombined similarity 55: rules - Rule B lacks the joint return condition and uses different predicates; Rule A includes the joint return and dependency conditions. [n/a] | spans - Span B is a subset of Span A's text, both referencing the same statutory provision. [n/a]"
+    },
+    {
+      "section": "section_151_c",
+      "unit_label": "151(c)",
+      "gold_rule_id": "section_151_c_rule_2",
+      "llm_rule_id": "section_151_c_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "s151_c_applies(Taxp, S24, Taxy)",
+          "s151_d(Taxp, Ea, Taxy)"
+        ],
+        "conclusion": "s151_c(Taxp, S24, Ea, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_dependent_of_taxpayer(Dependent)"
+        ],
+        "conclusion": "exemption_amount_for_dependent(Dependent, 10000)",
+        "constants": {
+          "10000": "10000"
+        }
+      },
+      "gold_span": "(c) Additional exemption for dependents An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year.",
+      "llm_span": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+      "rule_similarity": 70,
+      "span_similarity": 100,
+      "combined_similarity": 75,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to dependents' exemptions under §151(c).",
+          "differences": "Rule A requires s151_c_applies and s151_d, while Rule B directly states the exemption amount for dependents."
+        },
+        "span": {
+          "matches": "An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules differ in structure and conditions; same conclusion about dependent exemptions.",
+          "span_assessment": "Spans both quote the same statutory text about dependents' exemptions."
+        }
+      },
+      "pairs_compared_in_section": 2,
+      "explanation": "Selected because it has the highest combined similarity (75) of all pairs in section_151_c.\nRule similarity 70: matches - Both rules relate to dependents' exemptions under §151(c). | differences - Rule A requires s151_c_applies and s151_d, while Rule B directly states the exemption amount for dependents.\nSpan similarity 100: matches - An exemption of the exemption amount for each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year | differences - none\nCombined similarity 75: rules - Rules differ in structure and conditions; same conclusion about dependent exemptions. [n/a] | spans - Spans both quote the same statutory text about dependents' exemptions. [n/a]"
+    },
+    {
+      "section": "section_151_d",
+      "unit_label": "151(d)",
+      "gold_rule_id": "section_151_d_rule_2",
+      "llm_rule_id": "section_151_d_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "Ea is 2000"
+        ],
+        "conclusion": "s151_d_1(Ea)",
+        "constants": {
+          "amount": "2000"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "exemption_amount_definition(ExemptionAmount)"
+        ],
+        "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)",
+        "constants": {
+          "ExemptionAmount": "2000"
+        }
+      },
+      "gold_span": "(1) In general Except as otherwise provided in this subsection, the term \"exemption amount\" means $2,000.",
+      "llm_span": "the term \"exemption amount\" means $2,000.",
+      "rule_similarity": 85,
+      "span_similarity": 98,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both define an exemption amount of $2,000 for a taxable year.",
+          "differences": "Rule A refers to s151_d_1(Ea) while Rule B uses exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)."
+        },
+        "span": {
+          "matches": "the term \"exemption amount\" means $2,000",
+          "differences": "A has (1) In general Except as otherwise provided in this subsection"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in meaning and effect, with same conclusion and conditions.",
+          "span_assessment": "Spans both quote the same passage, with minor rewording."
+        }
+      },
+      "pairs_compared_in_section": 28,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_151_d.\nRule similarity 85: matches - Both define an exemption amount of $2,000 for a taxable year. | differences - Rule A refers to s151_d_1(Ea) while Rule B uses exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount).\nSpan similarity 98: matches - the term \"exemption amount\" means $2,000 | differences - A has (1) In general Except as otherwise provided in this subsection\nCombined similarity 100: rules - Rules are equivalent in meaning and effect, with same conclusion and conditions. [n/a] | spans - Spans both quote the same passage, with minor rewording. [n/a]"
+    },
+    {
+      "section": "section_152_a",
+      "unit_label": "152(a)",
+      "gold_rule_id": "section_152_a_rule_3",
+      "llm_rule_id": "section_152_a_rule_3",
+      "gold_rule": {
+        "conditions": [
+          "s152_d(Dependent, Taxp, Taxy, Start_relationship, End_relationship)"
+        ],
+        "conclusion": "s152_a_2(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "dependent_defined_as(Dependent)"
+        ],
+        "conclusion": "is_qualifying_relative(Dependent)",
+        "constants": {}
+      },
+      "gold_span": "(2) a qualifying relative.",
+      "llm_span": "(2) a qualifying relative.",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to defining a dependent as a qualifying relative under §152.",
+          "differences": "Rule A uses a predicate directly linking to s152_a_2, while Rule B uses a helper predicate to define dependent and then checks qualifying relative status."
+        },
+        "span": {
+          "matches": "a qualifying relative",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Equivalent rules with same conclusion and conditions; different predicate names but same legal effect.",
+          "span_assessment": "Same span content, both cite the same statutory passage."
+        }
+      },
+      "pairs_compared_in_section": 6,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_152_a.\nRule similarity 95: matches - Both rules relate to defining a dependent as a qualifying relative under §152. | differences - Rule A uses a predicate directly linking to s152_a_2, while Rule B uses a helper predicate to define dependent and then checks qualifying relative status.\nSpan similarity 100: matches - a qualifying relative | differences - none\nCombined similarity 100: rules - Equivalent rules with same conclusion and conditions; different predicate names but same legal effect. [n/a] | spans - Same span content, both cite the same statutory passage. [n/a]"
+    },
+    {
+      "section": "section_152_b",
+      "unit_label": "152(b)",
+      "gold_rule_id": "section_152_b_rule_2",
+      "llm_rule_id": "section_152_b_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "s152(Taxp, Otaxp, Taxy)"
+        ],
+        "conclusion": "s152_b_1(Taxp, Otaxp, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_dependent_of_taxpayer(D, T, TY)"
+        ],
+        "conclusion": "is_treated_as_no_dependents(D, TY)",
+        "constants": {}
+      },
+      "gold_span": "(1) Dependents ineligible If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "llm_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address the treatment of dependents under §152(b)(1) regarding when a dependent is treated as having no dependents.",
+          "differences": "Rule A uses s152 predicate directly, while Rule B uses is_dependent_of_taxpayer and is_treated_as_no_dependents with explicit mention of TaxableYear."
+        },
+        "span": {
+          "matches": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Equivalent rules with same conclusion and conditions, differing only in predicate naming and structure.",
+          "span_assessment": "Same statutory passage quoted with minor wording differences."
+        }
+      },
+      "pairs_compared_in_section": 6,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_152_b.\nRule similarity 95: matches - Both rules address the treatment of dependents under §152(b)(1) regarding when a dependent is treated as having no dependents. | differences - Rule A uses s152 predicate directly, while Rule B uses is_dependent_of_taxpayer and is_treated_as_no_dependents with explicit mention of TaxableYear.\nSpan similarity 100: matches - If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year. | differences - none\nCombined similarity 100: rules - Equivalent rules with same conclusion and conditions, differing only in predicate naming and structure. [n/a] | spans - Same statutory passage quoted with minor wording differences. [n/a]"
+    },
+    {
+      "section": "section_152_c",
+      "unit_label": "152(c)",
+      "gold_rule_id": "section_152_c_rule_6",
+      "llm_rule_id": "section_152_c_rule_4",
+      "gold_rule": {
+        "conditions": [
+          "NOT (s7703(Dependent, Spouse, _, Taxy) AND joint_return_(Joint_return) AND agent_(Joint_return, Dependent) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))"
+        ],
+        "conclusion": "s152_c_1_E(Dependent, Spouse, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "has_not_filed_joint_return(QualifyingChild, Spouse, TaxableYear)"
+        ],
+        "conclusion": "is_qualifying_child(QualifyingChild)",
+        "constants": {}
+      },
+      "gold_span": "(E) who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "llm_span": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "rule_similarity": 85,
+      "span_similarity": 100,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules address the qualifying child definition under §152(c)(1)(E) and the joint return requirement.",
+          "differences": "Rule A uses complex event and predicate logic with specific temporal conditions, while Rule B directly states the joint return requirement."
+        },
+        "span": {
+          "matches": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Equivalent rules with same conclusion and conditions, differing only in predicate naming and structure.",
+          "span_assessment": "Same statutory passage quoted with minor wording differences."
+        }
+      },
+      "pairs_compared_in_section": 60,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_152_c.\nRule similarity 85: matches - Both rules address the qualifying child definition under §152(c)(1)(E) and the joint return requirement. | differences - Rule A uses complex event and predicate logic with specific temporal conditions, while Rule B directly states the joint return requirement.\nSpan similarity 100: matches - who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins. | differences - none\nCombined similarity 100: rules - Equivalent rules with same conclusion and conditions, differing only in predicate naming and structure. [n/a] | spans - Same statutory passage quoted with minor wording differences. [n/a]"
+    },
+    {
+      "section": "section_152_d",
+      "unit_label": "152(d)",
+      "gold_rule_id": "section_152_d_rule_4",
+      "llm_rule_id": "section_152_d_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "gross_income(Dependent, Taxy, Gross_income)",
+          "Gross_income == 0"
+        ],
+        "conclusion": "s152_d_1_B(Dependent, Taxy)",
+        "constants": {
+          "value": "0"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "has_no_income_for_calendar_year(Individual, CalendarYear)"
+        ],
+        "conclusion": "is_qualifying_relative(Individual, Taxpayer)",
+        "constants": {}
+      },
+      "gold_span": "(B) who has no income for the calendar year in which such taxable year begins, and",
+      "llm_span": "who has no income for the calendar year in which such taxable year begins",
+      "rule_similarity": 85,
+      "span_similarity": 100,
+      "combined_similarity": 100,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to an individual having no income for the calendar year, leading to a qualifying relative status.",
+          "differences": "Rule A specifies the dependent and taxpayer with a zero gross income, while Rule B uses a more general term and lacks the taxpayer reference."
+        },
+        "span": {
+          "matches": "who has no income for the calendar year in which such taxable year begins",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in meaning and legal effect, with same conditions and conclusion.",
+          "span_assessment": "Spans are both excerpts from the same statutory provision, covering the same condition."
+        }
+      },
+      "pairs_compared_in_section": 42,
+      "explanation": "Selected because it has the highest combined similarity (100) of all pairs in section_152_d.\nRule similarity 85: matches - Both rules relate to an individual having no income for the calendar year, leading to a qualifying relative status. | differences - Rule A specifies the dependent and taxpayer with a zero gross income, while Rule B uses a more general term and lacks the taxpayer reference.\nSpan similarity 100: matches - who has no income for the calendar year in which such taxable year begins | differences - none\nCombined similarity 100: rules - Rules are equivalent in meaning and legal effect, with same conditions and conclusion. [n/a] | spans - Spans are both excerpts from the same statutory provision, covering the same condition. [n/a]"
+    },
+    {
+      "section": "section_68_a",
+      "unit_label": "68(a)",
+      "gold_rule_id": "section_68_a_rule_1",
+      "llm_rule_id": "section_68_a_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "gross_income(Taxp, Taxy, Agi)",
+          "s68_b(Taxp, Aa, Taxy)",
+          "Agi > Aa",
+          "s68_a_1(Agi, Aa, Reduction1)",
+          "s68_a_2(Taxp, Itemded, Reduction2, Taxy)",
+          "S7 is min(Reduction1, Reduction2)"
+        ],
+        "conclusion": "s68_a(Taxp, Agi, Aa, Itemded, S7, Taxy)",
+        "constants": {}
+      },
+      "llm_rule": {
+        "conditions": [
+          "excess_income_over_applicable_amount(Individual, AdjustedGrossIncome)"
+        ],
+        "conclusion": "itemized_deductions_reduced_by(Individual, ItemizedDeductions)",
+        "constants": {
+          "reduced_by": "reduced by the lesser of 3% of excess income or 80% of deductions"
+        }
+      },
+      "gold_span": "(a) General rule In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+      "llm_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules apply the overall limitation on itemized deductions under §68, using the lesser of 3% excess income or 80% deductions.",
+          "differences": "Rule A uses specific predicates and conditions from §68, while Rule B abstracts the logic into a single conclusion with a constant definition."
+        },
+        "span": {
+          "matches": "In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicates.",
+          "span_assessment": "Spans are nearly identical but differ in minor wording and formatting."
+        }
+      },
+      "pairs_compared_in_section": 6,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_68_a.\nRule similarity 95: matches - Both rules apply the overall limitation on itemized deductions under §68, using the lesser of 3% excess income or 80% deductions. | differences - Rule A uses specific predicates and conditions from §68, while Rule B abstracts the logic into a single conclusion with a constant definition.\nSpan similarity 100: matches - In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of- | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicates. [n/a] | spans - Spans are nearly identical but differ in minor wording and formatting. [n/a]"
+    },
+    {
+      "section": "section_68_b",
+      "unit_label": "68(b)",
+      "gold_rule_id": "section_68_b_rule_3",
+      "llm_rule_id": "section_68_b_rule_2",
+      "gold_rule": {
+        "conditions": [
+          "s2_b(Taxp, _, Taxy)",
+          "amount(\"B\", Aa)"
+        ],
+        "conclusion": "s68_b_1_B(Taxp, Aa, Taxy)",
+        "constants": {
+          "amount_B": "275000"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "is_head_of_household(HeadOfHousehold)"
+        ],
+        "conclusion": "applicable_amount_for_case(ApplicableAmount)",
+        "constants": {
+          "amount": "275000"
+        }
+      },
+      "gold_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),",
+      "llm_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),",
+      "rule_similarity": 85,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both refer to the head of household case and set the applicable amount to $275,000.",
+          "differences": "Rule A links to s2_b and s68_b_1_B, while Rule B uses is_head_of_household and applicable_amount_for_case."
+        },
+        "span": {
+          "matches": "B) $275,000 in the case of a head of household (as defined in section 2(b))",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in structure and predicate naming.",
+          "span_assessment": "Spans are identical and correctly grounded."
+        }
+      },
+      "pairs_compared_in_section": 20,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_68_b.\nRule similarity 85: matches - Both refer to the head of household case and set the applicable amount to $275,000. | differences - Rule A links to s2_b and s68_b_1_B, while Rule B uses is_head_of_household and applicable_amount_for_case.\nSpan similarity 100: matches - B) $275,000 in the case of a head of household (as defined in section 2(b)) | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in structure and predicate naming. [n/a] | spans - Spans are identical and correctly grounded. [n/a]"
+    },
+    {
+      "section": "section_68_f",
+      "unit_label": "68(f)",
+      "gold_rule_id": "section_68_f_rule_1",
+      "llm_rule_id": "section_68_f_rule_1",
+      "gold_rule": {
+        "conditions": [
+          "between(2018, 2025, Taxy)"
+        ],
+        "conclusion": "s68_f(Taxy)",
+        "constants": {
+          "range_start": "2018",
+          "range_end": "2025"
+        }
+      },
+      "llm_rule": {
+        "conditions": [
+          "NOT is_covered_taxable_year(TaxableYear)"
+        ],
+        "conclusion": "section_68_not_applicable(TaxableYear)",
+        "constants": {}
+      },
+      "gold_span": "(f) Section not to apply This section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026.",
+      "llm_span": "This section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026",
+      "rule_similarity": 95,
+      "span_similarity": 100,
+      "combined_similarity": 95,
+      "judge_notes": {
+        "rule": {
+          "matches": "Both rules relate to the non-application of section 68 for taxable years in a specific range.",
+          "differences": "Rule A specifies the range (2018-2025) while Rule B uses a predicate to define covered years, and the conclusion names differ."
+        },
+        "span": {
+          "matches": "This section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026",
+          "differences": "none"
+        },
+        "combined": {
+          "rule_assessment": "Rules are equivalent in effect but differ in logical structure and predicate naming.",
+          "span_assessment": "Spans are nearly identical but B's span omits the section label 'f'."
+        }
+      },
+      "pairs_compared_in_section": 1,
+      "explanation": "Selected because it has the highest combined similarity (95) of all pairs in section_68_f.\nRule similarity 95: matches - Both rules relate to the non-application of section 68 for taxable years in a specific range. | differences - Rule A specifies the range (2018-2025) while Rule B uses a predicate to define covered years, and the conclusion names differ.\nSpan similarity 100: matches - This section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026 | differences - none\nCombined similarity 95: rules - Rules are equivalent in effect but differ in logical structure and predicate naming. [n/a] | spans - Spans are nearly identical but B's span omits the section label 'f'. [n/a]"
+    }
+  ],
+  "not_compared": {
+    "note": "gold rules with no LLM counterpart section",
+    "section_level_dispatchers": 7,
+    "helper_predicates": 5
+  },
+  "incomplete_pairs": []
+}

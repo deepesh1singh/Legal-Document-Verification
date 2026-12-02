@@ -1,0 +1,10 @@
+{"status": "success", "data": [{"predicate": "is_qualifying_relative", "type": "subject/status predicate", "description": "An individual is considered a qualifying relative of a taxpayer if they meet the criteria outlined in §152(d)(1) of the tax code.", "supporting_statute": "§152. Dependent defined (d) Qualifying relative (1) In general"}, {"predicate": "has_no_income_for_calendar_year", "type": "input amount/property predicate", "description": "The individual has no income for the calendar year in which the taxable year begins, which is a requirement for being a qualifying relative.", "supporting_statute": "§152. Dependent defined (d) Qualifying relative (1)(B)"}, {"predicate": "is_not_qualifying_child", "type": "resulting definition/calculation predicate", "description": "The individual is not a qualifying child of the taxpayer or any other taxpayer for any taxable year beginning in the calendar year in which the taxable year begins, which is a requirement for being a qualifying relative.", "supporting_statute": "§152. Dependent defined (d) Qualifying relative (1)(D)"}]  
+
+
+
+
+
+
+
+
+}

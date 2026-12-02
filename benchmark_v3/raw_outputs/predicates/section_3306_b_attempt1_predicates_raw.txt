@@ -1,0 +1,10 @@
+{"unit_id": "section_3306_b", "predicates": [{"predicate_name": "is_excluded_remuneration", "predicate_type": "status", "arguments": ["Remuneration"], "description": "Remuneration excluded from wages definition", "supporting_span": "except that such term shall not include", "constants": {}}, {"predicate_name": "remuneration_paid_in_non_cash_medium", "predicate_type": "relationship", "arguments": ["Remuneration", "NonCashRemuneration"], "description": "Remuneration paid in non-cash medium", "supporting_span": "remuneration paid in any medium other than cash", "constants": {}}, {"predicate_name": "excluded_remuneration_amount", "predicate_type": "datatype", "arguments": ["Remuneration", "ThresholdAmount"], "description": "Remuneration amount exceeding $7,000 threshold", "supporting_span": "remuneration ... equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

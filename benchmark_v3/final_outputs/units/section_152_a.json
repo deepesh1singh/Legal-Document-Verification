@@ -1,0 +1,83 @@
+{
+  "unit_id": "section_152_a",
+  "section_id": "section_152",
+  "unit_label": "152(a)",
+  "statute_text": "\u00a7152. Dependent defined\n\n(a) In general\n\nFor purposes of this subtitle, the term \"dependent\" means-\n\n(1) a qualifying child, or\n\n(2) a qualifying relative.",
+  "variables": [
+    {
+      "variable_name": "Dependent",
+      "description": "Individual qualifying as a dependent under the statute",
+      "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_qualifying_child",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent"
+      ],
+      "description": "Determines if the dependent qualifies as a child under the statute",
+      "supporting_span": "(1) a qualifying child, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_qualifying_relative",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent"
+      ],
+      "description": "Determines if the dependent qualifies as a relative under the statute",
+      "supporting_span": "(2) a qualifying relative.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "dependent_defined_as",
+      "predicate_type": "definition",
+      "arguments": [
+        "Dependent"
+      ],
+      "description": "Defines the dependent term as per the statute",
+      "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_152_a_rule_2",
+      "conditions": [
+        "dependent_defined_as(Dependent)"
+      ],
+      "conclusion": "is_qualifying_child(Dependent)",
+      "constants": {},
+      "supporting_span": "(1) a qualifying child, or",
+      "explanation": "A dependent qualifies as a child if meeting the criteria for a qualifying child."
+    },
+    {
+      "rule_id": "section_152_a_rule_3",
+      "conditions": [
+        "dependent_defined_as(Dependent)"
+      ],
+      "conclusion": "is_qualifying_relative(Dependent)",
+      "constants": {},
+      "supporting_span": "(2) a qualifying relative.",
+      "explanation": "A dependent qualifies as a relative if meeting the criteria for a qualifying relative."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_152_a",
+      "stage": "variables",
+      "index": 0,
+      "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_a",
+      "stage": "predicates",
+      "index": 2,
+      "supporting_span": "the term \"dependent\" means- (1) a qualifying child, or (2) a qualifying relative.",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

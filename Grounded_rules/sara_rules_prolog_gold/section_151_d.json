@@ -1,0 +1,129 @@
+{
+  "unit_id": "section_151_d",
+  "section_id": "section_151",
+  "unit_label": "151(d)",
+  "statute_text": "§151. Allowance of deductions for personal exemptions\n\n(d) Exemption amount\n\nFor purposes of this section-\n\n(1) In general\n\nExcept as otherwise provided in this subsection, the term \"exemption amount\" means $2,000.\n\n(2) Exemption amount disallowed in case of certain dependents\n\nIn the case of an individual with respect to whom a deduction under this section is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the exemption amount applicable to such individual for such individual's taxable year shall be zero.\n\n(3) Phaseout\n\n(A) In general\n\nIn the case of any taxpayer whose adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b), the exemption amount shall be reduced by the applicable percentage.\n\n(B) Applicable percentage\n\nFor purposes of subparagraph (A), the term \"applicable percentage\" means 2 percentage points for each $2,500 (or fraction thereof) by which the taxpayer's adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b). In the case of a married individual filing a separate return, the preceding sentence shall be applied by substituting \"$1,250\" for \"$2,500\". In no event shall the applicable percentage exceed 100 percent.\n\n(5) Special rules for taxable years 2018 through 2025\n\nIn the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, the term \"exemption amount\" means zero.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_151_d_rule_1",
+      "conditions": [
+        "(s151_d_2(Taxp, _, Ea, Taxy) OR s151_d_5(Ea, Taxy) OR (NOT s151_d_2(Taxp, _, _, Taxy) AND NOT s151_d_5(_, Taxy) AND s151_d_1(Exemption_in) AND (s151_d_3(Taxp, Exemption_in, Ea, Taxy) OR (NOT s151_d_3(Taxp, Exemption_in, Ea, Taxy) AND Ea = Exemption_in))))"
+      ],
+      "conclusion": "s151_d(Taxp, Ea, Taxy)",
+      "constants": {},
+      "supporting_span": "(d) Exemption amount For purposes of this section-",
+      "span_source": "comment",
+      "predicate": "s151_d/3",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_2",
+      "conditions": [
+        "Ea is 2000"
+      ],
+      "conclusion": "s151_d_1(Ea)",
+      "constants": {
+        "amount": "2000"
+      },
+      "supporting_span": "(1) In general Except as otherwise provided in this subsection, the term \"exemption amount\" means $2,000.",
+      "span_source": "comment",
+      "predicate": "s151_d_1/1",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_3",
+      "conditions": [
+        "Taxp \\== Otaxp",
+        "(s151_b_applies(Otaxp, Taxp, Taxy) OR s151_c_applies(Otaxp, Taxp, Taxy))",
+        "Ea is 0"
+      ],
+      "conclusion": "s151_d_2(Taxp, Otaxp, Ea, Taxy)",
+      "constants": {
+        "value": "0"
+      },
+      "supporting_span": "(2) Exemption amount disallowed in case of certain dependents In the case of an individual with respect to whom a deduction under this section is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the exemption amount applicable to such individual for such individual's taxable year shall be zero.",
+      "span_source": "comment",
+      "predicate": "s151_d_2/4",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_4",
+      "conditions": [
+        "s151_d_3_A(Taxp, _, _, _, Exemption_amount_in, Ea, Taxy)"
+      ],
+      "conclusion": "s151_d_3(Taxp, Exemption_amount_in, Ea, Taxy)",
+      "constants": {},
+      "supporting_span": "(3) Phaseout",
+      "span_source": "comment",
+      "predicate": "s151_d_3/4",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_5",
+      "conditions": [
+        "gross_income(Taxp, Taxy, Agi)",
+        "s68_b(Taxp, Aa, Taxy)",
+        "Agi > Aa",
+        "s151_d_3_B(Ap, Taxp, Agi, Taxy, _)",
+        "Reduction_amount is round(Exemption_amount_in * Ap rdiv 100)",
+        "Ea is max(Exemption_amount_in - Reduction_amount, 0)"
+      ],
+      "conclusion": "s151_d_3_A(Taxp, Agi, Aa, Ap, Exemption_amount_in, Ea, Taxy)",
+      "constants": {
+        "divisor": "100",
+        "minimum": "0"
+      },
+      "supporting_span": "(A) In general In the case of any taxpayer whose adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b), the exemption amount shall be reduced by the applicable percentage.",
+      "span_source": "comment",
+      "predicate": "s151_d_3_A/7",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_6",
+      "conditions": [
+        "gross_income(Taxp, Taxy, Agi)",
+        "s68_b(Taxp, Aa, Taxy)",
+        "Difference is max(Agi - Aa, 0)",
+        "(IF (s7703(Taxp, Spouse, _, Taxy) AND NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))) THEN Number is 2 * ceil(Difference / 1250) ELSE Number is 2 * ceil(Difference / 2500))",
+        "Ap is min(Number, 100)"
+      ],
+      "conclusion": "s151_d_3_B(Ap, Taxp, Agi, Taxy, Aa)",
+      "constants": {
+        "minimum": "0",
+        "multiplier": "2",
+        "divisor_1": "1250",
+        "divisor_2": "2500",
+        "maximum": "100"
+      },
+      "supporting_span": "(B) Applicable percentage For purposes of subparagraph (A), the term \"applicable percentage\" means 2 percentage points for each $2,500 (or fraction thereof) by which the taxpayer's adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b). In the case of a married individual filing a separate return, the preceding sentence shall be applied by substituting \"$1,250\" for \"$2,500\". In no event shall the applicable percentage exceed 100 percent.",
+      "span_source": "comment",
+      "predicate": "s151_d_3_B/5",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    },
+    {
+      "rule_id": "section_151_d_rule_7",
+      "conditions": [
+        "between(2018, 2025, Taxy)",
+        "Ea is 0"
+      ],
+      "conclusion": "s151_d_5(Ea, Taxy)",
+      "constants": {
+        "range_start": "2018",
+        "range_end": "2025",
+        "value": "0"
+      },
+      "supporting_span": "(5) Special rules for taxable years 2018 through 2025 In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, the term \"exemption amount\" means zero.",
+      "span_source": "comment",
+      "predicate": "s151_d_5/2",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    }
+  ]
+}

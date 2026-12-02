@@ -1,0 +1,55 @@
+{
+  "unit_id": "section_63_b",
+  "section_id": "section_63",
+  "unit_label": "63(b)",
+  "statute_text": "§63. Taxable income defined\n\n(b) Individuals who do not itemize their deductions\n\nIn the case of an individual who does not elect to itemize his deductions for the taxable year, for purposes of this subtitle, the term \"taxable income\" means adjusted gross income, minus-\n\n(1) the standard deduction, and\n\n(2) the deduction for personal exemptions provided in section 151.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_63_b_rule_1",
+      "conditions": [
+        "NOT s63_d(Taxp, _, _, Taxy)",
+        "gross_income(Taxp, Taxy, Grossinc)",
+        "s63_b_1(Taxp, Taxy, Amount1)",
+        "s63_b_2(Taxp, Taxy, Amount2)",
+        "Taxable_income_tmp is Grossinc - Amount1 - Amount2",
+        "Taxinc is max(Taxable_income_tmp, 0)"
+      ],
+      "conclusion": "s63_b(Taxp, Taxy, Taxinc, Grossinc)",
+      "constants": {
+        "minimum": "0"
+      },
+      "supporting_span": "(b) Individuals who do not itemize their deductions In the case of an individual who does not elect to itemize his deductions for the taxable year, for purposes of this subtitle, the term \"taxable income\" means adjusted gross income, minus-",
+      "span_source": "comment",
+      "predicate": "s63_b/4",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_b_rule_2",
+      "conditions": [
+        "s63_c(Taxp, Taxy, Standed)"
+      ],
+      "conclusion": "s63_b_1(Taxp, Taxy, Standed)",
+      "constants": {},
+      "supporting_span": "(1) the standard deduction, and",
+      "span_source": "comment",
+      "predicate": "s63_b_1/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    },
+    {
+      "rule_id": "section_63_b_rule_3",
+      "conditions": [
+        "s151(Taxp, Ded151, _, _, Taxy)"
+      ],
+      "conclusion": "s63_b_2(Taxp, Taxy, Ded151)",
+      "constants": {},
+      "supporting_span": "(2) the deduction for personal exemptions provided in section 151.",
+      "span_source": "comment",
+      "predicate": "s63_b_2/3",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    }
+  ]
+}

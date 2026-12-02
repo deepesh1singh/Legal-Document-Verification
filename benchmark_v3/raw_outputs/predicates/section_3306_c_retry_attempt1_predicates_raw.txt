@@ -1,0 +1,29 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "agricultural_labor_exempt_condition",
+      "predicate_type": "subject/status",
+      "arguments": ["Employment", "EmploymentDays"],
+      "description": "Determines if agricultural labor qualifies for exemption from the definition of employment based on remuneration thresholds or workforce requirements.",
+      "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor... or (ii) on each of some 10 days... employed in agricultural labor... 5 or more individuals",
+      "constants": {}
+    },
+    {
+      "predicate_name": "agricultural_labor_remuneration_amount",
+      "predicate_type": "input/property",
+      "arguments": ["CashRemuneration", "EmploymentPeriod"],
+      "description": "Specifies the minimum cash remuneration threshold for agricultural labor to qualify for exemption from employment classification.",
+      "supporting_span": "paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "constants": {"threshold": 20000}
+    },
+    {
+      "predicate_name": "agricultural_labor_exempt_definition",
+      "predicate_type": "resulting/definition",
+      "arguments": ["AgriculturalLabor", "AlienAgriculturalLabor"],
+      "description": "Defines agricultural labor that is explicitly excluded from the employment classification under specific conditions.",
+      "supporting_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+      "constants": {}
+    }
+  ]
+}

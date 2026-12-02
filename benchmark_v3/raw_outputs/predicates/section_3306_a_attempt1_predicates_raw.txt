@@ -1,0 +1,10 @@
+{"unit_id": "section_3306_a", "predicates": [{"predicate_name": "paid_wages_amount", "predicate_type": "datatype", "arguments": ["Employer", "decimal"], "description": "Amount of wages paid by an employer.", "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or", "constants": {}}, {"predicate_name": "paid_wages_for_agricultural_labor", "predicate_type": "status", "arguments": ["Employer", "decimal"], "description": "Employer paid wages for agricultural labor.", "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or", "constants": {}}, {"predicate_name": "wages_paid_for_agricultural_labor", "predicate_type": "definition", "arguments": ["Employer", "decimal"], "description": "Amount of wages paid for agricultural labor.", "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

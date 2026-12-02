@@ -1,0 +1,154 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "employment",
+      "predicate_type": "definition",
+      "description": "The term 'employment' as defined in section 3306(c) of the statute.",
+      "supporting_span": "§3306. Definitions (c) Employment...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "agricultural_labor",
+      "predicate_type": "exception",
+      "description": "Agricultural labor excluded under section 3306(c)(1) unless certain conditions are met.",
+      "supporting_span": "(1) agricultural labor unless...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "domestic_service",
+      "predicate_type": "exception",
+      "description": "Domestic service in private homes or clubs excluded under section 3306(c)(2) unless remuneration thresholds are met.",
+      "supporting_span": "(2) domestic service in a private home...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "family_service",
+      "predicate_type": "exception",
+      "description": "Service by family members excluded under section 3306(c)(5).",
+      "supporting_span": "(5) service performed by an individual in the employ of his son, daughter, or spouse...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "us_government_service",
+      "predicate_type": "exception",
+      "description": "Service by U.S. government employees excluded under section 3306(c)(6).",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "constants": {}
+    },
+    {
+      "predicate_name": "state_service",
+      "predicate_type": "exception",
+      "description": "Service by state or local government employees excluded under section 3306(c)(7).",
+      "supporting_span": "(7) service performed in the employ of a state or local government",
+      "constants": {}
+    },
+    {
+      "predicate,": "student_nurse_service",
+      "predicate_type": "exception",
+      "description": "Student nurse service excluded under section 3306(c)(13).",
+      "supporting_span": "(13) student nurse service",
+      "constants": {}
+    },
+    {
+      "predicate_name": "foreign_government_service",
+      "predicate_type": "exception",
+      "description": "Foreign government service excluded under section 3306(c)(11).",
+      "supporting_span": "(11) foreign government service",
+      "constants": {}
+    },
+    {
+      "predicate_name": "international_organization_service",
+      "predicate_type": "exception",
+      "description": "Service by international organizations excluded under section 3306(c)(16).",
+      "supporting_span": "(16) international organization service",
+      "constants": {}
+    },
+    {
+      "predicate_name": "penal_institution_service",
+      "predicate_type": "exception",
+      "description": "Service by individuals in penal institutions excluded under section 3306(c)(21).",
+      "supporting_span": "(21) service performed in a penal institution",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_c_rule_1",
+      "conditions": ["employment_within_us"],
+      "conclusion": "employment is defined as work performed within the United States.",
+      "supporting_span": "§3306. Definitions (c) Employment...",
+      "explanation": "This rule defines employment as work performed within the U.S., excluding specific categories outlined in the statute."
+    },
+    {
+      "rule_id": "section_3306_c_rule_2",
+      "conditions": ["employment_outside_us"],
+      "conclusion": "employment is defined as work performed outside the United States.",
+      "supporting_span": "§3306. Definitions (c) Employment...",
+      "explanation": "This rule defines employment as work performed outside the U.S., excluding specific categories outlined in the statute."
+    },
+    {
+      "rule_id": "section_3306_c_rule_3",
+      "conditions": ["employment_excludes_agricultural_labor"],
+      "conclusion": "agricultural labor is excluded unless specific conditions are met.",
+      "supporting_span": "(1) agricultural labor unless...",
+      "explanation": "This rule excludes agricultural labor from the definition of employment unless certain conditions are satisfied."
+    },
+    {
+      "rule_id": "section_3306_c_rule_4",
+      "conditions": ["employment_excludes_domestic_service"],
+      "conclusion": "domestic service is excluded unless remuneration thresholds are met.",
+      "supporting_span": "(2) domestic service in a private home...",
+      "explanation": "This rule excludes domestic service from the definition of employment unless remuneration thresholds are met."
+    },
+    {
+      "rule_id": "section_3306_c_rule_5",
+      "conditions": ["employment_excludes_family_service"],
+      "conclusion": "family service is excluded.",
+      "supporting_span": "(5) service performed by an individual in the employ of his son, daughter, or spouse...",
+      "explanation": "This rule excludes family service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_6",
+      "conditions": ["employment_excludes_us_government_service"],
+      "conclusion": "U.S. government service is excluded.",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "explanation": "This rule excludes U.S. government service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_7",
+      "conditions": ["employment_excludes_state_service"],
+      "conclusion": "state or local government service is excluded.",
+      "supporting_span": "(7) service performed in the employ of a state or local government",
+      "explanation": "This rule excludes state or local government service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_8",
+      "conditions": ["employment_excludes_student_nurse_service"],
+      "conclusion": "student nurse service is excluded.",
+      "supporting_span": "(13) student nurse service",
+      "explanation": "This rule excludes student nurse service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_9",
+      "conditions": ["employment_excludes_foreign_government_service"],
+      "conclusion": "foreign government service is excluded.",
+      "supporting_span": "(11) foreign government service",
+      "explanation": "This rule excludes foreign government service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_10",
+      "conditions": ["employment_excludes_international_organization_service"],
+      "conclusion": "international organization service is excluded.",
+      "supporting_span": "(16) international organization service",
+      "explanation": "This rule excludes international organization service from the definition of employment."
+    },
+    {
+      "rule_id": "section_3306_c_rule_11",
+      "conditions": ["employment_excludes_penal_institution_service"],
+      "conclusion": "service by individuals in penal institutions is excluded.",
+      "supporting_span": "(21) service performed in a penal institution",
+      "explanation": "This rule excludes service by individuals in penal institutions from the definition of employment."
+    }
+  ]
+}

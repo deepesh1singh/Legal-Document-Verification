@@ -1,0 +1,145 @@
+{
+  "unit_id": "section_152_b",
+  "section_id": "section_152",
+  "unit_label": "152(b)",
+  "statute_text": "\u00a7152. Dependent defined\n\n(b) Exceptions\n\nFor purposes of this section-\n\n(1) Dependents ineligible\n\nIf an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.\n\n(2) Married dependents\n\nAn individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+  "variables": [
+    {
+      "variable_name": "Taxpayer",
+      "description": "Individual who is the dependent's parent or guardian for tax purposes",
+      "supporting_span": "For purposes of this section-"
+    },
+    {
+      "variable_name": "Dependent",
+      "description": "Individual who is claimed as a dependent on another's tax return",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year."
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year subject to tax calculation and reporting",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be..."
+    },
+    {
+      "variable_name": "CalendarYear",
+      "description": "Year used for calendar-based tax calculations",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents..."
+    },
+    {
+      "variable_name": "Spouse",
+      "description": "Legal partner in a marital relationship",
+      "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins."
+    },
+    {
+      "variable_name": "JointReturn",
+      "description": "Tax return filed by two individuals as a single entity",
+      "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse..."
+    },
+    {
+      "variable_name": "TaxableYearOfTaxpayer",
+      "description": "Taxable year of the taxpayer for which the dependent is claimed",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents..."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_dependent_of_taxpayer",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Individual",
+        "Taxpayer",
+        "TaxableYear"
+      ],
+      "description": "Individual is a dependent of a taxpayer for a specific taxable year",
+      "supporting_span": "For purposes of this section-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_taxable_year_of_taxpayer",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent",
+        "Taxpayer",
+        "TaxableYear"
+      ],
+      "description": "Dependent is claimed as a dependent for the taxpayer's taxable year",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_treated_as_no_dependents",
+      "predicate_type": "status",
+      "arguments": [
+        "Dependent",
+        "TaxableYear"
+      ],
+      "description": "Dependent is treated as having no dependents for their own taxable year",
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_joint_return_with_spouse",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Individual",
+        "Spouse",
+        "TaxableYear"
+      ],
+      "description": "Individual has made a joint return with their spouse for the taxable year",
+      "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_152_b_rule_1",
+      "conditions": [
+        "is_dependent_of_taxpayer(D, T, TY)"
+      ],
+      "conclusion": "is_treated_as_no_dependents(D, TY)",
+      "constants": {},
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",
+      "explanation": "A dependent is treated as having no dependents for their own taxable years beginning in the calendar year."
+    },
+    {
+      "rule_id": "section_152_b_rule_2",
+      "conditions": [
+        "is_dependent_of_taxpayer(D, T, TY)",
+        "has_joint_return_with_spouse(D, S, TY)"
+      ],
+      "conclusion": "NOT is_dependent_of_taxpayer(D, T, TY)",
+      "constants": {},
+      "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "explanation": "A dependent who has made a joint return with their spouse is not treated as a dependent of the taxpayer."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_152_b",
+      "stage": "variables",
+      "index": 2,
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be...",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_b",
+      "stage": "variables",
+      "index": 3,
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents...",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_b",
+      "stage": "variables",
+      "index": 5,
+      "supporting_span": "An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse...",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_b",
+      "stage": "variables",
+      "index": 6,
+      "supporting_span": "If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents...",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

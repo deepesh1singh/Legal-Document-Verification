@@ -1,0 +1,25 @@
+{
+  "unit_id": "section_7703_full",
+  "section_id": "section_7703",
+  "unit_label": "",
+  "statute_text": "",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_7703_full_rule_1",
+      "conditions": [
+        "(nonvar(Taxp) OR nonvar(Spouse))",
+        "Taxp \\== Spouse",
+        "s7703_a(Taxp, Spouse, Marriage, Taxy)",
+        "NOT s7703_b(Taxp, Spouse, Taxy)"
+      ],
+      "conclusion": "s7703(Taxp, Spouse, Marriage, Taxy)",
+      "constants": {},
+      "supporting_span": "§7703. Determination of marital status",
+      "span_source": "comment",
+      "predicate": "s7703/4",
+      "source": "prolog_gold",
+      "source_file": "section7703.pl"
+    }
+  ]
+}

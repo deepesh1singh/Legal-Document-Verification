@@ -1,0 +1,10 @@
+{"unit_id": "section_1_c", "predicates": [{"predicate_name": "is_unmarried_individual_other_than_surviving_spouse_or_head_of_household", "predicate_type": "status", "arguments": ["Individual"], "description": "An individual is subject to tax if they are unmarried, not a surviving spouse, and not a head of household.", "supporting_span": "every individual (other than a surviving spouse as defined in section 2(a) or the head of a household as defined in section 2(b)) who is not a married individual (as defined in section 7703)", "constants": {}}, {"predicate_name": "taxable_income_amount", "predicate_type": "input", "arguments": ["Individual", "decimal"], "description": "The actual amount of taxable income for an individual.", "supporting_span": "taxable income is not over $22,100", "constants": {}}, {"predicate_name": "tax_liability_for_unmarried_individual", "predicate_type": "definition", "arguments": ["Individual", "decimal"], "description": "The tax liability for an unmarried individual based on their taxable income.", "supporting_span": "a tax determined in accordance with the following", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,226 @@
+{
+  "unit_id": "section_3306_b",
+  "section_id": "section_3306",
+  "unit_label": "3306(b)",
+  "statute_text": "§3306. Definitions\n\n(b) Wages\n\nFor purposes of this chapter, the term \"wages\" means all remuneration for employment, including the cash value of all remuneration (including benefits) paid in any medium other than cash; except that such term shall not include-\n\n(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year;\n\n(2) the amount of any payment (including any amount paid by an employer for insurance or annuities, or into a fund, to provide for any such payment) made to, or on behalf of, an employee or any of his dependents under a plan or system established by an employer which makes provision for his employees generally (or for his employees generally and their dependents) or for a class or classes of his employees (or for a class or classes of his employees and their dependents), on account of-\n\n(A) sickness or accident disability, or\n\n(C) death;\n\n(7) remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business;\n\n(10) any payment or series of payments by an employer to an employee or any of his dependents which is paid-\n\n(A) upon or after the termination of an employee's employment relationship because of (i) death, or (ii) retirement for disability, and\n\n(B) under a plan established by the employer which makes provision for his employees generally or a class or classes of his employees (or for such employees or class or classes of employees and their dependents),\n\nother than any such payment or series of payments which would have been paid if the employee's employment relationship had not been so terminated;\n\n(11) remuneration for agricultural labor paid in any medium other than cash;\n\n(15) any payment made by an employer to a survivor or the estate of a former employee after the calendar year in which such employee died;",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_3306_b_rule_1",
+      "conditions": [
+        "payment_(Remuneration)",
+        "(NOT means_(Remuneration, _) OR means_(Remuneration, Medium))",
+        "agent_(Remuneration, Payer)",
+        "((patient_(Remuneration, Payee) AND NOT plan_(Payee)) OR (patient_(Remuneration, Plan) AND plan_(Plan) AND beneficiary_(Plan, Payee)))",
+        "service_(Employment)",
+        "agent_(Employment, Employee)",
+        "patient_(Employment, Employer)",
+        "purpose_(Remuneration, Employment)",
+        "end_(Employment, End_service)",
+        "split_string(End_service, \"-\", \"\", [Year_s, _, _])",
+        "atom_number(Year_s, Year)",
+        "s3306_c(Employment, _, _, _, Year)",
+        "amount_(Remuneration, Wages_before)",
+        "s3306_b_1(Wages_before, Wages)",
+        "NOT s3306_b_2(Remuneration, Employment, Payer, Payee, _, Plan)",
+        "NOT s3306_b_7(Remuneration, Employment, Payer, Payee, _, _)",
+        "NOT s3306_b_10(Remuneration, Employment, Payer, Payee, _, Plan)",
+        "NOT s3306_b_11(Remuneration, Employment, _)",
+        "NOT s3306_b_15(Remuneration, Employer, Payee, Employee, _)"
+      ],
+      "conclusion": "s3306_b(Wages, Remuneration, Employment, Payer, Payee, Employer, Employee, Medium)",
+      "constants": {},
+      "supporting_span": "(b) Wages For purposes of this chapter, the term \"wages\" means all remuneration for employment, including the cash value of all remuneration (including benefits) paid in any medium other than cash; except that such term shall not include-",
+      "span_source": "comment",
+      "predicate": "s3306_b/8",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_2",
+      "conditions": [
+        "Remuneration2 is min(7000, Remuneration)"
+      ],
+      "conclusion": "s3306_b_1(Remuneration, Remuneration2)",
+      "constants": {
+        "maximum": "7000"
+      },
+      "supporting_span": "(1) that part of the remuneration which, after remuneration (other than remuneration referred to in the succeeding paragraphs of this subsection) equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year, is paid to such individual by such employer during such calendar year;",
+      "span_source": "comment",
+      "predicate": "s3306_b_1/2",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_3",
+      "conditions": [
+        "s3306_c(Service, Employer, Employee, _, _)",
+        "payment_(Remuneration)",
+        "agent_(Remuneration, Employer)",
+        "plan_(Plan)",
+        "beneficiary_(Plan, Payee)",
+        "(Employee == Payee OR s152(Payee, Employee, _))",
+        "(s3306_b_2_A(Plan) OR s3306_b_2_C(Plan))",
+        "(patient_(Remuneration, Plan) OR (means_(Remuneration, Plan) AND patient_(Remuneration, Payee)))"
+      ],
+      "conclusion": "s3306_b_2(Remuneration, Service, Employer, Employee, Payee, Plan)",
+      "constants": {},
+      "supporting_span": "(2) the amount of any payment (including any amount paid by an employer for insurance or annuities, or into a fund, to provide for any such payment) made to, or on behalf of, an employee or any of his dependents under a plan or system established by an employer which makes provision for his employees generally (or for his employees generally and their dependents) or for a class or classes of his employees (or for a class or classes of his employees and their dependents), on account of-",
+      "span_source": "comment",
+      "predicate": "s3306_b_2/6",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_4",
+      "conditions": [
+        "(purpose_(Plan, \"make provisions for employees in case of sickness\") OR purpose_(Plan, \"make provisions for employees in case of accident disability\"))"
+      ],
+      "conclusion": "s3306_b_2_A(Plan)",
+      "constants": {},
+      "supporting_span": "(A) sickness or accident disability, or",
+      "span_source": "comment",
+      "predicate": "s3306_b_2_A/1",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_5",
+      "conditions": [
+        "purpose_(Plan, \"make provisions for employees in case of death\")"
+      ],
+      "conclusion": "s3306_b_2_C(Plan)",
+      "constants": {},
+      "supporting_span": "(C) death;",
+      "span_source": "comment",
+      "predicate": "s3306_b_2_C/1",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_6",
+      "conditions": [
+        "s3306_c(Service, Employer, Employee, _, _)",
+        "means_(Remuneration, Medium)",
+        "Medium \\== \"cash\"",
+        "business_(Employers_business)",
+        "agent_(Employers_business, Employer)",
+        "type_(Employers_business, S92)",
+        "type_(Service, Type_service)",
+        "S92 \\== Type_service"
+      ],
+      "conclusion": "s3306_b_7(Remuneration, Service, Employer, Employee, Medium, S92)",
+      "constants": {},
+      "supporting_span": "(7) remuneration paid in any medium other than cash to an employee for service not in the course of the employer's trade or business;",
+      "span_source": "comment",
+      "predicate": "s3306_b_7/6",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_7",
+      "conditions": [
+        "s3306_c(Service, Employer, Employee, _, _)",
+        "start_(Remuneration, Remuneration_day)",
+        "split_string(Remuneration_day, \"-\", \"\", [Year, _, _])",
+        "atom_number(Year, Year_int)",
+        "agent_(Remuneration, Employer)",
+        "patient_(Remuneration, Payee)",
+        "(Employee == Payee OR (s152(Employee, Any_of_his_dependents, Year_int) AND Any_of_his_dependents == Payee))",
+        "s3306_b_10_A(Remuneration, Service, Employee, Employer, _, _)",
+        "s3306_b_10_B(Employer, Remuneration, Plan)"
+      ],
+      "conclusion": "s3306_b_10(Remuneration, Service, Employer, Employee, Payee, Plan)",
+      "constants": {},
+      "supporting_span": "(10) any payment or series of payments by an employer to an employee or any of his dependents which is paid-",
+      "span_source": "comment",
+      "predicate": "s3306_b_10/6",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_8",
+      "conditions": [
+        "start_(Remuneration, Start_remuneration)",
+        "termination_(S101)",
+        "agent_(S101, Employer)",
+        "patient_(S101, Employment)",
+        "(start_(S101, Start_termination) OR end_(Employment, Start_termination))",
+        "is_before(Start_termination, Start_remuneration)",
+        "reason_(S101, S105)",
+        "(disability_(S105) OR death_(S105))",
+        "agent_(S105, Employee)"
+      ],
+      "conclusion": "s3306_b_10_A(Remuneration, Employment, Employee, Employer, S101, S105)",
+      "constants": {},
+      "supporting_span": "(A) upon or after the termination of an employee's employment relationship because of (i) death, or (ii) retirement for disability, and",
+      "span_source": "comment",
+      "predicate": "s3306_b_10_A/6",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_9",
+      "conditions": [
+        "means_(Remuneration, Plan)",
+        "plan_(Plan)",
+        "agent_(Plan, Employer)",
+        "purpose_(Plan, \"make provisions for employees or dependents\")"
+      ],
+      "conclusion": "s3306_b_10_B(Employer, Remuneration, Plan)",
+      "constants": {},
+      "supporting_span": "(B) under a plan established by the employer which makes provision for his employees generally or a class or classes of his employees (or for such employees or class or classes of employees and their dependents),",
+      "span_source": "comment",
+      "predicate": "s3306_b_10_B/3",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_10",
+      "conditions": [
+        "service_(Service)",
+        "purpose_(Service, \"agricultural labor\")",
+        "patient_(Service, Employer)",
+        "agent_(Service, Employee)",
+        "agent_(Remuneration, Employer)",
+        "patient_(Remuneration, Employee)",
+        "purpose_(Remuneration, Service)",
+        "means_(Remuneration, Medium)",
+        "Medium \\== \"cash\""
+      ],
+      "conclusion": "s3306_b_11(Remuneration, Service, Medium)",
+      "constants": {},
+      "supporting_span": "other than any such payment or series of payments which would have been paid if the employee's employment relationship had not been so terminated; (11) remuneration for agricultural labor paid in any medium other than cash;",
+      "span_source": "comment",
+      "predicate": "s3306_b_11/3",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    },
+    {
+      "rule_id": "section_3306_b_rule_11",
+      "conditions": [
+        "s3306_c(_, Employer, Employee, _, _)",
+        "agent_(Remuneration, Employer)",
+        "patient_(Remuneration, Payee)",
+        "start_(Remuneration, Start_remuneration)",
+        "death_(Edeath)",
+        "agent_(Edeath, Employee)",
+        "start_(Edeath, Time_death)",
+        "marriage_(Emar)",
+        "agent_(Emar, Employee)",
+        "agent_(Emar, Payee)",
+        "(NOT end_(Emar, _) OR end_(Emar, Time_death))",
+        "split_string(Start_remuneration, \"-\", \"\", [Year_remuneration, _, _])",
+        "split_string(Time_death, \"-\", \"\", [Caly, _, _])",
+        "Year_remuneration @> Caly"
+      ],
+      "conclusion": "s3306_b_15(Remuneration, Employer, Payee, Employee, Caly)",
+      "constants": {},
+      "supporting_span": "(15) any payment made by an employer to a survivor or the estate of a former employee after the calendar year in which such employee died;",
+      "span_source": "comment",
+      "predicate": "s3306_b_15/5",
+      "source": "prolog_gold",
+      "source_file": "section3306.pl"
+    }
+  ]
+}

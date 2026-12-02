@@ -1,0 +1,177 @@
+{
+  "unit_id": "section_152_c",
+  "section_id": "section_152",
+  "unit_label": "152(c)",
+  "statute_text": "§152. Dependent defined\n\n(c) Qualifying child\n\nFor purposes of this section-\n\n(1) In general\n\nThe term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-\n\n(A) who bears a relationship to the taxpayer described in paragraph (2),\n\n(B) who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,\n\n(C) who meets the age requirements of paragraph (3), and\n\n(E) who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.\n\n(2) Relationship\n\nFor purposes of paragraph (1)(A), an individual bears a relationship to the taxpayer described in this paragraph if such individual is-\n\n(A) a child of the taxpayer or a descendant of such a child, or\n\n(B) a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.\n\n(3) Age requirements\n\nFor purposes of paragraph (1)(C), an individual meets the requirements of this paragraph if such individual is younger than the taxpayer claiming such individual as a qualifying child and is less than 25 years old at the end of the taxable year.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_152_c_rule_1",
+      "conditions": [
+        "s152_c_1(Dependent, Taxp, Taxy)"
+      ],
+      "conclusion": "s152_c(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(c) Qualifying child For purposes of this section-",
+      "span_source": "comment",
+      "predicate": "s152_c/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_2",
+      "conditions": [
+        "s152_c_1_A(Dependent, Taxp, Start_relationship, End_relationship)",
+        "s152_c_1_B(Dependent, _, Taxp, Start_relationship, End_relationship, Taxy)",
+        "s152_c_1_C(Dependent, Taxp, Taxy)",
+        "s152_c_1_E(Dependent, _, Taxy)"
+      ],
+      "conclusion": "s152_c_1(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) In general The term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-",
+      "span_source": "comment",
+      "predicate": "s152_c_1/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_3",
+      "conditions": [
+        "s152_c_2(Dependent, Taxp, Start_relationship, End_day)",
+        "(IF (death_(Death_taxpayer) AND agent_(Death_taxpayer, Taxp) AND start_(Death_taxpayer, Death_taxpayer_time)) THEN End_t = Death_taxpayer_time ELSE End_t = End_day)",
+        "(IF (death_(Death_individual) AND agent_(Death_individual, Dependent) AND start_(Death_individual, Death_individual_time)) THEN End_i = Death_individual_time ELSE End_i = End_day)",
+        "earliest([End_t, End_i, End_day], End_relationship)"
+      ],
+      "conclusion": "s152_c_1_A(Dependent, Taxp, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(A) who bears a relationship to the taxpayer described in paragraph (2),",
+      "span_source": "comment",
+      "predicate": "s152_c_1_A/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_4",
+      "conditions": [
+        "residence_(Residence_individual)",
+        "agent_(Residence_individual, Dependent)",
+        "patient_(Residence_individual, S38)",
+        "(IF NOT start_(Residence_individual, _) THEN first_day_year(Taxy, Start_individual) ELSE start_(Residence_individual, Start_individual))",
+        "(IF NOT end_(Residence_individual, _) THEN last_day_year(Taxy, End_individual) ELSE end_(Residence_individual, End_individual))",
+        "residence_(Residence_taxpayer)",
+        "agent_(Residence_taxpayer, Taxp)",
+        "patient_(Residence_taxpayer, S38)",
+        "(IF NOT start_(Residence_taxpayer, _) THEN first_day_year(Taxy, Start_taxpayer) ELSE start_(Residence_taxpayer, Start_taxpayer))",
+        "(IF NOT end_(Residence_taxpayer, _) THEN last_day_year(Taxy, End_taxpayer) ELSE end_(Residence_taxpayer, End_taxpayer))",
+        "last_day_year(Taxy, Last_day_of_year)",
+        "earliest([End_individual, End_taxpayer, Last_day_of_year, End_relationship], End_day)",
+        "first_day_year(Taxy, First_day_of_year)",
+        "latest([Start_individual, Start_taxpayer, First_day_of_year, Start_relationship], Start_day)",
+        "duration(First_day_of_year, Last_day_of_year, Taxy_duration)",
+        "Half_year_duration is Taxy_duration rdiv 2",
+        "duration(Start_day, End_day, Duration)",
+        "Duration >= Half_year_duration"
+      ],
+      "conclusion": "s152_c_1_B(Dependent, S38, Taxp, Start_relationship, End_relationship, Taxy)",
+      "constants": {
+        "divisor": "2"
+      },
+      "supporting_span": "(B) who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,",
+      "span_source": "comment",
+      "predicate": "s152_c_1_B/6",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_5",
+      "conditions": [
+        "s152_c_3(Dependent, Taxp, Taxy)"
+      ],
+      "conclusion": "s152_c_1_C(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(C) who meets the age requirements of paragraph (3), and",
+      "span_source": "comment",
+      "predicate": "s152_c_1_C/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_6",
+      "conditions": [
+        "NOT (s7703(Dependent, Spouse, _, Taxy) AND joint_return_(Joint_return) AND agent_(Joint_return, Dependent) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))"
+      ],
+      "conclusion": "s152_c_1_E(Dependent, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(E) who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "span_source": "comment",
+      "predicate": "s152_c_1_E/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_7",
+      "conditions": [
+        "(s152_c_2_A(Dependent, Taxp, _, Start_relationship, End_relationship) OR s152_c_2_B(Dependent, Taxp, _, Start_relationship, End_relationship))"
+      ],
+      "conclusion": "s152_c_2(Dependent, Taxp, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(2) Relationship For purposes of paragraph (1)(A), an individual bears a relationship to the taxpayer described in this paragraph if such individual is-",
+      "span_source": "comment",
+      "predicate": "s152_c_2/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_8",
+      "conditions": [
+        "is_child_of(Childc2a, Taxp, Start_child, End_child)",
+        "((Dependent = Childc2a AND Start_relationship = Start_child AND End_relationship = End_child) OR (Dependent \\== Childc2a AND is_descendent_of(Dependent, Childc2a, Start_relationship, End_relationship)))"
+      ],
+      "conclusion": "s152_c_2_A(Dependent, Taxp, Childc2a, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(A) a child of the taxpayer or a descendant of such a child, or",
+      "span_source": "comment",
+      "predicate": "s152_c_2_A/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_9",
+      "conditions": [
+        "(is_sibling_of(Bsssc2b, Taxp, Start_relationship, End_relationship) OR is_stepsibling_of(Bsssc2b, Taxp, Start_relationship, End_relationship))",
+        "(S65 == Bsssc2b OR is_descendent_of(S65, Bsssc2b, Start_relationship, End_relationship))"
+      ],
+      "conclusion": "s152_c_2_B(S65, Taxp, Bsssc2b, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(B) a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "span_source": "comment",
+      "predicate": "s152_c_2_B/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_c_rule_10",
+      "conditions": [
+        "((birth_(Individual_is_born) AND agent_(Individual_is_born, Dependent) AND start_(Individual_is_born, Individual_dob) AND birth_(Taxpayer_is_born) AND agent_(Taxpayer_is_born, Taxp) AND start_(Taxpayer_is_born, Taxpayer_dob) AND is_before(Taxpayer_dob, Individual_dob)) OR (NOT (birth_(Someone_is_born) AND (agent_(Someone_is_born, Dependent) OR agent_(Someone_is_born, Dependent))) AND is_descendent_of(Dependent, Taxp, _, _)))",
+        "(birth_(Individual_is_born) OR son_(Individual_is_born) OR daughter_(Individual_is_born))",
+        "agent_(Individual_is_born, Dependent)",
+        "start_(Individual_is_born, Individual_dob)",
+        "last_day_year(Taxy, Last_day_year)",
+        "duration(Individual_dob, Last_day_year, Age_individual)",
+        "Taxy_25 is Taxy + 25",
+        "last_day_year(Taxy_25, Last_day_year_25)",
+        "duration(Last_day_year, Last_day_year_25, Duration_25_years)",
+        "Age_individual =< Duration_25_years"
+      ],
+      "conclusion": "s152_c_3(Dependent, Taxp, Taxy)",
+      "constants": {
+        "years": "25"
+      },
+      "supporting_span": "(3) Age requirements For purposes of paragraph (1)(C), an individual meets the requirements of this paragraph if such individual is younger than the taxpayer claiming such individual as a qualifying child and is less than 25 years old at the end of the taxable year.",
+      "span_source": "comment",
+      "predicate": "s152_c_3/3",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    }
+  ]
+}

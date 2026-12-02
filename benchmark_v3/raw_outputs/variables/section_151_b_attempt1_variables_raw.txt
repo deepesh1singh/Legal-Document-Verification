@@ -1,0 +1,10 @@
+{"unit_id": "section_151_b", "variables": [{"variable_name": "Taxpayer", "description": "Individual entitled to claim deductions.", "supporting_span": "An exemption of the exemption amount for the taxpayer"}, {"variable_name": "Spouse", "description": "Married partner of the taxpayer.", "supporting_span": "an additional exemption of the exemption amount for the spouse of the taxpayer"}, {"variable_name": "JointReturn", "description": "Filing status of taxpayer and spouse.", "supporting_span": "if a joint return is not made by the taxpayer and his spouse"}, {"variable_name": "CalendarYear", "description": "Taxable year reference period.", "supporting_span": "the calendar year in which the taxable year of the taxpayer begins"}, {"variable_name": "GrossIncome", "description": "Total income before deductions.", "supporting_span": "has no gross income"}, {"variable_name": "Dependent", "description": "Individual for whom another taxpayer claims dependency.", "supporting_span": "is not the dependent of another taxpayer"}]  
+
+
+
+
+
+
+
+
+}

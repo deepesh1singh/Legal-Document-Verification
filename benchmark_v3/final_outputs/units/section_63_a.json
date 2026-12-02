@@ -1,0 +1,69 @@
+{
+  "unit_id": "section_63_a",
+  "section_id": "section_63",
+  "unit_label": "63(a)",
+  "statute_text": "\u00a763. Taxable income defined\n\n(a) In general\n\nExcept as provided in subsection (b), for purposes of this subtitle, the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction).",
+  "variables": [
+    {
+      "variable_name": "TaxableIncome",
+      "description": "Income subject to tax after subtracting allowable deductions",
+      "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_taxable_income_defined",
+      "predicate_type": "definition",
+      "arguments": [
+        "TaxableIncome"
+      ],
+      "description": "Indicates the taxable income is defined as gross income minus deductions",
+      "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_taxable_income_amount",
+      "predicate_type": "status",
+      "arguments": [
+        "TaxableIncome",
+        "decimal"
+      ],
+      "description": "Taxable income amount is a measurable quantity",
+      "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+      "constants": {}
+    },
+    {
+      "predicate_name": "taxable_income_calculated_as",
+      "predicate_type": "relationship",
+      "arguments": [
+        "TaxableIncome",
+        "GrossIncome",
+        "Deductions"
+      ],
+      "description": "Taxable income is calculated as gross income minus deductions",
+      "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_63_a_rule_1",
+      "conditions": [
+        "is_taxable_income_defined(TaxableIncome)"
+      ],
+      "conclusion": "taxable_income_calculated_as(TaxableIncome, GrossIncome, Deductions)",
+      "constants": {},
+      "supporting_span": "the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction)",
+      "explanation": "Defines taxable income as gross income minus deductions"
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_63_a",
+      "rule_id": "section_63_a_rule_1",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "taxable_income_calculated_as(TaxableIncome, GrossIncome, Deductions)"
+    }
+  ]
+}

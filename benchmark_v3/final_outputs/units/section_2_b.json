@@ -1,0 +1,370 @@
+{
+  "unit_id": "section_2_b",
+  "section_id": "section_2",
+  "unit_label": "2(b)",
+  "statute_text": "\u00a72. Definitions and special rules\n\n(b) Definition of head of household\n\n(1) In general\n\nAn individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-\n\n(A) maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of-\n\n(i) a qualifying child of the individual (as defined in section 152(c)), but not if such child-\n\n(I) is married at the close of the taxpayer's taxable year, and\n\n(II) is not a dependent of such individual by reason of section 152(b)(2) or\n\n(ii) any other person who is a dependent of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such person under section 151, or\n\n(B) maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such father or mother under section 151.\n\nFor purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.\n\n(2) Determination of status\n\nNotwithstanding paragraph (1),\n\n(A) an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married;\n\n(B) a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien; and\n\n(C) a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year.\n\n(3) Limitations\n\nNotwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household-\n\n(A) if at any time during the taxable year he is a nonresident alien; or\n\n(B) by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2).",
+  "variables": [
+    {
+      "variable_name": "HeadOfHousehold",
+      "description": "Individual considered head of household for tax purposes",
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Calendar year for which tax is being calculated",
+      "supporting_span": "such individual is not married at the close of his taxable year"
+    },
+    {
+      "variable_name": "SurvivingSpouse",
+      "description": "Spouse who survived the deceased spouse",
+      "supporting_span": "is not a surviving spouse (as defined in subsection (a))"
+    },
+    {
+      "variable_name": "QualifyingChild",
+      "description": "Child eligible for dependency exemption",
+      "supporting_span": "a qualifying child of the individual (as defined in section 152(c))"
+    },
+    {
+      "variable_name": "ParentOfTaxpayer",
+      "description": "Father or mother of the taxpayer",
+      "supporting_span": "the father or mother of the taxpayer"
+    },
+    {
+      "variable_name": "DependencyDeduction",
+      "description": "Deduction for dependent under section 151",
+      "supporting_span": "the taxpayer is entitled to a deduction for the taxable year for such person under section 151"
+    },
+    {
+      "variable_name": "NonresidentAlienSpouse",
+      "description": "Spouse who is a nonresident alien",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "LegallySeparatedSpouse",
+      "description": "Spouse legally separated under divorce decree",
+      "supporting_span": "an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married"
+    },
+    {
+      "variable_name": "DeceasedSpouse",
+      "description": "Spouse who died during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year"
+    },
+    {
+      "variable_name": "NonresidentAlien",
+      "description": "Individual who is a nonresident alien",
+      "supporting_span": "if at any time during the taxable year he is a nonresident alien"
+    },
+    {
+      "variable_name": "DependencyExemptionH",
+      "description": "Dependency exemption under section 152(d)(2)(H)",
+      "supporting_span": "by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2)"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_head_of_household",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual is considered a head of household",
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual maintains a household as their principal place of abode for more than half the taxable year",
+      "supporting_span": "For purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_married_at_close_of_year",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual is married at the close of their taxable year",
+      "supporting_span": "such individual is not married at the close of his taxable year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_surviving_spouse",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual is a surviving spouse",
+      "supporting_span": "is not a surviving spouse (as defined in subsection (a))",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_qualifying_child",
+      "predicate_type": "relationship",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Indicates if an individual has a qualifying child",
+      "supporting_span": "a qualifying child of the individual (as defined in section 152(c))",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_dependent",
+      "predicate_type": "relationship",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Indicates if an individual has a dependent",
+      "supporting_span": "the taxpayer is entitled to a deduction for the taxable year for such person under section 151",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_parent_of_taxpayer",
+      "predicate_type": "relationship",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Indicates if an individual has the taxpayer's parent",
+      "supporting_span": "the father or mother of the taxpayer",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_legally_separated",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual is legally separated from their spouse",
+      "supporting_span": "an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_spouse_nonresident_alien",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual's spouse is a nonresident alien",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_spouse_deceased",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual's spouse died during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_nonresident_alien",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual is a nonresident alien",
+      "supporting_span": "if at any time during the taxable year he is a nonresident alien",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_individual_not_dependent",
+      "predicate_type": "status",
+      "arguments": [
+        "HeadOfHousehold",
+        "TaxableYear"
+      ],
+      "description": "Determines if an individual would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2)",
+      "supporting_span": "by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2)",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "conditions": [
+        "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)",
+        "NOT is_surviving_spouse(HeadOfHousehold, TaxableYear)",
+        "maintains_household(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",
+      "explanation": "Defines the status of being a head of household based on marital status and household maintenance."
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "conditions": [
+        "maintains_household(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "For purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.",
+      "explanation": "Determines if an individual maintains a household as their principal place of abode for more than half the taxable year."
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "conditions": [
+        "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)",
+        "NOT is_surviving_spouse(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",
+      "explanation": "Establishes the marital status requirements for being considered a head of household."
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "conditions": [
+        "maintains_household(HeadOfHousehold, TaxableYear)",
+        "has_qualifying_child(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of- (i) a qualifying child of the individual (as defined in section 152(c)), but not if such child-",
+      "explanation": "Determines if an individual qualifies as a head of household based on maintaining a household with a qualifying child."
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "conditions": [
+        "maintains_household(HeadOfHousehold, TaxableYear)",
+        "has_dependent(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of- (ii) any other person who is a dependent of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such person under section 151",
+      "explanation": "Determines if an individual qualifies as a head of household based on maintaining a household with a dependent."
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "conditions": [
+        "maintains_household(HeadOfHousehold, TaxableYear)",
+        "has_parent_of_taxpayer(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such father or mother under section 151.",
+      "explanation": "Determines if an individual qualifies as a head of household based on maintaining a household with the taxpayer's parent."
+    },
+    {
+      "rule_id": "section_2_b_rule_7",
+      "conditions": [
+        "is_legally_separated(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married",
+      "explanation": "Determines the marital status of an individual who is legally separated."
+    },
+    {
+      "rule_id": "section_2_b_rule_8",
+      "conditions": [
+        "is_spouse_nonresident_alien(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable, his spouse is a nonresident alien",
+      "explanation": "Determines the marital status of a taxpayer whose spouse is a nonresident alien."
+    },
+    {
+      "rule_id": "section_2_b_rule_10",
+      "conditions": [
+        "is_nonresident_alien(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "NOT is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household- (A) if at any time during the taxable year he is a nonresident alien",
+      "explanation": "Excludes nonresident aliens from being considered heads of household."
+    },
+    {
+      "rule_id": "section_2_b_rule_11",
+      "conditions": [
+        "is_individual_not_dependent(HeadOfHousehold, TaxableYear)"
+      ],
+      "conclusion": "NOT is_head_of_household(HeadOfHousehold, TaxableYear)",
+      "constants": {},
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household- (B) by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2)",
+      "explanation": "Excludes individuals who would not be dependents from being considered heads of household."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_2_b",
+      "rule_id": "section_2_b_rule_2",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "is_head_of_household(HeadOfHousehold, TaxableYear)"
+    },
+    {
+      "unit_id": "section_2_b",
+      "rule_id": "section_2_b_rule_7",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)"
+    },
+    {
+      "unit_id": "section_2_b",
+      "rule_id": "section_2_b_rule_10",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "NOT is_head_of_household(HeadOfHousehold, TaxableYear)"
+    },
+    {
+      "unit_id": "section_2_b",
+      "rule_id": "section_2_b_rule_11",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "NOT is_head_of_household(HeadOfHousehold, TaxableYear)"
+    },
+    {
+      "unit_id": "section_2_b",
+      "stage": "rules",
+      "index": 3,
+      "supporting_span": "maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of- (i) a qualifying child of the individual (as defined in section 152(c)), but not if such child-",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_b",
+      "stage": "rules",
+      "index": 4,
+      "supporting_span": "maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of- (ii) any other person who is a dependent of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such person under section 151",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_b",
+      "stage": "rules",
+      "index": 7,
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable, his spouse is a nonresident alien",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_b",
+      "stage": "rules",
+      "index": 8,
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household- (A) if at any time during the taxable year he is a nonresident alien",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_2_b",
+      "stage": "rules",
+      "index": 9,
+      "supporting_span": "Notwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household- (B) by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2)",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

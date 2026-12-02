@@ -1,0 +1,10 @@
+{"unit_id": "section_1_d", "variables": [{"variable_name": "MarriedIndividual", "description": "Individual married to another person", "supporting_span": "Married individuals filing separate returns"}, {"variable_name": "TaxableIncome", "description": "Income subject to tax calculation", "supporting_span": "taxable income of every married individual"}, {"variable_name": "FilingStatus", "description": "Tax filing status category", "supporting_span": "filing separate returns"}, {"variable_name": "TaxRateBracket", "description": "Tax rate applicable to income range", "supporting_span": "15% of taxable income"}, {"variable_name": "TaxableIncomeThreshold", "description": "Income level triggering higher tax rate", "supporting_span": "not over $18,450"}, {"variable_name": "TaxAmount", "description": "Calculated tax amount", "supporting_span": "a tax determined in accordance with the following"}]  
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,269 @@
+{
+  "unit_id": "section_2_b",
+  "section_id": "section_2",
+  "unit_label": "2(b)",
+  "statute_text": "§2. Definitions and special rules\n\n(b) Definition of head of household\n\n(1) In general\n\nAn individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-\n\n(A) maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of-\n\n(i) a qualifying child of the individual (as defined in section 152(c)), but not if such child-\n\n(I) is married at the close of the taxpayer's taxable year, and\n\n(II) is not a dependent of such individual by reason of section 152(b)(2) or\n\n(ii) any other person who is a dependent of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such person under section 151, or\n\n(B) maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such father or mother under section 151.\n\nFor purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual.\n\n(2) Determination of status\n\nNotwithstanding paragraph (1),\n\n(A) an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married;\n\n(B) a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien; and\n\n(C) a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year.\n\n(3) Limitations\n\nNotwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household-\n\n(A) if at any time during the taxable year he is a nonresident alien; or\n\n(B) by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2).",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "conditions": [
+        "s2_b_1(Taxp, _, Dependent, Taxy)",
+        "NOT s2_b_3(Taxp, Dependent, Taxy)"
+      ],
+      "conclusion": "s2_b(Taxp, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(b) Definition of head of household",
+      "span_source": "comment",
+      "predicate": "s2_b/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "conditions": [
+        "NOT (marriage_(Marriage) AND agent_(Marriage, Taxp) AND agent_(Marriage, Spouse) AND Spouse \\== Taxp AND start_(Marriage, Start_marriage) AND last_day_year(Taxy, Last_day_year) AND is_before(Start_marriage, Last_day_year) AND ((death_(Spouse_dies) AND agent_(Spouse_dies, Spouse) AND (s2_b_2_C(Taxp, Marriage, Spouse, Taxy) OR (start_(Spouse_dies, Death_time) AND is_before(Last_day_year, Death_time)))) OR (NOT (death_(Spouse_dies) AND agent_(Spouse_dies, Spouse)) AND ((end_(Marriage, End_marriage) AND Taxy1 is Taxy + 1 AND first_day_year(Taxy1, First_day_year1) AND is_before(First_day_year1, End_marriage)) OR NOT end_(Marriage, _)))) AND NOT s2_b_2_A(_, _, _, Marriage, Taxy) AND NOT s2_b_2_B(Taxp, Spouse, Taxy))",
+        "NOT s2_a(Taxp, _, Taxy)",
+        "(s2_b_1_A(Taxp, Household, Dependent, Taxy) OR s2_b_1_B(Taxp, Household, Dependent, _, Taxy))"
+      ],
+      "conclusion": "s2_b_1(Taxp, Household, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) In general An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",
+      "span_source": "comment",
+      "predicate": "s2_b_1/4",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "residence_(Taxpayer_residence)",
+        "agent_(Taxpayer_residence, Taxp)",
+        "patient_(Taxpayer_residence, Household)",
+        "(IF start_(Taxpayer_residence, Start_taxpayer_residence) THEN is_before(Start_taxpayer_residence, First_day_year) ELSE NOT start_(Taxpayer_residence, _))",
+        "(IF end_(Taxpayer_residence, End_taxpayer_residence) THEN is_before(Last_day_year, End_taxpayer_residence) ELSE NOT end_(Taxpayer_residence, _))",
+        "s7703_b_2(Taxp, Household, _, Taxy)",
+        "residence_(Individual_residence)",
+        "agent_(Individual_residence, Dependent)",
+        "patient_(Individual_residence, Household)",
+        "((NOT start_(Individual_residence, _) AND Start_individual_residence = First_day_year) OR start_(Individual_residence, Start_individual_residence))",
+        "((NOT end_(Individual_residence, _) AND End_individual_residence = Last_day_year) OR end_(Individual_residence, End_individual_residence))",
+        "duration(Start_individual_residence, End_individual_residence, Duration_individual_residence)",
+        "duration(First_day_year, Last_day_year, Taxy_duration)",
+        "Half_year_duration is Taxy_duration rdiv 2",
+        "Duration_individual_residence >= Half_year_duration",
+        "(s2_b_1_A_i(Taxp, Dependent, Taxy) OR s2_b_1_A_ii(Taxp, Dependent, Taxy))"
+      ],
+      "conclusion": "s2_b_1_A(Taxp, Household, Dependent, Taxy)",
+      "constants": {
+        "divisor": "2"
+      },
+      "supporting_span": "(A) maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of-",
+      "span_source": "comment",
+      "predicate": "s2_b_1_A/4",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "conditions": [
+        "s152_c(Dependent, Taxp, Taxy)",
+        "NOT (s2_b_1_A_i_I(Dependent, Taxy) AND s2_b_1_A_i_II(Dependent, Taxp, Taxy))"
+      ],
+      "conclusion": "s2_b_1_A_i(Taxp, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(i) a qualifying child of the individual (as defined in section 152(c)), but not if such child-",
+      "span_source": "comment",
+      "predicate": "s2_b_1_A_i/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "conditions": [
+        "s7703(Dependent, _, _, Taxy)"
+      ],
+      "conclusion": "s2_b_1_A_i_I(Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(I) is married at the close of the taxpayer's taxable year, and",
+      "span_source": "comment",
+      "predicate": "s2_b_1_A_i_I/2",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "conditions": [
+        "s152_b_2(Dependent, _, Taxp, Taxy)"
+      ],
+      "conclusion": "s2_b_1_A_i_II(Dependent, Taxp, Taxy)",
+      "constants": {},
+      "supporting_span": "(II) is not a dependent of such individual by reason of section 152(b)(2), or",
+      "span_source": "comment",
+      "predicate": "s2_b_1_A_i_II/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_7",
+      "conditions": [
+        "s152(Dependent, Taxp, Taxy)",
+        "(s151_b_applies(Taxp, Dependent, Taxy) OR s151_c_applies(Taxp, Dependent, Taxy))"
+      ],
+      "conclusion": "s2_b_1_A_ii(Taxp, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(ii) any other person who is a dependent of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such person under section 151, or",
+      "span_source": "comment",
+      "predicate": "s2_b_1_A_ii/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_8",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "residence_(Parent_residence)",
+        "agent_(Parent_residence, Dependent)",
+        "patient_(Parent_residence, Household)",
+        "start_(Parent_residence, Start_dependent_residence)",
+        "is_before(Start_dependent_residence, First_day_year)",
+        "s7703_b_2(Taxp, Household, _, Taxy)",
+        "(NOT end_(Parent_residence, _) OR (end_(Parent_residence, End_dependent_residence) AND is_before(Last_day_year, End_dependent_residence)))",
+        "is_child_of(Taxp, Dependent, Start_child, End_child)",
+        "(is_before(Start_child, First_day_year) OR var(Start_child))",
+        "(is_before(Last_day_year, End_child) OR var(End_child))",
+        "s151_c(Taxp, Dependent, Deduction, Taxy)"
+      ],
+      "conclusion": "s2_b_1_B(Taxp, Household, Dependent, Deduction, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) maintains a household which constitutes for such taxable year the principal place of abode of the father or mother of the taxpayer, if the taxpayer is entitled to a deduction for the taxable year for such father or mother under section 151.",
+      "span_source": "comment",
+      "predicate": "s2_b_1_B/5",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_9",
+      "conditions": [
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "Taxp \\== Spouse",
+        "legal_separation_(S98)",
+        "patient_(S98, Marriage)",
+        "(agent_(S98, \"decree of divorce\") OR agent_(S98, \"decree of separate maintenance\"))",
+        "start_(S98, Divorce_time)",
+        "last_day_year(Taxy, Last_day_year)",
+        "is_before(Divorce_time, Last_day_year)"
+      ],
+      "conclusion": "s2_b_2_A(Taxp, Spouse, S98, Marriage, Taxy)",
+      "constants": {},
+      "supporting_span": "For purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual. (2) Determination of status Notwithstanding paragraph (1), (A) an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married;",
+      "span_source": "comment",
+      "predicate": "s2_b_2_A/5",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_10",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "nonresident_alien_(Spouse_is_nra)",
+        "agent_(Spouse_is_nra, Spouse)",
+        "(NOT start_(Spouse_is_nra, _) OR (start_(Spouse_is_nra, Start_nra) AND is_before(Start_nra, Last_day_year)))",
+        "(NOT end_(Spouse_is_nra, _) OR (end_(Spouse_is_nra, Stop_nra) AND is_before(First_day_year, Stop_nra)))"
+      ],
+      "conclusion": "s2_b_2_B(Taxp, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien; and",
+      "span_source": "comment",
+      "predicate": "s2_b_2_B/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_11",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "NOT s2_b_2_B(Taxp, Spouse, Taxy)",
+        "death_(Spouse_dies)",
+        "agent_(Spouse_dies, Spouse)",
+        "start_(Spouse_dies, Time_death)",
+        "(NOT end_(Marriage, _) OR (end_(Marriage, End_marriage) AND is_before(Time_death, End_marriage)))",
+        "is_before(First_day_year, Time_death)",
+        "is_before(Time_death, Last_day_year)"
+      ],
+      "conclusion": "s2_b_2_C(Taxp, Marriage, Spouse, Taxy)",
+      "constants": {},
+      "supporting_span": "(C) a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year.",
+      "span_source": "comment",
+      "predicate": "s2_b_2_C/4",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_12",
+      "conditions": [
+        "(s2_b_3_A(Taxp, Taxy, _) OR s2_b_3_B(Taxp, Dependent, Taxy))"
+      ],
+      "conclusion": "s2_b_3(Taxp, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(3) Limitations Notwithstanding paragraph (1), for purposes of this subtitle a taxpayer shall not be considered to be a head of a household-",
+      "span_source": "comment",
+      "predicate": "s2_b_3/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_13",
+      "conditions": [
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "nonresident_alien_(Taxpayer_is_nra)",
+        "agent_(Taxpayer_is_nra, Taxp)",
+        "((NOT start_(Taxpayer_is_nra, _) AND S119 = First_day_year) OR (start_(Taxpayer_is_nra, Start_nra) AND is_before(Start_nra, Last_day_year) AND S119 = Last_day_year))",
+        "(NOT end_(Taxpayer_is_nra, _) OR (end_(Taxpayer_is_nra, Stop_nra) AND is_before(First_day_year, Stop_nra) AND earliest([S119, Stop_nra], S119)))"
+      ],
+      "conclusion": "s2_b_3_A(Taxp, Taxy, S119)",
+      "constants": {},
+      "supporting_span": "(A) if at any time during the taxable year he is a nonresident alien; or",
+      "span_source": "comment",
+      "predicate": "s2_b_3_A/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    },
+    {
+      "rule_id": "section_2_b_rule_14",
+      "conditions": [
+        "first_day_year(Taxy, First_day)",
+        "last_day_year(Taxy, Last_day)",
+        "NOT s152_b(Dependent, Taxp, Taxy)",
+        "NOT s152_a_1(Dependent, Taxp, Taxy)",
+        "s152_d_1_B(Dependent, Taxy)",
+        "s152_d_1_D(Dependent, Taxy)",
+        "NOT ((s152_d_2_A(Dependent, Taxp, Start_relationship, End_relationship) OR s152_d_2_B(Dependent, Taxp, Start_relationship, End_relationship) OR s152_d_2_C(Dependent, Taxp, Start_relationship, End_relationship) OR s152_d_2_D(Dependent, Taxp, Start_relationship, End_relationship) OR s152_d_2_E(Dependent, Taxp, _, Start_relationship, End_relationship) OR s152_d_2_F(Dependent, Taxp, _, Start_relationship, End_relationship) OR s152_d_2_G(Dependent, Taxp, Start_relationship, End_relationship)) AND (var(Start_relationship) OR is_before(Start_relationship, First_day)) AND (var(End_relationship) OR is_before(End_relationship, Last_day)))",
+        "s152_d_2_H(Dependent, Taxp, Taxy, _, StartH, EndH)",
+        "(var(StartH) OR is_before(StartH, First_day))",
+        "(var(EndH) OR is_before(Last_day, EndH))"
+      ],
+      "conclusion": "s2_b_3_B(Taxp, Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(B) by reason of an individual who would not be a dependent for the taxable year but for subparagraph (H) of section 152(d)(2).",
+      "span_source": "comment",
+      "predicate": "s2_b_3_B/3",
+      "source": "prolog_gold",
+      "source_file": "section2.pl"
+    }
+  ]
+}

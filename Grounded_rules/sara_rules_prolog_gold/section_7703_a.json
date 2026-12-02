@@ -1,0 +1,68 @@
+{
+  "unit_id": "section_7703_a",
+  "section_id": "section_7703",
+  "unit_label": "7703(a)",
+  "statute_text": "§7703. Determination of marital status\n\n(a) General rule\n\n(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and\n\n(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_7703_a_rule_1",
+      "conditions": [
+        "s7703_a_1(Taxp, Spouse, Marriage, _, Taxy)",
+        "NOT s7703_a_2(Taxp, Spouse, Marriage, _, Taxy)"
+      ],
+      "conclusion": "s7703_a(Taxp, Spouse, Marriage, Taxy)",
+      "constants": {},
+      "supporting_span": "(a) General rule",
+      "span_source": "comment",
+      "predicate": "s7703_a/4",
+      "source": "prolog_gold",
+      "source_file": "section7703.pl"
+    },
+    {
+      "rule_id": "section_7703_a_rule_2",
+      "conditions": [
+        "last_day_year(Taxy, Last_day_year)",
+        "first_day_year(Taxy, First_day_year)",
+        "Taxy1 is Taxy + 1",
+        "first_day_year(Taxy1, First_day_next_year)",
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "Taxp \\== Spouse",
+        "((NOT start_(Marriage, _) AND Start_marriage = First_day_year) OR start_(Marriage, Start_marriage))",
+        "is_before(Start_marriage, Last_day_year)",
+        "(IF (death_(Death_spouse) AND agent_(Death_spouse, Spouse) AND start_(Death_spouse, S13) AND is_before(First_day_year, S13) AND is_before(S13, Last_day_year)) THEN (is_before(Start_marriage, S13) AND (NOT end_(Marriage, _) OR (end_(Marriage, End_time) AND is_before(S13, End_time)))) ELSE (IF NOT end_(Marriage, _) THEN (IF (death_(Spouse_dies) AND agent_(Spouse_dies, Spouse)) THEN (start_(Spouse_dies, End_time) AND is_before(First_day_next_year, End_time)) ELSE true) ELSE (end_(Marriage, End_time) AND is_before(First_day_next_year, End_time))))"
+      ],
+      "conclusion": "s7703_a_1(Taxp, Spouse, Marriage, S13, Taxy)",
+      "constants": {},
+      "supporting_span": "(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and",
+      "span_source": "comment",
+      "predicate": "s7703_a_1/5",
+      "source": "prolog_gold",
+      "source_file": "section7703.pl"
+    },
+    {
+      "rule_id": "section_7703_a_rule_3",
+      "conditions": [
+        "marriage_(Marriage)",
+        "agent_(Marriage, Taxp)",
+        "agent_(Marriage, Spouse)",
+        "Taxp \\== Spouse",
+        "legal_separation_(S19)",
+        "patient_(S19, Marriage)",
+        "(agent_(S19, \"decree of divorce\") OR agent_(S19, \"decree of separate maintenance\"))",
+        "start_(S19, Divorce_time)",
+        "last_day_year(Taxy, Last_day_year)",
+        "is_before(Divorce_time, Last_day_year)"
+      ],
+      "conclusion": "s7703_a_2(Taxp, Spouse, Marriage, S19, Taxy)",
+      "constants": {},
+      "supporting_span": "(2) an individual legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married.",
+      "span_source": "comment",
+      "predicate": "s7703_a_2/5",
+      "source": "prolog_gold",
+      "source_file": "section7703.pl"
+    }
+  ]
+}

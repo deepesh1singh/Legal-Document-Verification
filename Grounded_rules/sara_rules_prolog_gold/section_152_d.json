@@ -1,0 +1,224 @@
+{
+  "unit_id": "section_152_d",
+  "section_id": "section_152",
+  "unit_label": "152(d)",
+  "statute_text": "§152. Dependent defined\n\n(d) Qualifying relative\n\nFor purposes of this section-\n\n(1) In general\n\nThe term \"qualifying relative\" means, with respect to any taxpayer for any taxable year, an individual-\n\n(A) who bears a relationship to the taxpayer described in paragraph (2),\n\n(B) who has no income for the calendar year in which such taxable year begins, and\n\n(D) who is not a qualifying child of such taxpayer or of any other taxpayer for any taxable year beginning in the calendar year in which such taxable year begins.\n\n(2) Relationship\n\nFor purposes of paragraph (1)(A), an individual bears a relationship to the taxpayer described in this paragraph if the individual is any of the following with respect to the taxpayer:\n\n(A) A child or a descendant of a child.\n\n(B) A brother, sister, stepbrother, or stepsister.\n\n(C) The father or mother, or an ancestor of either.\n\n(D) A stepfather or stepmother.\n\n(E) A son or daughter of a brother or sister of the taxpayer.\n\n(F) A brother or sister of the father or mother of the taxpayer.\n\n(G) A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law.\n\n(H) An individual (other than an individual who at any time during the taxable year was the spouse, determined without regard to section 7703, of the taxpayer) who, for the taxable year of the taxpayer, has the same principal place of abode as the taxpayer and is a member of the taxpayer's household.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_152_d_rule_1",
+      "conditions": [
+        "s152_d_1(Dependent, Taxp, Taxy, Start_relationship, End_relationship)"
+      ],
+      "conclusion": "s152_d(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(d) Qualifying relative For purposes of this section-",
+      "span_source": "comment",
+      "predicate": "s152_d/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_2",
+      "conditions": [
+        "s152_d_1_A(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+        "s152_d_1_B(Dependent, Taxy)",
+        "s152_d_1_D(Dependent, Taxy)"
+      ],
+      "conclusion": "s152_d_1(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(1) In general The term \"qualifying relative\" means, with respect to any taxpayer for any taxable year, an individual-",
+      "span_source": "comment",
+      "predicate": "s152_d_1/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_3",
+      "conditions": [
+        "s152_d_2(Dependent, Taxp, Taxy, Start_relationship, End_day)",
+        "(IF (death_(Death_taxpayer) AND agent_(Death_taxpayer, Taxp) AND start_(Death_taxpayer, Death_taxpayer_time)) THEN End_t = Death_taxpayer_time ELSE End_t = End_day)",
+        "(IF (death_(Death_individual) AND agent_(Death_individual, Dependent) AND start_(Death_individual, Death_individual_time)) THEN End_i = Death_individual_time ELSE End_i = End_day)",
+        "earliest([End_t, End_i, End_day], End_relationship)"
+      ],
+      "conclusion": "s152_d_1_A(Dependent, Taxp, Taxy, Start_relationship, End_relationship)",
+      "constants": {},
+      "supporting_span": "(A) who bears a relationship to the taxpayer described in paragraph (2),",
+      "span_source": "comment",
+      "predicate": "s152_d_1_A/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_4",
+      "conditions": [
+        "gross_income(Dependent, Taxy, Gross_income)",
+        "Gross_income == 0"
+      ],
+      "conclusion": "s152_d_1_B(Dependent, Taxy)",
+      "constants": {
+        "value": "0"
+      },
+      "supporting_span": "(B) who has no income for the calendar year in which such taxable year begins, and",
+      "span_source": "comment",
+      "predicate": "s152_d_1_B/2",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_5",
+      "conditions": [
+        "NOT s152_c(Dependent, _, Taxy)"
+      ],
+      "conclusion": "s152_d_1_D(Dependent, Taxy)",
+      "constants": {},
+      "supporting_span": "(D) who is not a qualifying child of such taxpayer or of any other taxpayer for any taxable year beginning in the calendar year in which such taxable year begins.",
+      "span_source": "comment",
+      "predicate": "s152_d_1_D/2",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_6",
+      "conditions": [
+        "(s152_d_2_A(Dependent, Taxp, Start_day, End_day) OR s152_d_2_B(Dependent, Taxp, Start_day, End_day) OR s152_d_2_C(Dependent, Taxp, Start_day, End_day) OR s152_d_2_D(Dependent, Taxp, Start_day, End_day) OR s152_d_2_E(Dependent, Taxp, _, Start_day, End_day) OR s152_d_2_F(Dependent, Taxp, _, Start_day, End_day) OR s152_d_2_G(Dependent, Taxp, Start_day, End_day) OR s152_d_2_H(Dependent, Taxp, Taxy, _, Start_day, End_day))"
+      ],
+      "conclusion": "s152_d_2(Dependent, Taxp, Taxy, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(2) Relationship",
+      "span_source": "comment",
+      "predicate": "s152_d_2/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_7",
+      "conditions": [
+        "is_child_of(Child, Taxp, Start_child, End_child)",
+        "((Dependent = Child AND Start_day = Start_child AND End_day = End_child) OR (Dependent \\== Child AND is_descendent_of(Dependent, Child, Start_day, End_day)))"
+      ],
+      "conclusion": "s152_d_2_A(Dependent, Taxp, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "For purposes of paragraph (1)(A), an individual bears a relationship to the taxpayer described in this paragraph if the individual is any of the following with respect to the taxpayer: (A) A child or a descendant of a child.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_A/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_8",
+      "conditions": [
+        "(is_sibling_of(Dependent, Taxp, Start_day, End_day) OR is_stepsibling_of(Dependent, Taxp, Start_day, End_day))"
+      ],
+      "conclusion": "s152_d_2_B(Dependent, Taxp, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(B) A brother, sister, stepbrother, or stepsister.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_B/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_9",
+      "conditions": [
+        "is_descendent_of(Taxp, S113, Start_day, End_day)"
+      ],
+      "conclusion": "s152_d_2_C(S113, Taxp, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(C) The father or mother, or an ancestor of either.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_C/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_10",
+      "conditions": [
+        "is_stepparent_of(Dependent, Taxp, Start_day, End_day)"
+      ],
+      "conclusion": "s152_d_2_D(Dependent, Taxp, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(D) A stepfather or stepmother.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_D/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_11",
+      "conditions": [
+        "is_sibling_of(Taxp, S121, Start_day_sibling, End_day_sibling)",
+        "is_child_of(Dependent, S121, Start_day_child, End_day_child)",
+        "latest([Start_day_sibling, Start_day_child], Start_day)",
+        "earliest([End_day_sibling, End_day_child], End_day)"
+      ],
+      "conclusion": "s152_d_2_E(Dependent, Taxp, S121, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(E) A son or daughter of a brother or sister of the taxpayer.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_E/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_12",
+      "conditions": [
+        "is_child_of(Taxp, S125, Start_day_child, End_day_child)",
+        "is_sibling_of(S125, Dependent, Start_day_sibling, End_day_sibling)",
+        "latest([Start_day_sibling, Start_day_child], Start_day)",
+        "earliest([End_day_sibling, End_day_child], End_day)"
+      ],
+      "conclusion": "s152_d_2_F(Dependent, Taxp, S125, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(F) A brother or sister of the father or mother of the taxpayer.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_F/5",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_13",
+      "conditions": [
+        "(is_child_in_law_of(Dependent, Taxp, Start_day, End_day) OR is_parent_in_law_of(Dependent, Taxp, Start_day, End_day) OR is_sibling_in_law_of(Dependent, Taxp, Start_day, End_day))"
+      ],
+      "conclusion": "s152_d_2_G(Dependent, Taxp, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(G) A son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_G/4",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    },
+    {
+      "rule_id": "section_152_d_rule_14",
+      "conditions": [
+        "Dependent \\== Taxp",
+        "first_day_year(Taxy, First_day_year)",
+        "last_day_year(Taxy, Last_day_year)",
+        "NOT (marriage_(Marriage) AND agent_(Marriage, Dependent) AND agent_(Marriage, Taxp) AND start_(Marriage, Start) AND is_before(Start, Last_day_year) AND (IF end_(Marriage, End) THEN is_before(First_day_year, End) ELSE NOT end_(Marriage, _)))",
+        "residence_(Taxpayer_residence)",
+        "agent_(Taxpayer_residence, Taxp)",
+        "patient_(Taxpayer_residence, S145)",
+        "start_(Taxpayer_residence, Start_taxpayer_residence)",
+        "is_before(Start_taxpayer_residence, First_day_year)",
+        "(IF end_(Taxpayer_residence, End_taxpayer_residence) THEN is_before(Last_day_year, End_taxpayer_residence) ELSE NOT end_(Taxpayer_residence, _))",
+        "residence_(Individual_residence)",
+        "agent_(Individual_residence, Dependent)",
+        "patient_(Individual_residence, S143)",
+        "start_(Individual_residence, Start_individual_residence)",
+        "is_before(Start_individual_residence, First_day_year)",
+        "(IF end_(Individual_residence, End_individual_residence) THEN is_before(Last_day_year, End_individual_residence) ELSE NOT end_(Individual_residence, _))",
+        "latest([Start_taxpayer_residence, Start_individual_residence], Start_day)",
+        "earliest([End_taxpayer_residence, End_individual_residence], End_day)",
+        "S145 == S143"
+      ],
+      "conclusion": "s152_d_2_H(Dependent, Taxp, Taxy, S143, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "(H) An individual (other than an individual who at any time during the taxable year was the spouse, determined without regard to section 7703, of the taxpayer) who, for the taxable year of the taxpayer, has the same principal place of abode as the taxpayer and is a member of the taxpayer's household.",
+      "span_source": "comment",
+      "predicate": "s152_d_2_H/6",
+      "source": "prolog_gold",
+      "source_file": "section152.pl"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_1_a", "rules": [{"rule_id": "section_1_a_rule_1", "conditions": ["is_married_individual(MarriedIndividual)"], "conclusion": "taxable_income_amount(TaxableIncomeAmount)", "constants": {"threshold": "36900"}, "supporting_span": "taxable income is not over $36,900", "explanation": "Taxable income threshold for the first bracket"}, {"rule_id": "section_1_a_rule_2", "conditions": ["is_married_individual(MarriedIndividual)", "taxable_income_amount1(TaxableIncomeAmount1)"], "conclusion": "taxable_income_amount1(TaxableIncomeAmount1)", "constants": {"threshold_low": "36900", "threshold_high": "89150", "rate": "28"}, "supporting_span": "taxable income is over $36,900 but not over $89,150", "explanation": "Taxable income range for the second bracket"}, {"rule_id": "section_1_a_rule_3", "conditions": ["is_married_individual(MarriedIndividual)", "taxable_income_amount2(TaxableIncomeAmount2)"], "conclusion": "taxable_income_amount2(TaxableIncomeAmount2)", "constants": {"threshold_low": "89150", "threshold_high": "140000", "rate": "31"}, "supporting_span": "taxable income is over $89,150 but not over $140,000", "explanation": "Taxable income range for the third bracket"}, {"rule_id": "section_1_a_rule_4", "conditions": ["is_married_individual(MarriedIndividual)", "taxable_income_amount3(TaxableIncomeAmount3)"], "conclusion": "taxable_income_amount3(TaxableIncomeAmount3)", "constants": {"threshold_low": "140000", "threshold_high": "250000", "rate": "36"}, "supporting_span": "taxable income is over $140,000 but not over $250,000", "explanation": "Taxable income range for the fourth bracket"}, {"rule_id": "section_1_a_rule_5", "conditions": ["is_married_individual(MarriedIndividual)", "taxable_income_amount4(TaxableIncomeAmount4)"], "conclusion": "taxable_income_amount4(TaxableIncomeAmount4)", "constants": {"threshold_low": "250000", "rate": "39.6"}, "supporting_span": "taxable income is over $250,000", "explanation": "Taxable income range for the fifth bracket"}]  
+
+
+
+
+
+
+
+
+}

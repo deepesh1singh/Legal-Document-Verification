@@ -1,0 +1,10 @@
+{"unit_id": "section_1_a", "predicates": [{"predicate_name": "is_married_individual", "predicate_type": "status", "arguments": ["MarriedIndividual"], "description": "Individual is married and filing jointly", "supporting_span": "Married individuals filing joint returns and surviving spouses", "constants": {}}, {"predicate_name": "is_surviving_spouse", "predicate_type": "status", "arguments": ["SurvivingSpouse"], "description": "Spouse is surviving the deceased partner", "supporting_span": "surviving spouses (as defined in section 2(a))", "constants": {}}, {"predicate_name": "taxable_income_amount", "predicate_type": "datatype", "arguments": ["TaxableIncomeAmount"], "description": "Quantified amount of taxable income", "supporting_span": "taxable income is not over $36,900", "constants": {}}, {"predicate_name": "taxable_income_amount1", "predicate_type": "datatype", "arguments": ["TaxableIncomeAmount1"], "description": "Quantified amount of taxable income", "supporting_span": "taxable income is over $36,900 but not over $89,150", "constants": {}}, {"predicate_name": "taxable_income_amount2", "predicate_type": "datatype", "arguments": ["TaxableIncomeAmount2"], "description": "Quantified amount of taxable income", "supporting_span": "taxable income is over $89,150 but not over $140,000", "constants": {}}, {"predicate_name": "taxable_income_amount3", "predicate_type": "datatype", "arguments": ["TaxableIncomeAmount3"], "description": "Quantified amount of taxable income", "supporting_span": "taxable income is over $140,000 but not over $250,000", "constants": {}}, {"predicate_name": "taxable_income_amount4", "predicate_type": "datatype", "arguments": ["TaxableIncomeAmount4"], "description": "Quantified amount of taxable income", "supporting_span": "taxable income is over $250,000", "constants": {}}]  
+
+
+
+
+
+
+
+
+}

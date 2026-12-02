@@ -1,0 +1,48 @@
+Here’s a structured breakdown of the predicates based on the statute and variables provided, ensuring compliance with the critical rule of separating conditions (triggers) from outcomes:
+
+---
+
+### **Main Employment Definition (Triggers)**
+1. **is_employment_within_us**  
+   *Trigger*: Service performed by an employee within the U.S. (based on variable `Employment`).  
+2. **is_employment_outside_us**  
+   *Trigger*: Service performed outside the U.S. by a U.S. citizen for an American employer (based on variable `EmploymentOutsideUS`).  
+
+---
+
+### **Exception 1: Agricultural Labor (Triggers & Outcomes)**
+3. **paid_cash_remuneration_20k_to_agricultural_workers**  
+   *Trigger*: Paid $20,000 in cash remuneration to individuals in agricultural labor (based on `CashRemuneration` and `AgriculturalLabor`).  
+4. **employed_5_individuals_on_employment_days**  
+   *Trigger*: Employed 5 individuals on 10 days (based on `EmploymentDays`).  
+5. **not_performed_by_alien_admitted_under_214c_and_101a15H**  
+   *Trigger*: Labor not performed by aliens admitted under specific immigration provisions (based on `AlienAgriculturalLabor`).  
+6. **is_employment_for_agricultural_labor**  
+   *Outcome*: Agricultural labor qualifies as employment if the above conditions are met.  
+
+---
+
+### **Exception 2: Domestic Service (Triggers & Outcomes)**
+7. **paid_cash_remuneration_1k_to_domestic_workers**  
+   *Trigger*: Paid $1,000 in cash remuneration to domestic workers (based on `CashRemuneration`).  
+8. **is_employment_for_domestic_service**  
+   *Outcome*: Domestic service qualifies as employment if the above condition is met.  
+
+---
+
+### **Exception 5: Family-Related Employment (Triggers & Outcomes)**
+9. **service_by_individual_in_employ_of_spouse**  
+   *Trigger*: Service by an individual in the employ of their spouse (based on `Employment`).  
+10. **service_by_child_under_21_in_employ_of_parent**  
+    *Trigger*: Service by a child under 21 in the employ of their parent (based on `Employment`).  
+11. **is_employment_for_family_relations**  
+    *Outcome*: Family-related employment qualifies as employment if the above conditions are met.  
+
+---
+
+### **Key Notes**
+- **Triggers** (conditions) are explicitly tied to the variables and statutory requirements.  
+- **Outcomes** (results) define when a service qualifies as employment under the exceptions.  
+- All predicates avoid bundling conditions and outcomes, adhering to the critical rule.  
+
+This structure ensures clarity and compliance with the statute’s definitions and exceptions.

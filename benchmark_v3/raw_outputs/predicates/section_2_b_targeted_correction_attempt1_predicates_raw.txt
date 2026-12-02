@@ -1,0 +1,21 @@
+is_not_married  
+is_not_surviving_spouse  
+maintains_household_for_qualifying_child  
+maintains_household_for_dependent  
+has_legal_separation  
+spouse_is_non_resident_alien  
+spouse_died_during_year  
+has_non_resident_alien_status  
+dependent_exclusion  
+meets_household_cost_threshold  
+is_qualifying_child  
+is_dependent  
+is_tax_deduction_eligible  
+is_household_maintenance_cost  
+is_legal_separation  
+is_spouse_non_resident_alien  
+is_spouse_death_during_year  
+is_non_resident_alien_status  
+is_dependent_exclusion  
+
+**Note:** The predicates are structured to avoid bundling conditions, focusing on individual checks for each requirement in the statute. Variables like `HouseholdMaintenanceCost` and `DependentExclusion` are used to represent specific criteria, while logical relationships (e.g., "meets_household_cost_threshold") ensure compliance with the statute's thresholds.

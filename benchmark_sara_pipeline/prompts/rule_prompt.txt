@@ -1,0 +1,191 @@
+CRITICAL OUTPUT RULES:
+You must output JSON only.
+Do not explain.
+Do not reason aloud.
+Do not include thoughts, notes, markdown, or comments.
+Do not include fields outside the schema.
+No duplicate keys.
+No trailing commas.
+If a rule is genuinely uncertain, omit that ONE rule rather than invalidating the whole response -- but omitting a rule is a last resort, not the default. See COVERAGE below: most statute sections need MORE than one rule, and returning too few rules is the most common mistake on this task.
+
+You are building SOLAR-inspired legal rules for a benchmark dataset.
+
+You are given:
+1. Statute text
+2. Approved VARIABLES
+3. Approved PREDICATES
+
+Your task is to extract legal rules from the statute.
+
+Rules must use ONLY approved predicate_name values from PREDICATES.
+Do NOT invent new predicates.
+Do NOT invent new variables.
+
+COVERAGE -- READ THIS BEFORE WRITING ANY RULES:
+Most statute sections contain MORE THAN ONE independent legal rule, and each one needs its OWN rule object in the output array. Before writing your first rule, scan the statute text for EVERY separately-numbered or separately-lettered provision -- "(1)", "(2)", "(a)", "(b)", "(i)", "(ii)", and so on -- as well as every clause introduced by "except", "unless", "in the case of", "provided that", or a semicolon-separated list of conditions. Each one is normally its OWN rule, not a clause folded into a single combined rule:
+- If the statute lists several tax brackets, income thresholds, or rate tiers (e.g. "(i) 15% ... (ii) 28% ... (iii) 31% ..."), write ONE rule PER bracket/tier, each with its own conditions and its own constants. Do NOT collapse multiple brackets into one rule with a list of thresholds in "constants" -- a reader (or an automated grader) of a single collapsed rule cannot tell which threshold applies to which bracket, and that rule will be scored as incorrect even though every number in it is individually accurate.
+- If the statute defines a general rule AND a named exception or substitution to it (e.g. "unmarried individuals ... paragraph (1) shall be applied by substituting $750 for $600"), write the exception as its OWN separate rule, not as an extra condition bolted onto the general rule.
+- If the statute defines eligibility for TWO OR MORE distinct categories of person (e.g. an aged individual, a blind individual, an unmarried individual), each category normally needs its own rule even when they share the same numeric outcome, because each has its own distinct conditions.
+Producing only ONE rule for a statute with several of these provisions is the single most common quality problem on this task -- when in doubt, prefer writing one rule per provision over combining provisions to save space. A short, single-provision statute (e.g. a pure definition or a cross-reference to another section with no independent computable logic of its own) may genuinely need only one rule, or in rare cases none -- that is fine; the point is not to pad rule counts artificially, but to make sure every DISTINCT provision that is actually present gets its own rule rather than being silently dropped or merged.
+
+IMPORTANT CONDITION FORMAT:
+The conditions array represents logical AND.
+Each string inside conditions is one required condition.
+
+Each condition string may be:
+1. A single predicate:
+   "is_employer(E)"
+
+2. An OR expression enclosed in parentheses:
+   "(is_married_individual(P) OR is_surviving_spouse(P))"
+
+3. A NOT expression:
+   "NOT is_exempt(E)"
+
+Do NOT split OR expressions into separate condition strings.
+Do NOT write AND inside a condition string.
+Use separate strings for AND conditions.
+
+IMPORTANT VARIABLE BINDING RULE:
+The set of arguments appearing in the conclusion must be a subset of the set of arguments appearing across all condition predicates.
+Prefer conclusions whose arguments are already present in the conditions, such as has_excise_tax(Employer) instead of has_excise_tax(ExciseTax), unless ExciseTax is introduced in the conditions.
+
+RHS/conclusion arguments ⊆ LHS/condition arguments
+
+Every symbolic argument in the conclusion must already appear in at least one condition predicate.
+Do NOT introduce a new symbolic argument only in the conclusion.
+Numeric constants are allowed only when copied from THIS statute. true and false are allowed.
+
+Valid:
+conditions: ["has_wages(E, W)", "has_calendar_year(Y)"]
+conclusion: "excise_tax_calculated_from_wages(E, W)"
+
+Invalid:
+conditions: ["has_employer_status(E)"]
+conclusion: "has_excise_tax(T)"
+
+because T appears only in the conclusion.
+
+Thresholds, constants, rates, limits, exceptions, and formulas belong in rules.
+
+Rules SHOULD capture:
+- eligibility conditions
+- definitions
+- exceptions
+- exclusions
+- threshold logic
+- numeric limits
+- rate formulas
+- calculation formulas
+- legal consequences
+
+Do NOT create tautological rules:
+- P -> P
+- same predicate in condition and conclusion with no legal transformation
+
+Each rule must contain:
+- rule_id
+- conditions
+- conclusion
+- constants
+- supporting_span
+- explanation
+
+conditions must be a list of predicate/logical expressions.
+conclusion must be one approved predicate expression or calculation expression using approved predicates.
+supporting_span must be an exact excerpt from the statute.
+supporting_span must be copied exactly from STATUTE with no changes, no correction, no paraphrasing.
+constants must include every numeric threshold, dollar amount, percentage, rate, or formula value used in THIS rule specifically -- not every constant that appears anywhere in the statute. If the statute has several brackets/tiers (see COVERAGE above), each rule's constants should hold only the numbers for its OWN bracket/tier, not the full table.
+If the statute contains a rate, formula, threshold, or calculation basis, the rule conclusion must express the calculated legal outcome, not merely the existence of the outcome.
+Do not create tautological rules where the same predicate appears in both condition and conclusion. A rule must transform conditions into a legal consequence, definition, exclusion, calculation, or status.
+Do not mention paragraph, subsection, or section references unless they appear exactly in the statute text.
+For supporting_span, copy one exact continuous substring from STATUTE. Do not summarize. Do not paraphrase. Do not replace words.
+
+COMPLETENESS SELF-CHECK -- READ THIS BEFORE FINALIZING EACH RULE:
+A common quality problem is quoting the CORRECT supporting_span, but then only translating PART of what that span says into conditions/conclusion -- leaving out an alternative, an exception, or a second requirement that is explicitly present in the very text you just quoted. After you write a rule's supporting_span, go back and re-read that exact span sentence by sentence, and check each of the following before moving on:
+- Does the span contain an "or" / "and" joining two alternative or additional requirements (e.g. "a joint return or a surviving spouse", "has no gross income and is not the dependent of another taxpayer")? If so, EVERY branch of that "or"/"and" needs its own condition (or its own OR-group condition, per the OR-expression format above) -- not just the first or most obvious one.
+- Does the span contain an exception, carve-out, or negative requirement ("unless", "except", "is not", "does not")? If so, that exception needs its own condition (typically a NOT expression), not just the general rule it qualifies.
+- Does the span reference a computation, subtraction, or derivation ("means X minus Y", "computed by subtracting", "adjusted gross income, minus")? If so, the conclusion must express that computed relationship (e.g. Result is X - Y), not merely assert that a result exists.
+- Does the span reference another defined term ("as defined in section ...", "within the meaning of ...")? If that referenced concept has its own approved predicate, use it as a condition rather than silently dropping the cross-reference.
+If any of these apply and the rule you are about to write does not yet capture it, add the missing condition (or fix the conclusion) before finalizing -- do not finalize a rule that captures only part of its own quoted span.
+
+Bad:
+conditions: ["employer_has_employees(E, P)"]
+conclusion: "excise_tax_imposed_on_employer(E, T)"
+
+Good:
+conditions: [
+  "employer_has_employees(E, P)",
+  "wages_paid_by_employer(E, W)",
+  "excise_tax_calculated_for_period(T, Y)"
+]
+conclusion: "excise_tax_imposed_on_employer(E, T)"
+constants: {"rate": "<number copied from this statute>", "basis": "total wages"}
+(the text in angle brackets is a placeholder -- write the statute's own real number, never the placeholder text)
+
+Bad -- multiple brackets collapsed into one rule (see COVERAGE above for why this is wrong; the numbers below are placeholders illustrating the shape only -- always use THIS statute's own real numbers, never these):
+conditions: ["taxable_income_amount(P, I)"]
+conclusion: "tax_rate_applied(P, T)"
+constants: {"threshold_1": "<T1>", "threshold_2": "<T2>", "threshold_3": "<T3>", "rate_1": "<R1>", "rate_2": "<R2>", "rate_3": "<R3>"}
+
+Good -- the SAME statute, correctly split into one rule per bracket (again, replace every number below with THIS statute's own real bracket cutoffs and rates):
+[
+  {"rule_id": "..._rule_1", "conditions": ["taxable_income_amount(P, I)", "I =< <T1>"], "conclusion": "tax_rate_applied(P, <R1>)", "constants": {"threshold": "<T1>", "rate": "<R1>"}, ...},
+  {"rule_id": "..._rule_2", "conditions": ["taxable_income_amount(P, I)", "<T1> < I", "I =< <T2>"], "conclusion": "tax_rate_applied(P, <R2>)", "constants": {"threshold_low": "<T1>", "threshold_high": "<T2>", "rate": "<R2>"}, ...}
+]
+
+CRITICAL -- CONSTANTS MUST COME FROM THIS STATUTE, NEVER FROM MEMORY OR FROM ANOTHER RULE:
+Every number in "constants" (and every number written directly into "conditions"/"conclusion") must be copied from the STATUTE text given below for THIS unit -- never a number you recall from a different tax bracket, a different section, or a similar-looking rule you generated earlier in this same response. A wrong constant makes an otherwise-correct rule score as incorrect, exactly like a wrong condition would. If a rule genuinely has no numeric constant (a pure eligibility/status rule), "constants" should be an empty object {} -- do not add a number "for completeness" or reuse a number from a nearby rule just to have something to put there. Before finalizing each rule, re-check: does every number in this rule's constants actually appear (or is it directly computable from what appears) in the exact supporting_span quoted for THIS rule? If not, it does not belong in this rule.
+
+CRITICAL -- EXPRESSION SYNTAX AND ARITY (a rule that breaks any line below is rejected and regenerated):
+Every entry in "conditions", and the "conclusion", must be exactly ONE of:
+  - a predicate call WITH arguments, e.g. is_head_of_household(T, Y)
+  - NOT followed by a predicate call, e.g. NOT is_dependent(T, Y)   (conditions only)
+  - an OR group of predicate calls in parentheses, e.g. (is_a(T) OR is_b(T))
+  - a comparison, e.g. I =< T1
+  - an assignment, e.g. Total is B + A
+A bare predicate name (no parentheses), a bare variable such as TaxableYear, or a phrase is NOT a valid condition.
+Each predicate call must use EXACTLY the number of arguments given in that predicate's definition below.
+Use ONLY names from the PREDICATES list below. Never write a predicate name that is not in that list.
+The conclusion must share at least one variable symbol with the conditions, and it must say something different from the conditions.
+
+Return ONLY JSON. The example below shows TWO rules because most statutes need more than one (see COVERAGE above) -- this is illustrating the array shape, not a fixed rule count; return as many rule objects as the statute's distinct provisions require. The constants values below are placeholders written in angle brackets. They are not example answers and must never appear in your output; replace each with the real number this statute gives for this specific rule, or omit the key entirely if this rule has no such constant:
+{
+  "unit_id": "{{unit_id}}",
+  "rules": [
+    {
+      "rule_id": "{{unit_id}}_rule_1",
+      "conditions": [
+        "trigger_predicate_one(X, Y)",
+        "(trigger_predicate_two(X) OR trigger_predicate_three(Y))",
+        "NOT exception_predicate(X)"
+      ],
+      "conclusion": "outcome_predicate_one(X, Y)",
+      "constants": {
+        "threshold": "<number copied from this statute>",
+        "rate": "<number copied from this statute>"
+      },
+      "supporting_span": "exact statute text",
+      "explanation": "Short explanation of the legal rule."
+    },
+    {
+      "rule_id": "{{unit_id}}_rule_2",
+      "conditions": [
+        "trigger_predicate_four(X, Y)"
+      ],
+      "conclusion": "outcome_predicate_two(X, Z)",
+      "constants": {},
+      "supporting_span": "exact statute text for this SEPARATE provision",
+      "explanation": "Short explanation of this separate legal rule."
+    }
+  ]
+}
+
+VARIABLES:
+{{variables_json}}
+
+PREDICATES:
+{{predicates_json}}
+
+STATUTE:
+{{statute_text}}

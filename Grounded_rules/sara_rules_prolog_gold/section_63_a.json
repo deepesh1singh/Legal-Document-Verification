@@ -1,0 +1,30 @@
+{
+  "unit_id": "section_63_a",
+  "section_id": "section_63",
+  "unit_label": "63(a)",
+  "statute_text": "§63. Taxable income defined\n\n(a) In general\n\nExcept as provided in subsection (b), for purposes of this subtitle, the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction).",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_63_a_rule_1",
+      "conditions": [
+        "gross_income(Taxp, Taxy, Grossinc)",
+        "s63_d(Taxp, _, Total_deduction, Taxy)",
+        "s68(Taxp, Total_deduction, Total_deduction_reduced, Taxy)",
+        "s151(Taxp, Exemption_151, _, _, Taxy)",
+        "Ded63 is Total_deduction_reduced + Exemption_151",
+        "Taxable_income_tmp is Grossinc - Ded63",
+        "Taxinc is max(Taxable_income_tmp, 0)"
+      ],
+      "conclusion": "s63_a(Taxp, Taxy, Taxinc, Grossinc, Ded63)",
+      "constants": {
+        "minimum": "0"
+      },
+      "supporting_span": "(a) In general Except as provided in subsection (b), for purposes of this subtitle, the term \"taxable income\" means gross income minus the deductions allowed by this chapter (other than the standard deduction).",
+      "span_source": "comment",
+      "predicate": "s63_a/5",
+      "source": "prolog_gold",
+      "source_file": "section63.pl"
+    }
+  ]
+}

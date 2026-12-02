@@ -1,0 +1,125 @@
+{
+  "unit_id": "section_1_c",
+  "section_id": "section_1",
+  "unit_label": "1(c)",
+  "statute_text": "§1. Tax imposed\n\n(c) Unmarried individuals (other than surviving spouses and heads of households)\n\nThere is hereby imposed on the taxable income of every individual (other than a surviving spouse as defined in section 2(a) or the head of a household as defined in section 2(b)) who is not a married individual (as defined in section 7703) a tax determined in accordance with the following:\n\n(i) 15% of taxable income if the taxable income is not over $22,100;\n(ii) $3,315, plus 28% of the excess over $22,100 if the taxable income is over $22,100 but not over $53,500;\n(iii) $12,107, plus 31% of the excess over $53,500 if the taxable income is over $53,500 but not over $115,000;\n(iv) $31,172, plus 36% of the excess over $115,000 if the taxable income is over $115,000 but not over $250,000;\n(v) $79,772, plus 39.6% of the excess over $250,000 if the taxable income is over $250,000.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_1_c_rule_1",
+      "conditions": [
+        "NOT s2_a(Taxp, _, Taxy)",
+        "NOT s2_b(Taxp, _, Taxy)",
+        "NOT s7703(Taxp, _, _, Taxy)",
+        "s63(Taxp, Taxy, Taxinc)",
+        "(s1_c_i(Taxinc, Tax) OR s1_c_ii(Taxinc, Tax) OR s1_c_iii(Taxinc, Tax) OR s1_c_iv(Taxinc, Tax) OR s1_c_v(Taxinc, Tax))"
+      ],
+      "conclusion": "s1_c(Taxp, Taxy, Taxinc, Tax)",
+      "constants": {},
+      "supporting_span": "(c) Unmarried individuals (other than surviving spouses and heads of households) There is hereby imposed on the taxable income of every individual (other than a surviving spouse as defined in section 2(a) or the head of a household as defined in section 2(b)) who is not a married individual (as defined in section 7703) a tax determined in accordance with the following:",
+      "span_source": "comment",
+      "predicate": "s1_c/4",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    },
+    {
+      "rule_id": "section_1_c_rule_2",
+      "conditions": [
+        "Taxinc =< 22100",
+        "Tax is round(Taxinc * 0.15)"
+      ],
+      "conclusion": "s1_c_i(Taxinc, Tax)",
+      "constants": {
+        "threshold": "22100",
+        "rate": "0.15"
+      },
+      "supporting_span": "(i) 15% of taxable income if the taxable income is not over $22,100;",
+      "span_source": "comment",
+      "predicate": "s1_c_i/2",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    },
+    {
+      "rule_id": "section_1_c_rule_3",
+      "conditions": [
+        "Taxinc =< 53500",
+        "22100 < Taxinc",
+        "Tax is round(3315 + (Taxinc - 22100) * 0.28)"
+      ],
+      "conclusion": "s1_c_ii(Taxinc, Tax)",
+      "constants": {
+        "threshold_low": "22100",
+        "threshold_high": "53500",
+        "base_amount": "3315",
+        "excess_over": "22100",
+        "rate": "0.28"
+      },
+      "supporting_span": "(ii) $3,315, plus 28% of the excess over $22,100 if the taxable income is over $22,100 but not over $53,500;",
+      "span_source": "comment",
+      "predicate": "s1_c_ii/2",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    },
+    {
+      "rule_id": "section_1_c_rule_4",
+      "conditions": [
+        "Taxinc =< 115000",
+        "53500 < Taxinc",
+        "Tax is round(12107 + (Taxinc - 53500) * 0.31)"
+      ],
+      "conclusion": "s1_c_iii(Taxinc, Tax)",
+      "constants": {
+        "threshold_low": "53500",
+        "threshold_high": "115000",
+        "base_amount": "12107",
+        "excess_over": "53500",
+        "rate": "0.31"
+      },
+      "supporting_span": "(iii) $12,107, plus 31% of the excess over $53,500 if the taxable income is over $53,500 but not over $115,000;",
+      "span_source": "comment",
+      "predicate": "s1_c_iii/2",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    },
+    {
+      "rule_id": "section_1_c_rule_5",
+      "conditions": [
+        "Taxinc =< 250000",
+        "115000 < Taxinc",
+        "Tax is round(31172 + (Taxinc - 115000) * 0.36)"
+      ],
+      "conclusion": "s1_c_iv(Taxinc, Tax)",
+      "constants": {
+        "threshold_low": "115000",
+        "threshold_high": "250000",
+        "base_amount": "31172",
+        "excess_over": "115000",
+        "rate": "0.36"
+      },
+      "supporting_span": "(iv) $31,172, plus 36% of the excess over $115,000 if the taxable income is over $115,000 but not over $250,000;",
+      "span_source": "comment",
+      "predicate": "s1_c_iv/2",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    },
+    {
+      "rule_id": "section_1_c_rule_6",
+      "conditions": [
+        "250000 < Taxinc",
+        "Tax is round(79772 + (Taxinc - 250000) * 0.396)"
+      ],
+      "conclusion": "s1_c_v(Taxinc, Tax)",
+      "constants": {
+        "threshold": "250000",
+        "base_amount": "79772",
+        "excess_over": "250000",
+        "rate": "0.396"
+      },
+      "supporting_span": "(v) $79,772, plus 39.6% of the excess over $250,000 if the taxable income is over $250,000.",
+      "span_source": "comment",
+      "predicate": "s1_c_v/2",
+      "source": "prolog_gold",
+      "source_file": "section1.pl"
+    }
+  ]
+}

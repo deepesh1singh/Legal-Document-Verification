@@ -1,0 +1,222 @@
+{
+  "unit_id": "section_152_c",
+  "section_id": "section_152",
+  "unit_label": "152(c)",
+  "statute_text": "\u00a7152. Dependent defined\n\n(c) Qualifying child\n\nFor purposes of this section-\n\n(1) In general\n\nThe term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-\n\n(A) who bears a relationship to the taxpayer described in paragraph (2),\n\n(B) who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,\n\n(C) who meets the age requirements of paragraph (3), and\n\n(E) who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.\n\n(2) Relationship\n\nFor purposes of paragraph (1)(A), an individual bears a relationship to the taxpayer described in this paragraph if such individual is-\n\n(A) a child of the taxpayer or a descendant of such a child, or\n\n(B) a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.\n\n(3) Age requirements\n\nFor purposes of paragraph (1)(C), an individual meets the requirements of this paragraph if such individual is younger than the taxpayer claiming such individual as a qualifying child and is less than 25 years old at the end of the taxable year.",
+  "variables": [
+    {
+      "variable_name": "Taxpayer",
+      "description": "Individual responsible for claiming a qualifying child as a dependent.",
+      "supporting_span": "For purposes of this section-"
+    },
+    {
+      "variable_name": "QualifyingChild",
+      "description": "Individual who meets the criteria to be claimed as a dependent by a taxpayer.",
+      "supporting_span": "The term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year subject to tax liability and used to determine dependent status.",
+      "supporting_span": "who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,"
+    },
+    {
+      "variable_name": "Spouse",
+      "description": "Married partner of an individual filing a joint tax return.",
+      "supporting_span": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins."
+    },
+    {
+      "variable_name": "RelationshipToTaxpayer",
+      "description": "Family relationship between the taxpayer and the qualifying child.",
+      "supporting_span": "an individual bears a relationship to the taxpayer described in this paragraph if such individual is-"
+    },
+    {
+      "variable_name": "ChildOrDescendantOfChild",
+      "description": "Child or descendant of a child of the taxpayer.",
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or"
+    },
+    {
+      "variable_name": "SiblingOrDescendantOfSibling",
+      "description": "Sibling or descendant of a sibling of the taxpayer.",
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative."
+    },
+    {
+      "variable_name": "AgeRequirement",
+      "description": "Maximum age limit for a qualifying child at the end of the taxable year.",
+      "supporting_span": "an individual meets the requirements of this paragraph if such individual is younger than the taxpayer claiming such individual as a qualifying child and is less than 25 years old at the end of the taxable year."
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "is_qualifying_child",
+      "predicate_type": "definition",
+      "arguments": [
+        "QualifyingChild"
+      ],
+      "description": "Definition of a qualifying child under section 152(c).",
+      "supporting_span": "The term \"qualifying child\" means, with respect to any taxpayer for any taxable year, an individual-",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_same_principal_place_of_abode",
+      "predicate_type": "relationship",
+      "arguments": [
+        "QualifyingChild",
+        "Taxpayer",
+        "TaxableYear"
+      ],
+      "description": "Qualifying child shares principal place of abode with taxpayer for more than one-half of the taxable year.",
+      "supporting_span": "who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,",
+      "constants": {}
+    },
+    {
+      "predicate_name": "meets_age_requirements",
+      "predicate_type": "status",
+      "arguments": [
+        "QualifyingChild",
+        "TaxableYear"
+      ],
+      "description": "Qualifying child meets age requirements for being a dependent.",
+      "supporting_span": "who meets the age requirements of paragraph (3), and",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_not_filed_joint_return",
+      "predicate_type": "status",
+      "arguments": [
+        "QualifyingChild",
+        "Spouse",
+        "TaxableYear"
+      ],
+      "description": "Qualifying child has not filed a joint return with spouse for the taxable year.",
+      "supporting_span": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_child_or_descendant_of_child",
+      "predicate_type": "definition",
+      "arguments": [
+        "QualifyingChild"
+      ],
+      "description": "Qualifying child is a child or descendant of a child of the taxpayer.",
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_sibling_or_descendant_of_sibling",
+      "predicate_type": "definition",
+      "arguments": [
+        "QualifyingChild"
+      ],
+      "description": "Qualifying child is a sibling or descendant of a sibling of the taxpayer.",
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_152_c_rule_2",
+      "conditions": [
+        "has_same_principal_place_of_abode(QualifyingChild, Taxpayer, TaxableYear)",
+        "NOT has_same_principal_place_of_abode(QualifyingChild, Taxpayer, TaxableYear)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,",
+      "explanation": "Qualifying child shares principal place of abode with taxpayer for more than one-half of the taxable year."
+    },
+    {
+      "rule_id": "section_152_c_rule_3",
+      "conditions": [
+        "meets_age_requirements(QualifyingChild, TaxableYear)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "who meets the age requirements of paragraph (3), and",
+      "explanation": "Qualifying child meets age requirements for being a dependent."
+    },
+    {
+      "rule_id": "section_152_c_rule_4",
+      "conditions": [
+        "has_not_filed_joint_return(QualifyingChild, Spouse, TaxableYear)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "who has not filed a joint return (other than only for a claim of refund) with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.",
+      "explanation": "Qualifying child has not filed a joint return with spouse for the taxable year."
+    },
+    {
+      "rule_id": "section_152_c_rule_5",
+      "conditions": [
+        "is_child_or_descendant_of_child(QualifyingChild)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or",
+      "explanation": "Qualifying child is a child or descendant of a child of the taxpayer."
+    },
+    {
+      "rule_id": "section_152_c_rule_6",
+      "conditions": [
+        "is_sibling_or_descendant_of_sibling(QualifyingChild)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "explanation": "Qualifying child is a sibling or descendant of a sibling of the taxpayer."
+    },
+    {
+      "rule_id": "section_152_c_rule_1",
+      "conditions": [
+        "has_same_principal_place_of_abode(QualifyingChild,Taxpayer,TaxableYear)"
+      ],
+      "conclusion": "is_qualifying_child(QualifyingChild)",
+      "constants": {},
+      "supporting_span": "who has the same principal place of abode as the taxpayer for more than one-half of such taxable year,",
+      "explanation": "Definition of a qualifying child under section 152(c)."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_152_c",
+      "stage": "variables",
+      "index": 5,
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_c",
+      "stage": "variables",
+      "index": 6,
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_c",
+      "stage": "predicates",
+      "index": 4,
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_c",
+      "stage": "predicates",
+      "index": 5,
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_c",
+      "stage": "rules",
+      "index": 3,
+      "supporting_span": "such individual is a child of the taxpayer or a descendant of such a child, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_152_c",
+      "stage": "rules",
+      "index": 4,
+      "supporting_span": "such individual is a brother, sister, stepbrother, or stepsister of the taxpayer or a descendant of any such relative.",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

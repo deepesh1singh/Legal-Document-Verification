@@ -1,0 +1,3 @@
+{"unit_id": "section_152_a", "rules": [{"rule_id": "section_152_a_rule_1", "conditions": ["dependent_defined_by_section(Dependent, \"152(a)\")"], "conclusion": "is_dependent(Dependent)", "constants": {"section": "152(a)"}, "supporting_span": "For purposes of this subtitle, the term \"dependent\" means-", "explanation": "Defines a dependent as a qualifying child or relative under section 152(a)."}]  
+  
+}

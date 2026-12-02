@@ -1,0 +1,101 @@
+{
+  "unit_id": "section_68_a",
+  "section_id": "section_68",
+  "unit_label": "68(a)",
+  "statute_text": "\u00a768. Overall limitation on itemized deductions\n\n(a) General rule\n\nIn the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-\n\n(1) 3 percent of the excess of adjusted gross income over the applicable amount, or\n\n(2) 80 percent of the amount of the itemized deductions otherwise allowable for such taxable year.",
+  "variables": [
+    {
+      "variable_name": "Individual",
+      "description": "Taxpayer subject to deduction limitation",
+      "supporting_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount"
+    },
+    {
+      "variable_name": "AdjustedGrossIncome",
+      "description": "Taxpayer's gross income after deductions",
+      "supporting_span": "adjusted gross income"
+    },
+    {
+      "variable_name": "ApplicableAmount",
+      "description": "Income threshold for deduction limitation",
+      "supporting_span": "the applicable amount"
+    },
+    {
+      "variable_name": "ItemizedDeductions",
+      "description": "Allowable deductions before limitation",
+      "supporting_span": "itemized deductions otherwise allowable for the taxable year"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year for which deductions are calculated",
+      "supporting_span": "taxable year"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "excess_income_over_applicable_amount",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Individual",
+        "AdjustedGrossIncome"
+      ],
+      "description": "Individual's adjusted gross income exceeds the applicable amount",
+      "supporting_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount",
+      "constants": {
+        "excess_income_over_applicable_amount": "excess of adjusted gross income over the applicable amount"
+      }
+    },
+    {
+      "predicate_name": "itemized_deductions_reduced_by",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual",
+        "ItemizedDeductions"
+      ],
+      "description": "Itemized deductions are reduced by the lesser of 3% of excess income or 80% of deductions",
+      "supporting_span": "the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+      "constants": {
+        "reduced_by": "reduced by the lesser of 3% of excess income or 80% of deductions"
+      }
+    },
+    {
+      "predicate_name": "taxable_year_for_deductions",
+      "predicate_type": "definition",
+      "arguments": [
+        "TaxableYear"
+      ],
+      "description": "Taxable year for which itemized deductions are calculated",
+      "supporting_span": "taxable year",
+      "constants": {
+        "taxable_year": "taxable year"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_68_a_rule_1",
+      "conditions": [
+        "excess_income_over_applicable_amount(Individual, AdjustedGrossIncome)"
+      ],
+      "conclusion": "itemized_deductions_reduced_by(Individual, ItemizedDeductions)",
+      "constants": {
+        "reduced_by": "reduced by the lesser of 3% of excess income or 80% of deductions"
+      },
+      "supporting_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+      "explanation": "Itemized deductions are reduced by the lesser of 3% of excess income or 80% of deductions when adjusted gross income exceeds the applicable amount."
+    },
+    {
+      "rule_id": "section_68_a_rule_2",
+      "conditions": [
+        "excess_income_over_applicable_amount(Individual, AdjustedGrossIncome)",
+        "taxable_year_for_deductions(TaxableYear)"
+      ],
+      "conclusion": "itemized_deductions_reduced_by(Individual, ItemizedDeductions)",
+      "constants": {
+        "reduced_by": "reduced by the lesser of 3% of excess income or 80% of deductions"
+      },
+      "supporting_span": "In the case of an individual whose adjusted gross income exceeds the applicable amount, the amount of the itemized deductions otherwise allowable for the taxable year shall be reduced by the lesser of-",
+      "explanation": "Itemized deductions are reduced by the lesser of 3% of excess income or 80% of deductions when adjusted gross income exceeds the applicable amount and the deductions are for the taxable year."
+    }
+  ],
+  "warnings": []
+}

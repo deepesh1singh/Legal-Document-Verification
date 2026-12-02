@@ -1,0 +1,89 @@
+{
+  "unit_id": "section_68_b",
+  "section_id": "section_68",
+  "unit_label": "68(b)",
+  "statute_text": "§68. Overall limitation on itemized deductions\n\n(b) Applicable amount\n\n(1) In general\n\nFor purposes of this section, the term \"applicable amount\" means-\n\n(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),\n\n(B) $275,000 in the case of a head of household (as defined in section 2(b)),\n\n(C) $250,000 in the case of an individual who is not married and who is not a surviving spouse or head of household, and\n\n(D) 1/2 the amount applicable under subparagraph (A) in the case of a married individual filing a separate return.\n\nFor purposes of this paragraph, marital status shall be determined under section 7703.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_68_b_rule_1",
+      "conditions": [
+        "(s68_b_1_A(Taxp, _, _, Aa, Taxy) OR s68_b_1_B(Taxp, Aa, Taxy) OR s68_b_1_C(Taxp, Aa, Taxy) OR s68_b_1_D(Taxp, Aa, Taxy))"
+      ],
+      "conclusion": "s68_b(Taxp, Aa, Taxy)",
+      "constants": {},
+      "supporting_span": "(b) Applicable amount",
+      "span_source": "comment",
+      "predicate": "s68_b/3",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section_68_b_rule_2",
+      "conditions": [
+        "((s7703(Taxp, Spouse, _, Taxy) AND joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year)) OR s2_a(Surviving_spouse, _, Taxy))",
+        "amount(\"A\", Aa)"
+      ],
+      "conclusion": "s68_b_1_A(Taxp, Joint_return, Surviving_spouse, Aa, Taxy)",
+      "constants": {
+        "amount_A": "300000"
+      },
+      "supporting_span": "(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),",
+      "span_source": "comment",
+      "predicate": "s68_b_1_A/5",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section_68_b_rule_3",
+      "conditions": [
+        "s2_b(Taxp, _, Taxy)",
+        "amount(\"B\", Aa)"
+      ],
+      "conclusion": "s68_b_1_B(Taxp, Aa, Taxy)",
+      "constants": {
+        "amount_B": "275000"
+      },
+      "supporting_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),",
+      "span_source": "comment",
+      "predicate": "s68_b_1_B/3",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section_68_b_rule_4",
+      "conditions": [
+        "NOT s7703(Taxp, _, _, Taxy)",
+        "NOT s2_a(Taxp, _, Taxy)",
+        "NOT s2_b(Taxp, _, Taxy)",
+        "amount(\"C\", Aa)"
+      ],
+      "conclusion": "s68_b_1_C(Taxp, Aa, Taxy)",
+      "constants": {
+        "amount_C": "250000"
+      },
+      "supporting_span": "(C) $250,000 in the case of an individual who is not married and who is not a surviving spouse or head of household, and",
+      "span_source": "comment",
+      "predicate": "s68_b_1_C/3",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    },
+    {
+      "rule_id": "section_68_b_rule_5",
+      "conditions": [
+        "s7703(Taxp, Spouse, _, Taxy)",
+        "NOT (joint_return_(Joint_return) AND agent_(Joint_return, Taxp) AND agent_(Joint_return, Spouse) AND first_day_year(Taxy, First_day_year) AND start_(Joint_return, First_day_year) AND last_day_year(Taxy, Last_day_year) AND end_(Joint_return, Last_day_year))",
+        "amount(\"D\", Aa)"
+      ],
+      "conclusion": "s68_b_1_D(Taxp, Aa, Taxy)",
+      "constants": {
+        "amount_D": "150000"
+      },
+      "supporting_span": "(D) ½ the amount applicable under subparagraph (A) in the case of a married individual filing a separate return.",
+      "span_source": "comment",
+      "predicate": "s68_b_1_D/3",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    }
+  ]
+}

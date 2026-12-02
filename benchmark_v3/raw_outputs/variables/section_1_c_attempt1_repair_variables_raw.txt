@@ -1,0 +1,10 @@
+{"unit_id": "section_1_c", "variables": [{"variable_name": "Individual", "description": "A person subject to tax", "supporting_span": "every individual"}, {"variable_name": "MarriedIndividual", "description": "A person who is married", "supporting_span": "married individual"}, {"variable_name": "TaxableIncome", "description": "The income subject to tax", "supporting_span": "taxable income"}, {"variable_name": "SurvivingSpouse", "description": "A spouse who survived the deceased spouse", "supporting_span": "surviving spouse"}, {"variable_name": "HeadOfHousehold", "description": "A person who is the head of a household", "supporting_span": "head of a household"}, {"variable_name": "TaxRate", "description": "The rate applied to taxable income", "supporting_span": "15%"}, {"variable_name": "TaxBracketThreshold", "description": "The income level at which a higher tax rate applies", "supporting_span": "$22,100"}, {"variable_name": "TaxBracketAmount", "description": "The amount of income within a specific tax bracket", "supporting_span": "excess over $22,100"}, {"variable_name": "TaxBracketLevel", "description": "The level of a tax bracket", "supporting_span": "over $22,100 but not over $53,500"}, {"variable_name": "TaxBracketLevel2", "description": "The level of a higher tax bracket", "supporting_span": "over $53,500 but not over $115,000"}, {"variable_name": "TaxBracketLevel3", "description": "The level of an even higher tax bracket", "supporting_span": "over $115,000 but not over $250,000"}, {"variable_name": "TaxBracketLevel4", "description": "The level of the highest tax bracket", "supporting_span": "over $250,000"}]  
+
+
+
+
+
+
+
+
+}

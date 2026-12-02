@@ -1,0 +1,10 @@
+{"unit_id": "section_1_a", "variables": [{"variable_name": "MarriedIndividual", "description": "Individual married and filing a joint return", "supporting_span": "Married individuals filing joint returns"}, {"variable_name": "SurvivingSpouse", "description": "Spouse who survives the deceased spouse", "supporting_span": "surviving spouses"}, {"variable_name": "TaxableIncome", "description": "Income subject to tax calculation", "supporting_span": "taxable income"}, {"variable_name": "TaxRateBracket", "description": "Tax rate applicable to income range", "supporting_span": "15% of taxable income if the taxable income is not over $36,900"}, {"variable_name": "TaxableIncomeThreshold", "description": "Maximum income level for a particular tax bracket", "supporting_span": "if the taxable income is not over $36,900"}, {"variable_name": "TaxAmount", "description": "Computed tax amount based on income and brackets", "supporting_span": "a tax determined in accordance with the following"}]  
+
+
+
+
+
+
+
+
+}

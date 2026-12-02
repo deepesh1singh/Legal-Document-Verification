@@ -1,0 +1,163 @@
+{
+  "unit_id": "section_151_d",
+  "section_id": "section_151",
+  "unit_label": "151(d)",
+  "statute_text": "\u00a7151. Allowance of deductions for personal exemptions\n\n(d) Exemption amount\n\nFor purposes of this section-\n\n(1) In general\n\nExcept as otherwise provided in this subsection, the term \"exemption amount\" means $2,000.\n\n(2) Exemption amount disallowed in case of certain dependents\n\nIn the case of an individual with respect to whom a deduction under this section is allowable to another taxpayer for a taxable year beginning in the calendar year in which the individual's taxable year begins, the exemption amount applicable to such individual for such individual's taxable year shall be zero.\n\n(3) Phaseout\n\n(A) In general\n\nIn the case of any taxpayer whose adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b), the exemption amount shall be reduced by the applicable percentage.\n\n(B) Applicable percentage\n\nFor purposes of subparagraph (A), the term \"applicable percentage\" means 2 percentage points for each $2,500 (or fraction thereof) by which the taxpayer's adjusted gross income for the taxable year exceeds the applicable amount in effect under section 68(b). In the case of a married individual filing a separate return, the preceding sentence shall be applied by substituting \"$1,250\" for \"$2,500\". In no event shall the applicable percentage exceed 100 percent.\n\n(5) Special rules for taxable years 2018 through 2025\n\nIn the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, the term \"exemption amount\" means zero.",
+  "variables": [
+    {
+      "variable_name": "ExemptionAmount",
+      "description": "The base amount for personal exemptions",
+      "supporting_span": "the term \"exemption amount\" means $2,000."
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "The period for which the exemption is calculated",
+      "supporting_span": "the exemption amount applicable to such individual for such individual's taxable year"
+    },
+    {
+      "variable_name": "AdjustedGrossIncome",
+      "description": "The taxpayer's income after deductions",
+      "supporting_span": "the taxpayer's adjusted gross income for the taxable year"
+    },
+    {
+      "variable_name": "ApplicablePercentage",
+      "description": "The rate used to reduce exemption amount",
+      "supporting_span": "the term \"applicable percentage\" means 2 percentage points for each $2,500"
+    },
+    {
+      "variable_name": "MarriedIndividual",
+      "description": "A taxpayer married and filing separately",
+      "supporting_span": "married individual filing a separate return"
+    },
+    {
+      "variable_name": "TaxableYear2018To2025",
+      "description": "Taxable years beginning after 2017 and before 2026",
+      "supporting_span": "a taxable year beginning after December 31, 2017, and before January 1, 2026"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "exemption_amount_definition",
+      "predicate_type": "definition",
+      "arguments": [
+        "ExemptionAmount"
+      ],
+      "description": "Defines the base exemption amount for individuals",
+      "supporting_span": "the term \"exemption amount\" means $2,000.",
+      "constants": {
+        "ExemptionAmount": 2000
+      }
+    },
+    {
+      "predicate_name": "exemption_amount_for_taxable_year",
+      "predicate_type": "relationship",
+      "arguments": [
+        "TaxableYear",
+        "ExemptionAmount"
+      ],
+      "description": "The exemption amount applicable to an individual for their taxable year",
+      "supporting_span": "the exemption amount applicable to such individual for such individual's taxable year",
+      "constants": {
+        "ExemptionAmount": 2000
+      }
+    },
+    {
+      "predicate_name": "exemption_amount_disallowed_for_dependent",
+      "predicate_type": "exception",
+      "arguments": [
+        "TaxableYear",
+        "TaxableYear"
+      ],
+      "description": "Exemption amount is zero when the individual has a dependent with allowable deduction",
+      "supporting_span": "the exemption amount applicable to such individual for such individual's taxable year shall be zero",
+      "constants": {
+        "ExemptionAmount": 0
+      }
+    },
+    {
+      "predicate_name": "exemption_amount_reduced_by_percentage",
+      "predicate_type": "relationship",
+      "arguments": [
+        "TaxableYear",
+        "AdjustedGrossIncome",
+        "ApplicablePercentage"
+      ],
+      "description": "Exemption amount is reduced based on adjusted gross income exceeding applicable amount",
+      "supporting_span": "the exemption amount shall be reduced by the applicable percentage",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_151_d_rule_1",
+      "conditions": [
+        "exemption_amount_definition(ExemptionAmount)"
+      ],
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)",
+      "constants": {
+        "ExemptionAmount": 2000
+      },
+      "supporting_span": "the term \"exemption amount\" means $2,000.",
+      "explanation": "Defines the base exemption amount for individuals"
+    },
+    {
+      "rule_id": "section_151_d_rule_2",
+      "conditions": [
+        "exemption_amount_disallowed_for_dependent(TaxableYear, TaxableYear)"
+      ],
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)",
+      "constants": {
+        "ExemptionAmount": 0
+      },
+      "supporting_span": "the exemption amount applicable to such individual for such individual's taxable year shall be zero",
+      "explanation": "Exemption amount is zero when the individual has a dependent with allowable deduction"
+    },
+    {
+      "rule_id": "section_151_d_rule_3",
+      "conditions": [
+        "exemption_amount_reduced_by_percentage(TaxableYear, AdjustedGrossIncome, ApplicablePercentage)"
+      ],
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)",
+      "constants": {
+        "ExemptionAmount": 0
+      },
+      "supporting_span": "the exemption amount shall be reduced by the applicable percentage",
+      "explanation": "Exemption amount is reduced based on adjusted gross income exceeding applicable amount"
+    },
+    {
+      "rule_id": "section_151_d_rule_4",
+      "conditions": [
+        "exemption_amount_definition(ExemptionAmount)"
+      ],
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear2018To2025, ExemptionAmount)",
+      "constants": {
+        "ExemptionAmount": 0
+      },
+      "supporting_span": "In the case of a taxable year beginning after December 31, 2017, and before January 1, 2026, the term \"exemption amount\" means zero.",
+      "explanation": "Special rules for taxable years 2018 through 2025"
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_151_d",
+      "rule_id": "section_151_d_rule_1",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)"
+    },
+    {
+      "unit_id": "section_151_d",
+      "rule_id": "section_151_d_rule_2",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear, ExemptionAmount)"
+    },
+    {
+      "unit_id": "section_151_d",
+      "rule_id": "section_151_d_rule_4",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "exemption_amount_for_taxable_year(TaxableYear2018To2025, ExemptionAmount)"
+    }
+  ]
+}

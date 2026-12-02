@@ -1,0 +1,9 @@
+{
+  "unit_id": "section_63_g",
+  "section_id": "section_63",
+  "unit_label": "63(g)",
+  "statute_text": "§63. Taxable income defined\n\n(g) Marital status\n\nFor purposes of this section, marital status shall be determined under section 7703.",
+  "source": "prolog_gold",
+  "rules": [],
+  "no_rules_reason": "The Prolog has no clause for this unit: section63.pl ends with its statute text as a bare comment and no predicate follows it, so there is no rule to extract. It is a cross-reference to section 7703, applied implicitly by the clauses that call s7703(...): s63_c_2_A_i/3, s63_c_6_A/4, s63_f_1_B/3, s63_f_2_B/3, s63_f_3/3."
+}

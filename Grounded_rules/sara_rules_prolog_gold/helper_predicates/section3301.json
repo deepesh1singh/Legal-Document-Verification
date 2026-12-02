@@ -1,0 +1,25 @@
+{
+  "source_file": "section3301.pl",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section3301_helper_1",
+      "conditions": [
+        "findall((Individual, Wages, Service), (s3306_b(Wages, Remuneration, Service, Employer, Individual, Employer, _, _) AND start_(Remuneration, Remuneration_time) AND is_before(Start_day, Remuneration_time) AND is_before(Remuneration_time, End_day)), Individuals_x_wages)",
+        "findall(Individual, member((Individual, _, _), Individuals_x_wages), Individual_list)",
+        "list_to_set(Individual_list, Individual_set)",
+        "findall((Individual, Total_wage), (member(Individual, Individual_set) AND findall(Wage, member((Individual, Wage, _), Individuals_x_wages), Individual_wages) AND sum_list(Individual_wages, Wage_sum) AND s3306_b_1(Wage_sum, Total_wage)), Individuals_x_capped_wages)",
+        "findall(Wage, (member(Individual, Individual_set) AND member((Individual, Wage), Individuals_x_capped_wages)), Capped_wages)",
+        "sum_list(Capped_wages, Total_wages)",
+        "findall(Service, member((_, _, Service), Individuals_x_wages), Service_list)"
+      ],
+      "conclusion": "total_wages_employer(Employer, Total_wages, Individual_set, Service_list, Start_day, End_day)",
+      "constants": {},
+      "supporting_span": "",
+      "span_source": "none",
+      "predicate": "total_wages_employer/6",
+      "source": "prolog_gold",
+      "source_file": "section3301.pl"
+    }
+  ]
+}

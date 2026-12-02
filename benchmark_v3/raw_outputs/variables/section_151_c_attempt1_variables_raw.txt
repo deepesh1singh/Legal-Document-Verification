@@ -1,0 +1,3 @@
+{"unit_id": "section_151_c", "variables": [{"variable_name": "Dependent", "description": "Individual who is a dependent of the taxpayer", "supporting_span": "each individual who is a dependent (as defined in section 152) of the taxpayer for the taxable year"}]  
+  
+}

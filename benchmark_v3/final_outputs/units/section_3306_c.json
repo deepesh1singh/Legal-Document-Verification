@@ -1,0 +1,811 @@
+{
+  "unit_id": "section_3306_c",
+  "section_id": "section_3306",
+  "unit_label": "3306(c)",
+  "statute_text": "\u00a73306. Definitions\n\n(c) Employment\n\nFor purposes of this chapter, the term \"employment\" means any service, of whatever nature,\n\n(A) performed by an employee for the person employing him, irrespective of the citizenship or residence of either, within the United States, and\n\n(B) performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer, except-\n\n(1) agricultural labor unless-\n\n(A) such labor is performed for a person who-\n\n(i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B)), or\n\n(ii) on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B)) for some portion of the day (whether or not at the same moment of time) 5 or more individuals; and\n\n(B) such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act.\n\n(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who paid cash remuneration of $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year;\n\n(5)\n\n(A) service performed by an individual in the employ of his son, daughter, or spouse;\n\n(B) service performed by a child under the age of 21 in the employ of his father or mother;\n\n(6) service performed in the employ of the United States Government\n\n(7) service performed in the employ of a State, or any political subdivision thereof.\n\n(10)\n\n(A) service performed in the employ of a school, college, or university, if such service is performed\n\n(i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or\n\n(ii) by the spouse of such a student, or\n\n(B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital;\n\n(11) service performed in the employ of a foreign government (including service as a consular or other officer or employee or a nondiplomatic representative);\n\n(13) service performed as a student nurse in the employ of a hospital or a nurses' training school by an individual who is enrolled and is regularly attending classes in a nurses' training school;\n\n(16) service performed in the employ of an international organization;\n\n(21) service performed by a person committed to a penal institution.",
+  "variables": [
+    {
+      "variable_name": "Employment",
+      "description": "Service performed by an employee for the person employing him within the United States",
+      "supporting_span": "the term \"employment\" means any service, of whatever nature,"
+    },
+    {
+      "variable_name": "EmploymentOutsideUS",
+      "description": "Service performed outside the United States by a U.S. citizen for an American employer",
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer"
+    },
+    {
+      "variable_name": "AgriculturalLabor",
+      "description": "Labor in agriculture",
+      "supporting_span": "agricultural labor"
+    },
+    {
+      "variable_name": "CashRemuneration",
+      "description": "Remuneration paid in cash",
+      "supporting_span": "paid remuneration in cash"
+    },
+    {
+      "variable_name": "EmploymentPeriod",
+      "description": "Calendar year or preceding calendar year",
+      "supporting_span": "during the calendar year or the preceding calendar year"
+    },
+    {
+      "variable_name": "EmploymentDuration",
+      "description": "Number of days employed in agricultural labor",
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year"
+    },
+    {
+      "variable_name": "IndividualsEmployed",
+      "description": "Number of individuals employed in agricultural labor",
+      "supporting_span": "employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B)) for some portion of the day"
+    },
+    {
+      "variable_name": "AlienAgriculturalLabor",
+      "description": "Alien performing agricultural labor",
+      "supporting_span": "labor performed by an alien referred to in subparagraph (B)"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "employment_defined_by_section",
+      "predicate_type": "definition",
+      "arguments": [
+        "Employment",
+        "string"
+      ],
+      "description": "Defines the term Employment under section 3306(c)",
+      "supporting_span": "For purposes of this chapter, the term \"employment\" means any service, of whatever nature,",
+      "constants": {
+        "string": "section 3306(c)"
+      }
+    },
+    {
+      "predicate_name": "employment_within_us",
+      "predicate_type": "status",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Employment performed within the United States",
+      "supporting_span": "performed by an employee for the person employing him, irrespective of the citizenship or residence of either, within the United States",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "employment_outside_us",
+      "predicate_type": "status",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Employment performed outside the United States",
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "employment_excludes_agricultural_labor",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Employment excludes agricultural labor under certain conditions",
+      "supporting_span": "except- (1) agricultural labor unless-",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "agricultural_labor_paid_remuneration",
+      "predicate_type": "status",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Agricultural labor paid remuneration of $20,000 or more",
+      "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "agricultural_labor_employment_duration",
+      "predicate_type": "status",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Agricultural labor employed 5 or more individuals on 10 days",
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor for some portion of the day",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "agricultural_labor_not_performed_by_alien",
+      "predicate_type": "status",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Agricultural labor not performed by an alien admitted for agricultural labor",
+      "supporting_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "domestic_service_excluded",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Domestic service excluded unless paid $1,000 or more",
+      "supporting_span": "(2) domestic service in a private home, local college club, or local chapter of a college fraternity or sorority unless performed for a person who paid cash remuneration of $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_family_member",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by family member excluded",
+      "supporting_span": "(5) (A) service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_government",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by government excluded",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_state_government",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by state government excluded",
+      "supporting_span": "(7) service performed in the employ of a State, or any political subdivision thereof",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_school",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by school excluded unless performed by student or spouse",
+      "supporting_span": "(10) (A) service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_foreign_government",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by foreign government excluded",
+      "supporting_span": "(11) service performed in the employ of a foreign government (including service as a consular or other officer or employee or a nondiplomatic representative)",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_international_organization",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by international organization excluded",
+      "supporting_span": "(16) service performed in the employ of an international organization",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "service_by_penal_institution",
+      "predicate_type": "exception",
+      "arguments": [
+        "Employment",
+        "boolean"
+      ],
+      "description": "Service by penal institution excluded",
+      "supporting_span": "(21) service performed by a person committed to a penal institution",
+      "constants": {
+        "boolean": "true"
+      }
+    },
+    {
+      "predicate_name": "employment_outside_us_with_employment",
+      "predicate_type": "relationship",
+      "arguments": [
+        "EmploymentOutsideUS",
+        "Employment"
+      ],
+      "description": "Employment outside the US is a type of employment",
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_c_rule_1",
+      "conditions": [
+        "employment_within_us(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "For purposes of this chapter, the term \"employment\" means any service, of whatever nature,",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_2",
+      "conditions": [
+        "employment_outside_us(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_3",
+      "conditions": [
+        "agricultural_labor_paid_remuneration(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_4",
+      "conditions": [
+        "agricultural_labor_employment_duration(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor for some portion of the day",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_5",
+      "conditions": [
+        "NOT agricultural_labor_not_performed_by_alien(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_6",
+      "conditions": [
+        "NOT domestic_service_excluded(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "domestic service in a private home, local college club, or local chapter of a college fraternity or soror than $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_7",
+      "conditions": [
+        "NOT service_by_family_member(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_8",
+      "conditions": [
+        "NOT service_by_government(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed in the employ of the United States Government",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_9",
+      "conditions": [
+        "NOT service_by_state_government(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed in the employ of a State, or any political subdivision thereof",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_10",
+      "conditions": [
+        "NOT service_by_school(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_11",
+      "conditions": [
+        "NOT service_by_foreign_government(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed in the employ of a foreign government (including service as a consular or other officer or employee or a nondiplomatic representative)",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_12",
+      "conditions": [
+        "NOT service_by_international_organization(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed in the employ of an international organization",
+      "explanation": ""
+    },
+    {
+      "rule_id": "section_3306_c_rule_13",
+      "conditions": [
+        "NOT service_by_penal_institution(Employment)",
+        "NOT employment_excludes_agricultural_labor(Employment)"
+      ],
+      "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+      "constants": {
+        "string": "section 3306(c)"
+      },
+      "supporting_span": "service performed by a person committed to a penal institution",
+      "explanation": ""
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_1",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_1",
+        "conditions": [
+          "employment_within_us(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "For purposes of this chapter, the term \"employment\" means any service, of whatever nature,",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_2",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_2",
+        "conditions": [
+          "employment_outside_us(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_3",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_3",
+        "conditions": [
+          "agricultural_labor_paid_remuneration(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_4",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_4",
+        "conditions": [
+          "agricultural_labor_employment_duration(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor for some portion of the day",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_5",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_5",
+        "conditions": [
+          "NOT agricultural_labor_not_performed_by_alien(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_6",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_6",
+        "conditions": [
+          "NOT domestic_service_excluded(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "domestic service in a private home, local college club, or local chapter of a college fraternity or soror than $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_7",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_7",
+        "conditions": [
+          "NOT service_by_family_member(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_8",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_8",
+        "conditions": [
+          "NOT service_by_government(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed in the employ of the United States Government",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_9",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_9",
+        "conditions": [
+          "NOT service_by_state_government(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed in the employ of a State, or any political subdivision thereof",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_10",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_10",
+        "conditions": [
+          "NOT service_by_school(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_11",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_11",
+        "conditions": [
+          "NOT service_by_foreign_government(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed in the employ of a foreign government (including service as a consular or other officer or employee or a nondiplomatic representative)",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_12",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_12",
+        "conditions": [
+          "NOT service_by_international_organization(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed in the employ of an international organization",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "rule_id": "section_3306_c_rule_13",
+      "issue": "No shared argument between conditions and conclusion",
+      "lhs_args": [
+        "Employment"
+      ],
+      "rhs_args": [
+        "c"
+      ],
+      "rule": {
+        "rule_id": "section_3306_c_rule_13",
+        "conditions": [
+          "NOT service_by_penal_institution(Employment)",
+          "NOT employment_excludes_agricultural_labor(Employment)"
+        ],
+        "conclusion": "employment_defined_by_section(Employment, \"section 3306(c)\")",
+        "constants": {
+          "string": "section 3306(c)"
+        },
+        "supporting_span": "service performed by a person committed to a penal institution",
+        "explanation": ""
+      }
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "predicates",
+      "index": 3,
+      "supporting_span": "except- (1) agricultural labor unless-",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "predicates",
+      "index": 4,
+      "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "predicates",
+      "index": 5,
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor for some portion of the day",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "predicates",
+      "index": 8,
+      "supporting_span": "(5) (A) service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "predicates",
+      "index": 11,
+      "supporting_span": "(10) (A) service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "rules",
+      "index": 2,
+      "supporting_span": "such labor is performed for a person who- (i) during the calendar year or the preceding calendar year paid remuneration in cash of $20,000 or more to individuals employed in agricultural labor",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "rules",
+      "index": 3,
+      "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year, each day being in a different calendar week, employed in agricultural labor for some portion of the day",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "rules",
+      "index": 5,
+      "supporting_span": "domestic service in a private home, local college club, or local chapter of a college fraternity or soror than $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "rules",
+      "index": 6,
+      "supporting_span": "service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under the age of 21 in the employ of his father or mother",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_c",
+      "stage": "rules",
+      "index": 9,
+      "supporting_span": "service performed in the employ of a school, college, or university, if such service is performed (i) by a student who is enrolled and is regularly attending classes at such school, college, or university, or (ii) by the spouse of such a student, or (B) service performed in the employ of a hospital, if such service is performed by a patient of such hospital",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

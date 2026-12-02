@@ -1,0 +1,120 @@
+{
+  "unit_id": "section_2_b",
+  "variables": [
+    {
+      "variable_name": "HeadOfHousehold",
+      "description": "Individual considered head of household for tax purposes",
+      "supporting_span": "An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Period for which tax is calculated",
+      "supporting_span": "such individual is not married at the close of his taxable year"
+    },
+    {
+      "variable_name": "SurvivingSpouse",
+      "description": "Spouse who survived the deceased spouse",
+      "supporting_span": "is not a surviving spouse (as defined in subsection (a))"
+    },
+    {
+      "variable_name": "QualifyingChild",
+      "description": "Child eligible for dependency exemption",
+      "supporting_span": "a qualifying child of the individual (as defined in section 152(c))"
+    },
+    {
+      "variable_name": "Dependent",
+      "description": "Individual eligible for dependency exemption",
+      "supporting_span": "any other person who is a dependent of the taxpayer"
+    },
+    {
+      "variable_name": "TaxDeduction",
+      "description": "Amount of tax deduction claimed",
+      "supporting_span": "entitled to a deduction for the taxable year for such person under section 151"
+    },
+    {
+      "variable_name": "PrincipalPlaceOfAbode",
+      "description": "Primary residence for household purposes",
+      "supporting_span": "maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode"
+    },
+    {
+      "variable_name": "NonresidentAlien",
+      "description": "Alien who is not a resident of the United States",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "LegalSeparation",
+      "description": "Legal separation under divorce or maintenance decree",
+      "supporting_span": "an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married"
+    },
+    {
+      "variable_name": "Spouse",
+      "description": "Married partner of an individual",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "Taxpayer",
+      "description": "Individual subject to tax obligations",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearMaritalStatus",
+      "description": "Marital status at the end of the taxable year",
+      "supporting_span": "such individual is not married at the close of his taxable year"
+    },
+    {
+      "variable_name": "TaxableYearDependencyStatus",
+      "description": "Dependency status for the taxable year",
+      "supporting_span": "entitled to a deduction for the taxable year for such person under section 151"
+    },
+    {
+      "variable_name": "TaxableYearNonresidentAlienStatus",
+      "description": "Nonresident alien status during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearSpouseDeathStatus",
+      "description": "Spouse death during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year"
+    },
+    {
+      "variable_name": "TaxableYearNonresidentAlienStatusForSpouse",
+      "description": "Spouse's nonresident alien status during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearDependencyExemption",
+      "description": "Dependency exemption for the taxable year",
+      "supporting_span": "entitled to a deduction for the taxable year for such person under section 151"
+    },
+    {
+      "variable_name": "TaxableYearSpouseDeathStatusForHeadOfHousehold",
+      "description": "Spouse death during the taxable year affecting head of household status",
+      "supporting_span": "a taxpayer shall be considered as married at the close of his taxable year if his spouse (other than a spouse described in subparagraph (B)) died during the taxable year"
+    },
+    {
+      "variable_name": "TaxableYearNonresidentAlienStatusForHeadOfHousehold",
+      "description": "Nonresident alien status of spouse affecting head of household status",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearSpouseStatus",
+      "description": "Spouse's status during the taxable year",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearSpouseStatusForHeadOfHousehold",
+      "description": "Spouse's status during the taxable year affecting head of household status",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearSpouseStatusForDependencyExemption",
+      "description": "Spouse's status affecting dependency exemption",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    },
+    {
+      "variable_name": "TaxableYearSpouseStatusForDependencyExemptionAndHeadOfHousehold",
+      "description": "Spouse's status affecting both dependency exemption and head of household status",
+      "supporting_span": "a taxpayer shall be considered as not married at the close of his taxable year if at any time during the taxable year his spouse is a nonresident alien"
+    }
+  ]
+}

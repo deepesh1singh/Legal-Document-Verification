@@ -1,0 +1,165 @@
+{
+  "unit_id": "section_3306_c",
+  "predicates": [
+    {
+      "predicate_name": "employment",
+      "predicate_type": "definition",
+      "arguments": [],
+      "description": "Any service performed by an employee for the person employing him within the United States, or by a U.S. citizen outside the U.S. (except in contiguous countries with unemployment compensation agreements) for an American employer.",
+      "supporting_span": "For purposes of this chapter, the term 'employment' means any service, of whatever nature, (A) performed by an employee for the person employing him... (B) performed outside the United States...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "agricultural labor exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Agricultural labor is excluded unless the employer meets specific remuneration thresholds or employs multiple workers.",
+      "supporting_span": "(1) agricultural labor unless- (A) such labor is performed for a person who- (i) paid remuneration in cash of $20,000 or more... (ii) employed 5 or more individuals...; and (B) such labor is not performed by aliens admitted under specific immigration provisions.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "domestic service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Domestic service in private homes or college clubs is excluded unless the employer pays $1,000 or more in cash remuneration.",
+      "supporting_span": "(2) domestic service in a private home... unless performed for a person who paid cash remuneration of $1,000 or more...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "family service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed by an individual for their spouse, child, or parent is excluded.",
+      "supporting_span": "(5) (A) service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under 21 in the employ of his father or mother.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "government service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed for the U.S. Government is excluded.",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "constants": {}
+    },
+    {
+      "predicate_name": "state service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed for a state or its political subdivisions is excluded.",
+      "supporting_span": "(7) service performed in the employ of a State, or any political subdivision thereof.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "educational/hospital service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed by students, spouses of students, or patients for educational institutions or hospitals is excluded.",
+      "supporting_span": "(10) (A) service performed in the employ of a school... if performed by a student or spouse of a student; (B) service performed in the employ of a hospital if performed by a patient.",
+      "constants": {}
+    },
+    {
+      "predicate_name": "foreign government service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed for a foreign government is excluded.",
+      "supporting_span": "(11) service performed in the employ of a foreign government...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "student nurse service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed by student nurses in hospitals or training schools is excluded.",
+      "supporting_span": "(13) service performed as a student nurse in the employ of a hospital or nurses' training school...",
+      "constants": {}
+    },
+    {
+      "predicate_name": "international organization service exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed for international organizations is excluded.",
+      "supporting_span": "(16) service performed in the employ of an international organization",
+      "constants": {}
+    },
+    {
+      "predicate_name": "prisoner labor exception",
+      "predicate_type": "exception",
+      "arguments": [],
+      "description": "Service performed by prisoners for the U.S. Government is excluded.",
+      "supporting_span": "(21) service performed in the employ of the United States Government by a prisoner",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_c_rule_1",
+      "conditions": "Employer meets remuneration thresholds or employs multiple workers",
+      "conclusion": "Agricultural labor is excluded from 'employment' definition",
+      "supporting_span": "(1) agricultural labor unless- (A) such labor is performed for a person who- (i) paid remuneration in cash of $20,000 or more... (ii) employed 5 or more individuals...; and (B) such labor is not performed by aliens admitted under specific immigration provisions.",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_2",
+      "conditions": "Employer pays $1,000 or more in cash remuneration",
+      "conclusion": "Domestic service is excluded from 'employment' definition",
+      "supporting_span": "(2) domestic service in a private home... unless performed for a person who paid cash remuneration of $1,000 or more...",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_3",
+      "conditions": "Service performed for family members",
+      "conclusion": "Family service is excluded from 'employment' definition",
+      "supporting_span": "(5) (A) service performed by an individual in the employ of his son, daughter, or spouse; (B) service performed by a child under 21 in the employ of his father or mother.",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_4",
+      "conditions": "Service performed for U.S. Government",
+      "conclusion": "Government service is excluded from 'employment' definition",
+      "supporting_span": "(6) service performed in the employ of the United States Government",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_5",
+      "conditions": "Service performed for state or local governments",
+      "conclusion": "State service is excluded from 'employment' definition",
+      "supporting_span": "(7) service performed in the employ of a State, or any political subdivision thereof.",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_6",
+      "conditions": "Service performed by students/patients for educational/hospital entities",
+      "conclusion": "Educational/hospital service is excluded from 'employment' definition",
+      "supporting_span": "(10) (A) service performed in the employ of a school... if performed by a student or spouse of a student; (B) service performed in the employ of a hospital if performed by a patient.",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_7",
+      "conditions": "Service performed for foreign governments",
+      "conclusion": "Foreign government service is excluded from 'employment' definition",
+      "supporting_span": "(11) service performed in the employ of a foreign government...",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_8",
+      "conditions": "Service performed by student nurses",
+      "conclusion": "Student nurse service is excluded from 'employment' definition",
+      "supporting_span": "(13) service performed as a student nurse in the employ of a hospital or nurses' training school...",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_9",
+      "conditions": "Service performed for international organizations",
+      "conclusion": "International organization service is excluded from 'employment' definition",
+      "supporting_span": "(16) service performed in the employ of an international organization",
+      "constants": {}
+    },
+    {
+      "rule_id": "section_3306_c_rule_10",
+      "conditions": "Service performed by prisoners for U.S. Government",
+      "conclusion": "Prisoner labor service is excluded from 'employment' definition",
+      "supporting_span": "(21) service performed in the employ of the United States Government by a prisoner",
+      "constants": {}
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"unit_id": "section_68_b", "predicates": [{"predicate_name": "applicable_amount_for_joint_return", "predicate_type": "definition", "arguments": ["JointReturn", "decimal"], "description": "Defines the applicable amount for a joint return", "supporting_span": "(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),", "constants": {"decimal": "300000"}}, {"predicate_name": "applicable_amount_for_head_of_household", "predicate_type": "definition", "arguments": ["HeadOfHousehold", "decimal"], "description": "Defines the applicable amount for a head of household", "supporting_span": "(B) $275,000 in the case of a head of household (as defined in section 2(b)),", "constants": {"decimal": "275000"}}, {"predicate_name": "applicable_amount_for_unmarried_individual", "predicate_type": "definition", "arguments": ["MarriedIndividual", "decimal"], "description": "Defines the applicable amount for an unmarried individual", "supporting_span": "(C) $250,000 in the case of an individual who is not married and who is not a surviving spouse or head of household,", "constants": {"decimal": "250000"}}, {"predicate_name": "applicable_amount_for_separate_return", "predicate_type": "definition", "arguments": ["SeparateReturn", "decimal"], "description": "Defines the applicable amount for a separate return", "supporting_span": "(D) 1/2 the amount applicable under subparagraph (A) in the case of a married individual filing a separate return.", "constants": {"decimal": "150000"}}]  
+
+
+
+
+
+
+
+
+}

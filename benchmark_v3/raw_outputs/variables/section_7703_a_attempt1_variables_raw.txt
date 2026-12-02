@@ -1,0 +1,10 @@
+{"unit_id": "section_7703_a", "variables": [{"variable_name": "TaxableYear", "description": "The taxable year of an individual.", "supporting_span": "the close of his taxable year"}, {"variable_name": "SpouseDeathTime", "description": "The time of the spouse's death during the taxable year.", "supporting_span": "as of the time of such death"}, {"variable_name": "LegalSeparationDecree", "description": "A decree of divorce or separate maintenance under which an individual is legally separated.", "supporting_span": "legally separated from his spouse under a decree of divorce or of separate maintenance"}]  
+
+
+
+
+
+
+
+
+}

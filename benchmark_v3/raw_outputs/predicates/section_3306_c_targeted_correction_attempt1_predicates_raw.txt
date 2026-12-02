@@ -1,0 +1,65 @@
+Here is the structured list of predicates based on the statute and variables provided, ensuring compliance with the critical rule of separating conditions and outcomes:
+
+---
+
+### **Predicates for Employment Definition**
+1. **is_employment**  
+   - **Description**: Determines if a service qualifies as "employment" under the general definition, excluding exceptions.  
+   - **Condition**: The service does not fall under any of the listed exceptions (e.g., agricultural labor, domestic service, etc.).  
+
+2. **is_agricultural_labor**  
+   - **Description**: Indicates the service is agricultural labor, which is excluded from employment unless conditions are met.  
+   - **Condition**: The service involves agricultural labor (e.g., farming, livestock).  
+
+3. **paid_cash_remuneration_of_20000**  
+   - **Description**: Checks if the employer paid remuneration of $20,000 or more in cash to individuals in agricultural labor.  
+   - **Condition**: The `CashRemuneration` variable meets or exceeds $20,000.  
+
+4. **employed_5_individuals_on_10_days**  
+   - **Description**: Verifies if the employer employed 5 or more individuals on 10 distinct days in the calendar year.  
+   - **Condition**: The `EmploymentDays` variable indicates 10 days with 5+ individuals.  
+
+5. **is_domestic_service**  
+   - **Description**: Indicates the service is domestic (e.g., housekeeping), which is excluded unless conditions are met.  
+   - **Condition**: The service involves domestic labor (e.g., cleaning, caregiving).  
+
+6. **paid_cash_remuneration_of_1000**  
+   - **Description**: Checks if the employer paid remuneration of $1,000 or more in cash for domestic service.  
+   - **Condition**: The `CashRemuneration` variable meets or exceeds $1,000.  
+
+7. **is_family_service**  
+   - **Description**: Indicates the service is performed by family members (e.g., spouse, child).  
+   - **Condition**: The service involves family relationships (e.g., son, daughter, spouse).  
+
+8. **is_service_by_us_government**  
+   - **Description**: Determines if the service is performed for the U.S. government.  
+   - **Condition**: The service is contracted or funded by federal, state, or local government entities.  
+
+9. **is_service_by_state_or_local_entity**  
+   - **Description**: Indicates the service is performed by a state or local political subdivision.  
+   - **Condition**: The service is for a state or local government entity.  
+
+10. **is_service_by_school_or_college**  
+    - **Description**: Verifies if the service is performed by an educational institution (e.g., school, university).  
+    - **Condition**: The service is tied to a school, college, or university.  
+
+11. **is_service_by_foreign_government**  
+    - **Description**: Indicates the service is performed for a foreign government.  
+    - **Condition**: The service is contracted or funded by a foreign government.  
+
+12. **is_service_by_international_organization**  
+    - **Description**: Determines if the service is performed for an international organization.  
+    - **Condition**: The service is for an entity like the UN, WHO, or similar.  
+
+13. **is_service_by_penal_institution**  
+    - **Description**: Indicates the service is performed by an individual in a penal institution.  
+    - **Condition**: The service is conducted by someone incarcerated or under correctional supervision.  
+
+---
+
+### **Key Relationships**
+- **is_employment** is the default outcome unless an exception applies.  
+- Exceptions (e.g., agricultural labor, domestic service) are excluded from employment **unless** their specific conditions (e.g., `paid_cash_remuneration_of_20000`, `employed_5_individuals_on_10_days`) are met.  
+- Each condition is a separate predicate, ensuring no bundling of conditions and outcomes.  
+
+This structure adheres to the critical rule by isolating conditions (e.g., `paid_cash_remuneration_of_20000`) and outcomes (e.g., `is_employment`) into distinct predicates.

@@ -1,0 +1,10 @@
+{"unit_id": "section_3306_c", "variables": [{"variable_name": "Employment", "description": "Service performed by an employee for the person employing him within the United States", "supporting_span": "the term \"employment\" means any service, of whatever nature,"}, {"variable_name": "EmploymentOutsideUS", "description": "Service performed outside the United States by a U.S. citizen for an American employer", "supporting_span": "performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer"}, {"variable_name": "AgriculturalLabor", "description": "Labor in agriculture", "supporting_span": "agricultural labor"}, {"variable_name": "CashRemuneration", "description": "Remuneration paid in cash", "supporting_span": "paid remuneration in cash"}, {"variable_name": "EmploymentPeriod", "description": "Calendar year or preceding calendar year", "supporting_span": "during the calendar year or the preceding calendar year"}, {"variable_name": "EmploymentDuration", "description": "Number of days employed in agricultural labor", "supporting_span": "on each of some 10 days during the calendar year or the preceding calendar year"}, {"variable_name": "IndividualsEmployed", "description": "Number of individuals employed in agricultural labor", "supporting_span": "employed in agricultural labor (including labor performed by an alien referred to in subparagraph (B)) for some portion of the day"}, {"variable_name": "AlienAgriculturalLabor", "description": "Alien performing agricultural labor", "supporting_span": "labor performed by an alien referred to in subparagraph (B)"}]  
+
+
+
+
+
+
+
+
+}

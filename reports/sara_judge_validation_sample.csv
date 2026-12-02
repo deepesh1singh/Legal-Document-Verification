@@ -1,0 +1,357 @@
+﻿sample_id,section,gold_rule_id,llm_rule_id,gold_rule,llm_rule,gold_span,llm_span,human_rule_similarity,human_span_similarity,human_notes
+S01,section_7703_a,section_7703_a_rule_2,section_7703_rule_1,"CONDITIONS (all must hold):
+  1. last_day_year(Taxy, Last_day_year)
+  2. first_day_year(Taxy, First_day_year)
+  3. Taxy1 is Taxy + 1
+  4. first_day_year(Taxy1, First_day_next_year)
+  5. marriage_(Marriage)
+  6. agent_(Marriage, Taxp)
+  7. agent_(Marriage, Spouse)
+  8. Taxp \== Spouse
+  9. ((NOT start_(Marriage, _) AND Start_marriage = First_day_year) OR start_(Marriage, Start_marriage))
+  10. is_before(Start_marriage, Last_day_year)
+  11. (IF (death_(Death_spouse) AND agent_(Death_spouse, Spouse) AND start_(Death_spouse, S13) AND is_before(First_day_year, S13) AND is_before(S13, Last_day_year)) THEN (is_before(Start_marriage, S13) AND (NOT end_(Marriage, _) OR (end_(Marriage, End_time) AND is_before(S13, End_time)))) ELSE (IF NOT end_(Marriage, _) THEN (IF (death_(Spouse_dies) AND agent_(Spouse_dies, Spouse)) THEN (start_(Spouse_dies, End_time) AND is_before(First_day_next_year, End_time)) ELSE true) ELSE (end_(Marriage, End_time) AND is_before(First_day_next_year, End_time))))
+CONCLUSION: s7703_a_1(Taxp, Spouse, Marriage, S13, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. NOT is_legally_separated(I, D)
+CONCLUSION: is_married_as_of_taxable_year(I, Y)
+CONSTANTS: none",(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and,(1) the determination of whether an individual is married shall be made as of the close of his taxable year; except that if his spouse dies during his taxable year such determination shall be made as of the time of such death; and,,,
+S02,section_63_c,section_63_c_rule_11,section_63_c_rule_1,"CONDITIONS (all must hold):
+  1. s63_f(Taxp, Addsd, Taxy)
+CONCLUSION: s63_c_3(Taxp, Addsd, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. basic_standard_deduction_defined(BasicStandardDeduction)
+CONCLUSION: standard_deduction_defined(StandardDeduction)
+CONSTANTS: threshold = $3,000; rate = 200 percent","(3) Additional standard deduction for aged and blind For purposes of paragraph (1), the additional standard deduction is the sum of each additional amount to which the taxpayer is entitled under subsection (f).","the term ""standard deduction"" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",,,
+S03,section_3306_c,section_3306_c_rule_11,section_3306_c_rule_1,"CONDITIONS (all must hold):
+  1. service_(Service)
+  2. agent_(Service, Employee)
+  3. patient_(Service, Employer)
+  4. (is_child_of(Employer, Employee, _, _) OR (marriage_(Marriage) AND agent_(Marriage, Employer) AND agent_(Marriage, Employee) AND Employer \== Employee AND start_(Marriage, Time_start) AND is_before(Time_start, Workday) AND (NOT end_(Marriage, _) OR (end_(Marriage, Time_end) AND is_before(Workday, Time_end)))))
+CONCLUSION: s3306_c_5_A(Service, Employee, Employer, Workday)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. employment_within_us(Employment)
+  2. NOT employment_excludes_agricultural_labor(Employment)
+CONCLUSION: employment_defined_by_section(Employment, ""section 3306(c)"")
+CONSTANTS: string = section 3306(c)","(A) service performed by an individual in the employ of his son, daughter, or spouse;","For purposes of this chapter, the term ""employment"" means any service, of whatever nature,",,,
+S04,section_63_f,section_63_f_rule_7,section_63_f_rule_2,"CONDITIONS (all must hold):
+  1. s7703(Taxp, Spouse, _, Taxy)
+  2. blindness_(Spouse_is_blind)
+  3. agent_(Spouse_is_blind, Spouse)
+  4. start_(Spouse_is_blind, Start_time)
+  5. last_day_year(Taxy, Last_day_year)
+  6. is_before(Start_time, Last_day_year)
+  7. s151_b_applies(Taxp, Spouse, Taxy)
+CONCLUSION: s63_f_2_B(Taxp, Spouse, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_blind_individual(Taxpayer)
+CONCLUSION: aged_or_blind_additional_amount(Taxpayer,600)
+CONSTANTS: amount = 600",(B) for the spouse of the taxpayer if the spouse is blind as of the close of the taxable year and an additional exemption is allowable to the taxpayer for such spouse under section 151(b).,The taxpayer shall be entitled to an additional amount of $600- for himself if he is blind at the close of the taxable year,,,
+S05,section_3306_a,section_3306_a_rule_2,section_3306_a_rule_1,"CONDITIONS (all must hold):
+  1. (s3306_a_1_A(Employer, Caly, _) OR s3306_a_1_B(Employer, _, _, Caly))
+CONCLUSION: s3306_a_1(Employer, Caly)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. paid_wages_amount(Employer, 1500)
+CONCLUSION: is_employer(Employer)
+CONSTANTS: threshold = 1500","(1) In general The term ""employer"" means, with respect to any calendar year, any person who-","The term ""employer"" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",,,
+S06,section_152_c,section_152_c_rule_10,section_152_c_rule_5,"CONDITIONS (all must hold):
+  1. ((birth_(Individual_is_born) AND agent_(Individual_is_born, Dependent) AND start_(Individual_is_born, Individual_dob) AND birth_(Taxpayer_is_born) AND agent_(Taxpayer_is_born, Taxp) AND start_(Taxpayer_is_born, Taxpayer_dob) AND is_before(Taxpayer_dob, Individual_dob)) OR (NOT (birth_(Someone_is_born) AND (agent_(Someone_is_born, Dependent) OR agent_(Someone_is_born, Dependent))) AND is_descendent_of(Dependent, Taxp, _, _)))
+  2. (birth_(Individual_is_born) OR son_(Individual_is_born) OR daughter_(Individual_is_born))
+  3. agent_(Individual_is_born, Dependent)
+  4. start_(Individual_is_born, Individual_dob)
+  5. last_day_year(Taxy, Last_day_year)
+  6. duration(Individual_dob, Last_day_year, Age_individual)
+  7. Taxy_25 is Taxy + 25
+  8. last_day_year(Taxy_25, Last_day_year_25)
+  9. duration(Last_day_year, Last_day_year_25, Duration_25_years)
+  10. Age_individual =< Duration_25_years
+CONCLUSION: s152_c_3(Dependent, Taxp, Taxy)
+CONSTANTS: years = 25","CONDITIONS (all must hold):
+  1. is_child_or_descendant_of_child(QualifyingChild)
+CONCLUSION: is_qualifying_child(QualifyingChild)
+CONSTANTS: none","(3) Age requirements For purposes of paragraph (1)(C), an individual meets the requirements of this paragraph if such individual is younger than the taxpayer claiming such individual as a qualifying child and is less than 25 years old at the end of the taxable year.","such individual is a child of the taxpayer or a descendant of such a child, or",,,
+S07,section_152_b,section_152_b_rule_3,section_152_b_rule_1,"CONDITIONS (all must hold):
+  1. s7703(Dependent, Spouse, _, Taxy)
+  2. joint_return_(S21)
+  3. agent_(S21, Dependent)
+  4. agent_(S21, Spouse)
+  5. first_day_year(Taxy, First_day_year)
+  6. start_(S21, First_day_year)
+  7. last_day_year(Taxy, Last_day_year)
+  8. end_(S21, Last_day_year)
+CONCLUSION: s152_b_2(Dependent, S21, Spouse, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_dependent_of_taxpayer(D, T, TY)
+CONCLUSION: is_treated_as_no_dependents(D, TY)
+CONSTANTS: none",(2) Married dependents An individual shall not be treated as a dependent of a taxpayer under subsection (a) if such individual has made a joint return with the individual's spouse for the taxable year beginning in the calendar year in which the taxable year of the taxpayer begins.,"If an individual is a dependent of a taxpayer for any taxable year of such taxpayer beginning in a calendar year, such individual shall be treated as having no dependents for any taxable year of such individual beginning in such calendar year.",,,
+S08,section_3306_c,section_3306_c_rule_22,section_3306_c_rule_6,"CONDITIONS (all must hold):
+  1. service_(Service)
+  2. patient_(Service, Employer)
+  3. international_organization_(Employer_is_international_organization)
+  4. agent_(Employer_is_international_organization, Employer)
+CONCLUSION: s3306_c_16(Service, Employer)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. NOT domestic_service_excluded(Employment)
+  2. NOT employment_excludes_agricultural_labor(Employment)
+CONCLUSION: employment_defined_by_section(Employment, ""section 3306(c)"")
+CONSTANTS: string = section 3306(c)",(16) service performed in the employ of an international organization;,"domestic service in a private home, local college club, or local chapter of a college fraternity or soror than $1,000 or more to individuals employed in such domestic service in the calendar year or the preceding calendar year",,,
+S09,section_152_c,section_152_c_rule_8,section_152_c_rule_5,"CONDITIONS (all must hold):
+  1. is_child_of(Childc2a, Taxp, Start_child, End_child)
+  2. ((Dependent = Childc2a AND Start_relationship = Start_child AND End_relationship = End_child) OR (Dependent \== Childc2a AND is_descendent_of(Dependent, Childc2a, Start_relationship, End_relationship)))
+CONCLUSION: s152_c_2_A(Dependent, Taxp, Childc2a, Start_relationship, End_relationship)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_child_or_descendant_of_child(QualifyingChild)
+CONCLUSION: is_qualifying_child(QualifyingChild)
+CONSTANTS: none","(A) a child of the taxpayer or a descendant of such a child, or","such individual is a child of the taxpayer or a descendant of such a child, or",,,
+S10,section_63_c,section_63_c_rule_9,section_63_c_rule_1,"CONDITIONS (all must hold):
+  1. s2_b(Taxp, _, Taxy)
+  2. (s63_c_7_i(Taxy, Bassd) OR (NOT s63_c_7_i(Taxy, _) AND Bassd is 4400))
+CONCLUSION: s63_c_2_B(Taxp, Taxy, Bassd)
+CONSTANTS: amount = 4400","CONDITIONS (all must hold):
+  1. basic_standard_deduction_defined(BasicStandardDeduction)
+CONCLUSION: standard_deduction_defined(StandardDeduction)
+CONSTANTS: threshold = $3,000; rate = 200 percent","(B) $4,400 in the case of a head of household (as defined in section 2(b)), or","the term ""standard deduction"" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",,,
+S11,section_2_b,section_2_b_rule_3,section_2_b_rule_1,"CONDITIONS (all must hold):
+  1. first_day_year(Taxy, First_day_year)
+  2. last_day_year(Taxy, Last_day_year)
+  3. residence_(Taxpayer_residence)
+  4. agent_(Taxpayer_residence, Taxp)
+  5. patient_(Taxpayer_residence, Household)
+  6. (IF start_(Taxpayer_residence, Start_taxpayer_residence) THEN is_before(Start_taxpayer_residence, First_day_year) ELSE NOT start_(Taxpayer_residence, _))
+  7. (IF end_(Taxpayer_residence, End_taxpayer_residence) THEN is_before(Last_day_year, End_taxpayer_residence) ELSE NOT end_(Taxpayer_residence, _))
+  8. s7703_b_2(Taxp, Household, _, Taxy)
+  9. residence_(Individual_residence)
+  10. agent_(Individual_residence, Dependent)
+  11. patient_(Individual_residence, Household)
+  12. ((NOT start_(Individual_residence, _) AND Start_individual_residence = First_day_year) OR start_(Individual_residence, Start_individual_residence))
+  13. ((NOT end_(Individual_residence, _) AND End_individual_residence = Last_day_year) OR end_(Individual_residence, End_individual_residence))
+  14. duration(Start_individual_residence, End_individual_residence, Duration_individual_residence)
+  15. duration(First_day_year, Last_day_year, Taxy_duration)
+  16. Half_year_duration is Taxy_duration rdiv 2
+  17. Duration_individual_residence >= Half_year_duration
+  18. (s2_b_1_A_i(Taxp, Dependent, Taxy) OR s2_b_1_A_ii(Taxp, Dependent, Taxy))
+CONCLUSION: s2_b_1_A(Taxp, Household, Dependent, Taxy)
+CONSTANTS: divisor = 2","CONDITIONS (all must hold):
+  1. NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)
+  2. NOT is_surviving_spouse(HeadOfHousehold, TaxableYear)
+  3. maintains_household(HeadOfHousehold, TaxableYear)
+CONCLUSION: is_head_of_household(HeadOfHousehold, TaxableYear)
+CONSTANTS: none","(A) maintains as his home a household which constitutes for more than one-half of such taxable year the principal place of abode, as a member of such household, of-","An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",,,
+S12,section_1_b,section_1_b_rule_4,section_1_b_rule_2,"CONDITIONS (all must hold):
+  1. Taxinc =< 127500
+  2. 76400 < Taxinc
+  3. Tax is round(17544 + (Taxinc - 76400) * 0.31)
+CONCLUSION: s1_b_iii(Taxinc, Tax)
+CONSTANTS: threshold_low = 76400; threshold_high = 127500; base_amount = 17544; excess_over = 76400; rate = 0.31","CONDITIONS (all must hold):
+  1. taxable_income_amount(TaxableIncome, decimal)
+  2. taxable_income_amount(TaxableIncome, decimal) > 29600
+  3. taxable_income_amount(TaxableIncome, decimal) =< 76400
+CONCLUSION: tax_rate_28_percent(TaxRate28Percent)
+CONSTANTS: threshold_low = 29600; threshold_high = 76400; base_amount = 4440","(iii) $17,544, plus 31% of the excess over $76,400 if the taxable income is over $76,400 but not over $127,500;","$4,440, plus 28% of the excess over $29,600 if the taxable income is over $29,600 but not over $76,400",,,
+S13,section_2_b,section_2_b_rule_9,section_2_b_rule_7,"CONDITIONS (all must hold):
+  1. marriage_(Marriage)
+  2. agent_(Marriage, Taxp)
+  3. agent_(Marriage, Spouse)
+  4. Taxp \== Spouse
+  5. legal_separation_(S98)
+  6. patient_(S98, Marriage)
+  7. (agent_(S98, ""decree of divorce"") OR agent_(S98, ""decree of separate maintenance""))
+  8. start_(S98, Divorce_time)
+  9. last_day_year(Taxy, Last_day_year)
+  10. is_before(Divorce_time, Last_day_year)
+CONCLUSION: s2_b_2_A(Taxp, Spouse, S98, Marriage, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_legally_separated(HeadOfHousehold, TaxableYear)
+CONCLUSION: NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)
+CONSTANTS: none","For purposes of this paragraph, an individual shall be considered as maintaining a household only if over half of the cost of maintaining the household during the taxable year is furnished by such individual. (2) Determination of status Notwithstanding paragraph (1), (A) an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married;",an individual who is legally separated from his spouse under a decree of divorce or of separate maintenance shall not be considered as married,,,
+S14,section_68_b,section_68_b_rule_4,section_68_b_rule_1,"CONDITIONS (all must hold):
+  1. NOT s7703(Taxp, _, _, Taxy)
+  2. NOT s2_a(Taxp, _, Taxy)
+  3. NOT s2_b(Taxp, _, Taxy)
+  4. amount(""C"", Aa)
+CONCLUSION: s68_b_1_C(Taxp, Aa, Taxy)
+CONSTANTS: amount_C = 250000","CONDITIONS (all must hold):
+  1. is_joint_return(JointReturn)
+  2. is_surviving_spouse(SurvivingSpouse)
+CONCLUSION: applicable_amount_for_case(ApplicableAmount)
+CONSTANTS: amount = 300000","(C) $250,000 in the case of an individual who is not married and who is not a surviving spouse or head of household, and","(A) $300,000 in the case of a joint return or a surviving spouse (as defined in section 2(a)),",,,
+S15,section_3306_c,section_3306_c_rule_12,section_3306_c_rule_5,"CONDITIONS (all must hold):
+  1. service_(Service)
+  2. agent_(Service, Employee)
+  3. patient_(Service, Employer)
+  4. is_child_of(Employee, Employer, _, _)
+  5. birth_(Birth_employee)
+  6. agent_(Birth_employee, Employee)
+  7. start_(Birth_employee, Date_of_birth)
+  8. split_string(Date_of_birth, ""-"", """", [Dob_y, Dob_m, Dob_d])
+  9. Day_offset is Dob_d + 7671
+  10. date_time_stamp(date(Dob_y, Dob_m, Day_offset, 0, 0, 0, 0, -, -), Stamp_21)
+  11. split_string(Workday, ""-"", """", [Year, Month, Day1])
+  12. date_time_stamp(date(Year, Month, Day1, 0, 0, 0, 0, -, -), Stamp_day)
+  13. Stamp_21 > Stamp_day
+CONCLUSION: s3306_c_5_B(Service, Employee, Employer, Workday)
+CONSTANTS: addend = 7671","CONDITIONS (all must hold):
+  1. NOT agricultural_labor_not_performed_by_alien(Employment)
+  2. NOT employment_excludes_agricultural_labor(Employment)
+CONCLUSION: employment_defined_by_section(Employment, ""section 3306(c)"")
+CONSTANTS: string = section 3306(c)",(B) service performed by a child under the age of 21 in the employ of his father or mother;,such labor is not agricultural labor performed by an individual who is an alien admitted to the United States to perform agricultural labor pursuant to sections 214(c) and 101(a)(15)(H) of the Immigration and Nationality Act,,,
+S16,section_2_b,section_2_b_rule_5,section_2_b_rule_1,"CONDITIONS (all must hold):
+  1. s7703(Dependent, _, _, Taxy)
+CONCLUSION: s2_b_1_A_i_I(Dependent, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. NOT is_married_at_close_of_year(HeadOfHousehold, TaxableYear)
+  2. NOT is_surviving_spouse(HeadOfHousehold, TaxableYear)
+  3. maintains_household(HeadOfHousehold, TaxableYear)
+CONCLUSION: is_head_of_household(HeadOfHousehold, TaxableYear)
+CONSTANTS: none","(I) is married at the close of the taxpayer's taxable year, and","An individual shall be considered a head of a household if, and only if, such individual is not married at the close of his taxable year, is not a surviving spouse (as defined in subsection (a)), and either-",,,
+S17,section_3306_a,section_3306_a_rule_10,section_3306_a_rule_1,"CONDITIONS (all must hold):
+  1. findall((Employee, Service), (s3306_c(Service, Person, Employee, Day, _) AND (purpose_(Service, ""agricultural labor"") OR type_(Service, ""agricultural labor""))), Employee_x_service)
+  2. findall(Employee, member((Employee, _), Employee_x_service), Employees)
+  3. findall(Labor, member((_, Labor), Employee_x_service), Agricultural_labor)
+  4. list_to_set(Employees, Individuals)
+  5. length(Individuals, Num_employees)
+  6. Num_employees >= 5
+CONCLUSION: s3306_a_2_is_day_of_employment(Person, Individuals, Agricultural_labor, Day)
+CONSTANTS: threshold = 5","CONDITIONS (all must hold):
+  1. paid_wages_amount(Employer, 1500)
+CONCLUSION: is_employer(Employer)
+CONSTANTS: threshold = 1500","(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least 5 individuals in employment in agricultural labor for some portion of the day.","The term ""employer"" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",,,
+S18,section_63_c,section_63_c_rule_2,section_63_c_rule_1,"CONDITIONS (all must hold):
+  1. (s63_c_6(Taxp, Taxy, Standed) OR (NOT s63_c_6(Taxp, Taxy, _) AND s63_c_1_A(Taxp, Taxy, Bassd) AND s63_c_1_B(Taxp, Taxy, Addsd) AND Standed is Bassd + Addsd))
+CONCLUSION: s63_c_1(Taxp, Taxy, Standed)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. basic_standard_deduction_defined(BasicStandardDeduction)
+CONCLUSION: standard_deduction_defined(StandardDeduction)
+CONSTANTS: threshold = $3,000; rate = 200 percent","(1) In general Except as otherwise provided in this subsection, the term ""standard deduction"" means the sum of-","the term ""standard deduction"" means the sum of- (A) the basic standard deduction, and (B) the additional standard deduction.",,,
+S19,section_7703_b,section_7703_b_rule_4,section_7703_b_rule_1,"CONDITIONS (all must hold):
+  1. residence_(Spouse_lives_in_household)
+  2. agent_(Spouse_lives_in_household, Spouse)
+  3. patient_(Spouse_lives_in_household, Household)
+  4. start_(Spouse_lives_in_household, Time_start)
+  5. is_before(Time_start, Day)
+  6. (NOT end_(Spouse_lives_in_household, _) OR (end_(Spouse_lives_in_household, Time_end) AND is_before(Day, Time_end)))
+CONCLUSION: s7703_b_3_is_member_of_household(Spouse, Household, Day)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_married_individual(MarriedIndividual)
+  2. furnishes_over_one_half_cost_of_maintaining_household(FurnishesOverOneHalfCostOfMaintainingHousehold)
+  3. spouse_not_member_of_household(SpouseNotMemberOfHousehold)
+CONCLUSION: not_considered_married(MarriedIndividual)
+CONSTANTS: none","(3) during the last 6 months of the taxable year, such individual's spouse is not a member of such household,","(1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,",,,
+S20,section_7703_b,section_7703_b_rule_5,section_7703_b_rule_1,"CONDITIONS (all must hold):
+  1. s7703_a(Taxp, Spouse, _, Taxy)
+  2. findall(Day_offset, (between(2, 185, Day_offset) AND date_time_stamp(date(Taxy, 7, Day_offset, 0, 0, 0, 0, -, -), Stamp) AND format_time(atom(Day), ""%Y-%m-%d"", Stamp) AND s7703_b_3_is_member_of_household(Spouse, Household, Day)), Days_membership)
+  3. length(Days_membership, Num_days)
+  4. Num_days == 0
+CONCLUSION: s7703_b_3(Taxp, Spouse, Household, Taxy)
+CONSTANTS: range_start = 2; range_end = 185; value = 0","CONDITIONS (all must hold):
+  1. is_married_individual(MarriedIndividual)
+  2. furnishes_over_one_half_cost_of_maintaining_household(FurnishesOverOneHalfCostOfMaintainingHousehold)
+  3. spouse_not_member_of_household(SpouseNotMemberOfHousehold)
+CONCLUSION: not_considered_married(MarriedIndividual)
+CONSTANTS: none","(3) during the last 6 months of the taxable year, such individual's spouse is not a member of such household,","(1) an individual who is married (within the meaning of subsection (a)) and who files a separate return maintains as his home a household which constitutes for more than one-half of the taxable year the principal place of abode of a child with respect to whom such individual is entitled to a deduction for the taxable year under section 151,",,,
+S21,section_1_c,section_1_c_rule_3,section_1_c_rule_2,"CONDITIONS (all must hold):
+  1. Taxinc =< 53500
+  2. 22100 < Taxinc
+  3. Tax is round(3315 + (Taxinc - 22100) * 0.28)
+CONCLUSION: s1_c_ii(Taxinc, Tax)
+CONSTANTS: threshold_low = 22100; threshold_high = 53500; base_amount = 3315; excess_over = 22100; rate = 0.28","CONDITIONS (all must hold):
+  1. taxable_income_amount(Individual, TaxableIncomeAmount)
+  2. TaxableIncomeAmount =< 53500
+  3. NOT TaxableIncomeAmount =< 22100
+CONCLUSION: tax_liability_for_individual(Individual, TaxableIncomeAmount, TaxRate28Percent)
+CONSTANTS: threshold_low = 22100; threshold_high = 53500; base_amount = 3315","(ii) $3,315, plus 28% of the excess over $22,100 if the taxable income is over $22,100 but not over $53,500;","$3,315, plus 28% of the excess over $22,100 if the taxable income is over $22,100 but not over $53,500",,,
+S22,section_1_b,section_1_b_rule_5,section_1_b_rule_4,"CONDITIONS (all must hold):
+  1. Taxinc =< 250000
+  2. 127500 < Taxinc
+  3. Tax is round(33385 + (Taxinc - 127500) * 0.36)
+CONCLUSION: s1_b_iv(Taxinc, Tax)
+CONSTANTS: threshold_low = 127500; threshold_high = 250000; base_amount = 33385; excess_over = 127500; rate = 0.36","CONDITIONS (all must hold):
+  1. taxable_income_amount(TaxableIncome, decimal)
+  2. taxable_income_amount(TaxableIncome, decimal) > 127500
+  3. taxable_income_amount(TaxableIncome, decimal) =< 250000
+CONCLUSION: tax_rate_36_percent(TaxRate36Percent)
+CONSTANTS: threshold_low = 127500; threshold_high = 250000; base_amount = 33385","(iv) $33,385, plus 36% of the excess over $127,500 if the taxable income is over $127,500 but not over $250,000;","$33,385, plus 36% of the excess over $127,500 if the taxable income is over $127,500 but not over $250,000",,,
+S23,section_151_b,section_151_b_rule_4,section_151_b_rule_2,"CONDITIONS (all must hold):
+  1. s151_b_applies(Taxp, Spouse, Taxy)
+  2. s151_d(Taxp, Ea, Taxy)
+CONCLUSION: s151_b(Taxp, Spouse, Ea, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. NOT is_married_individual(Taxpayer)
+  2. has_no_gross_income(Spouse)
+  3. is_not_dependent_of_another(Spouse)
+CONCLUSION: exemption_amount_for_spouse(Spouse)
+CONSTANTS: none","(b) Taxpayer and spouse An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.","An exemption of the exemption amount for the taxpayer; and an additional exemption of the exemption amount for the spouse of the taxpayer if a joint return is not made by the taxpayer and his spouse, and if the spouse, for the calendar year in which the taxable year of the taxpayer begins, has no gross income and is not the dependent of another taxpayer.",,,
+S24,section_3306_a,section_3306_a_rule_8,section_3306_a_rule_2,"CONDITIONS (all must hold):
+  1. s3306_b(Wages, Remuneration, Service, Person, _, _, _, _)
+  2. start_(Remuneration, Time)
+  3. last_day_year(Year, Last_day_year)
+  4. is_before(Time, Last_day_year)
+  5. first_day_year(Year, First_day_year)
+  6. is_before(First_day_year, Time)
+  7. purpose_(Service, ""agricultural labor"")
+CONCLUSION: s3306_a_2_is_wages(Person, Year, Remuneration, Wages, Service)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. paid_wages_for_agricultural_labor(Employer, 20000)
+CONCLUSION: is_employer(Employer)
+CONSTANTS: threshold = 20000","(A) during any calendar quarter in the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or","In the case of agricultural labor, the term ""employer"" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",,,
+S25,section_2_a,section_2_a_rule_5,section_2_a_rule_1,"CONDITIONS (all must hold):
+  1. (s2_a_2_A(Taxp, _, Previous_marriage, _, Taxy) OR NOT s2_a_2_B(Taxp, Spouse, Taxy))
+CONCLUSION: s2_a_2(Taxp, Spouse, Previous_marriage, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_surviving_spouse_trigger(Taxpayer, SurvivingSpouse)
+CONCLUSION: is_eligible_for_joint_return(Taxpayer, JointReturnEligibility)
+CONSTANTS: none","(2) Limitations Notwithstanding paragraph (1), for purposes of section 1 a taxpayer shall not be considered to be a surviving spouse-","For purposes of section 1, the term ""surviving spouse"" means a taxpayer- (A) whose spouse died during either of the two years immediately preceding the taxable year, and (B) who maintains as his home a household which constitutes for the taxable year the principal place of abode (as a member of such household) of a dependent (i) who (within the meaning of section 152) is a son, stepson, daughter, or stepdaughter of the taxpayer, and (ii) with respect to whom the taxpayer is entitled to a deduction for the taxable year under section 151.",,,
+S26,section_63_d,section_63_d_rule_2,section_63_d_rule_2,"CONDITIONS (all must hold):
+  1. s151(Taxp, _, _, Ded151, Taxy)
+CONCLUSION: s63_d_2(Taxp, Ded151, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. NOT personal_exemption_deduction_excluded(PersonalExemptions)
+CONCLUSION: is_itemized_deduction_excluded(ItemizedDeductions)
+CONSTANTS: none","(1) the deductions allowable in arriving at adjusted gross income, and (2) the deduction for personal exemptions provided by section 151.",the deduction for personal exemptions provided by section 151,,,
+S27,section_152_c,section_152_c_rule_1,section_152_c_rule_5,"CONDITIONS (all must hold):
+  1. s152_c_1(Dependent, Taxp, Taxy)
+CONCLUSION: s152_c(Dependent, Taxp, Taxy)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_child_or_descendant_of_child(QualifyingChild)
+CONCLUSION: is_qualifying_child(QualifyingChild)
+CONSTANTS: none",(c) Qualifying child For purposes of this section-,"such individual is a child of the taxpayer or a descendant of such a child, or",,,
+S28,section_1_a,section_1_a_rule_2,section_1_a_rule_1,"CONDITIONS (all must hold):
+  1. s7703(Taxp, Spouse, _, Taxy)
+  2. joint_return_(S4)
+  3. agent_(S4, Taxp)
+  4. agent_(S4, Spouse)
+  5. first_day_year(Taxy, First_day)
+  6. last_day_year(Taxy, Last_day)
+  7. start_(S4, First_day)
+  8. end_(S4, Last_day)
+  9. NOT (nonresident_alien_(someone_is_nra) AND (agent_(someone_is_nra, Taxp) OR agent_(someone_is_nra, Spouse)) AND ((NOT start_(someone_is_nra, _) AND Start_time = First_day) OR start_(someone_is_nra, Start_time)) AND ((NOT end_(someone_is_nra, _) AND End_time = Last_day) OR end_(someone_is_nra, End_time)) AND is_before(Start_time, Last_day) AND is_before(First_day, End_time))
+  10. s63(Taxp, Taxy, Taxinc)
+  11. s1_a_tax(Taxinc, Tax)
+CONCLUSION: s1_a_1(Taxp, S4, Spouse, Taxy, Taxinc, Tax)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_married_individual(MarriedIndividual)
+CONCLUSION: taxable_income_amount(TaxableIncomeAmount)
+CONSTANTS: threshold = 36900","There is hereby imposed on the taxable income of- (1) every married individual (as defined in section 7703) who makes a single return jointly with his spouse, and","taxable income is not over $36,900",,,
+S29,section_152_d,section_152_d_rule_6,section_152_d_rule_1,"CONDITIONS (all must hold):
+  1. (s152_d_2_A(Dependent, Taxp, Start_day, End_day) OR s152_d_2_B(Dependent, Taxp, Start_day, End_day) OR s152_d_2_C(Dependent, Taxp, Start_day, End_day) OR s152_d_2_D(Dependent, Taxp, Start_day, End_day) OR s152_d_2_E(Dependent, Taxp, _, Start_day, End_day) OR s152_d_2_F(Dependent, Taxp, _, Start_day, End_day) OR s152_d_2_G(Dependent, Taxp, Start_day, End_day) OR s152_d_2_H(Dependent, Taxp, Taxy, _, Start_day, End_day))
+CONCLUSION: s152_d_2(Dependent, Taxp, Taxy, Start_day, End_day)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. is_qualifying_relative(Individual, Taxpayer)
+CONCLUSION: qualifying_relative_definition(Individual, Taxpayer)
+CONSTANTS: none",(2) Relationship,"The term ""qualifying relative"" means, with respect to any taxpayer for any taxable year, an individual-",,,
+S30,section_3306_c,section_3306_c_rule_3,section_3306_c_rule_1,"CONDITIONS (all must hold):
+  1. agent_(Service, Employee)
+  2. patient_(Service, Employer)
+  3. ((country_(Location, Country) AND Country \== ""usa"") OR (NOT country_(Location, _) AND Location \== ""usa""))
+  4. NOT (unemployment_compensation_agreement_(Agreement) AND agent_(Agreement, ""usa"") AND agent_(Agreement, Location))
+  5. american_employer_(Employer_is_american_employer)
+  6. agent_(Employer_is_american_employer, Employer)
+  7. citizenship_(Employee_is_american)
+  8. agent_(Employee_is_american, Employee)
+  9. patient_(Employee_is_american, ""usa"")
+CONCLUSION: s3306_c_B(Service, Employer, Employee, Location)
+CONSTANTS: none","CONDITIONS (all must hold):
+  1. employment_within_us(Employment)
+  2. NOT employment_excludes_agricultural_labor(Employment)
+CONCLUSION: employment_defined_by_section(Employment, ""section 3306(c)"")
+CONSTANTS: string = section 3306(c)","(B) performed outside the United States (except in a contiguous country with which the United States has an agreement relating to unemployment compensation) by a citizen of the United States as an employee of an American employer, except-","For purposes of this chapter, the term ""employment"" means any service, of whatever nature,",,,

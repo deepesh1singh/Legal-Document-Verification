@@ -1,0 +1,161 @@
+{
+  "unit_id": "section_3306_a",
+  "section_id": "section_3306",
+  "unit_label": "3306(a)",
+  "statute_text": "\u00a73306. Definitions\n\n(a) Employer\n\n(1) In general\n\nThe term \"employer\" means, with respect to any calendar year, any person who-\n\n(A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or\n\n(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least one individual in employment for some portion of the day.\n\nFor purposes of this paragraph, there shall not be taken into account any wages paid to, or employment of, an employee performing domestic services referred to in paragraph (3).\n\n(2) Agricultural labor\n\nIn the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who-\n\n(A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or\n\n(B) on each of some 10 days during the calendar year or during the preceding calendar year, each day being in a different calendar week, employed at least 5 individuals in employment in agricultural labor for some portion of the day.\n\n(3) Domestic service\n\nIn the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term \"employer\" means, with respect to any calendar year, any person who during the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.\n\n(4) Special rule\n\nA person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.",
+  "variables": [],
+  "predicates": [
+    {
+      "predicate_name": "paid_wages_amount",
+      "predicate_type": "datatype",
+      "arguments": [
+        "Employer",
+        "decimal"
+      ],
+      "description": "Amount of wages paid by an employer.",
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "paid_wages_for_agricultural_labor",
+      "predicate_type": "status",
+      "arguments": [
+        "Employer",
+        "decimal"
+      ],
+      "description": "Employer paid wages for agricultural labor.",
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "wages_paid_for_agricultural_labor",
+      "predicate_type": "definition",
+      "arguments": [
+        "Employer",
+        "decimal"
+      ],
+      "description": "Amount of wages paid for agricultural labor.",
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_employer",
+      "predicate_type": "status",
+      "arguments": [
+        "Employer"
+      ],
+      "description": "A person is an employer if they meet the criteria in the statute.",
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_not_employer_for_other_services",
+      "predicate_type": "status",
+      "arguments": [
+        "Employer"
+      ],
+      "description": "A person treated as an employer under domestic service is not treated as an employer for other services unless they are also treated as an employer under (1) or (2).",
+      "supporting_span": "A person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_3306_a_rule_1",
+      "conditions": [
+        "paid_wages_amount(Employer, 1500)"
+      ],
+      "conclusion": "is_employer(Employer)",
+      "constants": {
+        "threshold": "1500"
+      },
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "explanation": "An employer is defined as a person who paid wages of $1,500 or more during the calendar year or the preceding calendar year."
+    },
+    {
+      "rule_id": "section_3306_a_rule_2",
+      "conditions": [
+        "paid_wages_for_agricultural_labor(Employer, 20000)"
+      ],
+      "conclusion": "is_employer(Employer)",
+      "constants": {
+        "threshold": "20000"
+      },
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "explanation": "An employer for agricultural labor is defined as a person who paid wages of $20,000 or more for agricultural labor during the calendar year or the preceding calendar year."
+    },
+    {
+      "rule_id": "section_3306_a_rule_3",
+      "conditions": [
+        "paid_wages_for_agricultural_labor(Employer, 1000)"
+      ],
+      "conclusion": "is_employer(Employer)",
+      "constants": {
+        "threshold": "1000"
+      },
+      "supporting_span": "In the case of domestic service in a private home, local college club, or local chapter of a college fraternity or sorority, the term \"employer\" means, with respect to any calendar year, any person who during the calendar year or the preceding calendar year paid wages in cash of $1,000 or more for such service.",
+      "explanation": "An employer for domestic service is defined as a person who paid wages in cash of $1,000 or more for such service during the calendar year or the preceding calendar year."
+    },
+    {
+      "rule_id": "section_3306_a_rule_4",
+      "conditions": [
+        "NOT is_employer(Employer)"
+      ],
+      "conclusion": "is_not_employer_for_other_services(Employer)",
+      "constants": {},
+      "supporting_span": "A person treated as an employer under paragraph (3) shall not be treated as an employer with respect to wages paid for any service other than domestic service referred to in paragraph (3) unless such person is treated as an employer under paragraph (1) or (2) with respect to such other service.",
+      "explanation": "A person treated as an employer under domestic service is not treated as an employer for other services unless they are also treated as an employer under (1) or (2)."
+    }
+  ],
+  "warnings": [
+    {
+      "unit_id": "section_3306_a",
+      "rule_id": "section_3306_a_rule_4",
+      "issue": "Near-tautological rule (high condition/conclusion wording overlap)",
+      "issue_type": "near_tautology",
+      "conclusion": "is_not_employer_for_other_services(Employer)"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "predicates",
+      "index": 0,
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "predicates",
+      "index": 1,
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "predicates",
+      "index": 2,
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "predicates",
+      "index": 3,
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "rules",
+      "index": 0,
+      "supporting_span": "The term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $1,500 or more, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    },
+    {
+      "unit_id": "section_3306_a",
+      "stage": "rules",
+      "index": 1,
+      "supporting_span": "In the case of agricultural labor, the term \"employer\" means, with respect to any calendar year, any person who- (A) during the calendar year or the preceding calendar year paid wages of $20,000 or more for agricultural labor, or",
+      "issue": "supporting_span not found exactly in statute_text"
+    }
+  ]
+}

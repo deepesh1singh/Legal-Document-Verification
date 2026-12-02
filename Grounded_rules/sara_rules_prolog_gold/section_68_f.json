@@ -1,0 +1,25 @@
+{
+  "unit_id": "section_68_f",
+  "section_id": "section_68",
+  "unit_label": "68(f)",
+  "statute_text": "§68. Overall limitation on itemized deductions\n\n(f) Section not to apply\n\nThis section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_68_f_rule_1",
+      "conditions": [
+        "between(2018, 2025, Taxy)"
+      ],
+      "conclusion": "s68_f(Taxy)",
+      "constants": {
+        "range_start": "2018",
+        "range_end": "2025"
+      },
+      "supporting_span": "(f) Section not to apply This section shall not apply to any taxable year beginning after December 31, 2017, and before January 1, 2026.",
+      "span_source": "comment",
+      "predicate": "s68_f/1",
+      "source": "prolog_gold",
+      "source_file": "section68.pl"
+    }
+  ]
+}

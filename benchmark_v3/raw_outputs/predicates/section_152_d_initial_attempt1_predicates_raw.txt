@@ -1,0 +1,5 @@
+{
+  "condition1": "RelationshipToTaxpayer",
+  "condition2": "CalendarYearIncome",
+  "condition3": "QualifyingChildOfTaxpayer"
+}

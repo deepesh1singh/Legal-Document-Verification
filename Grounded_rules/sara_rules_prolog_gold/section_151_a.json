@@ -1,0 +1,22 @@
+{
+  "unit_id": "section_151_a",
+  "section_id": "section_151",
+  "unit_label": "151(a)",
+  "statute_text": "§151. Allowance of deductions for personal exemptions\n\n(a) Allowance of deductions\n\nIn the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+  "source": "prolog_gold",
+  "rules": [
+    {
+      "rule_id": "section_151_a_rule_1",
+      "conditions": [
+        "s151(Taxp, S2, _, _, Taxy)"
+      ],
+      "conclusion": "s151_a(Taxp, S2, Taxy)",
+      "constants": {},
+      "supporting_span": "(a) Allowance of deductions In the case of an individual, the exemptions provided by this section shall be allowed as deductions in computing taxable income.",
+      "span_source": "comment",
+      "predicate": "s151_a/3",
+      "source": "prolog_gold",
+      "source_file": "section151.pl"
+    }
+  ]
+}

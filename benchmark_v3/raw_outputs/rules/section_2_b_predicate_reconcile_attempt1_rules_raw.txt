@@ -1,0 +1,101 @@
+{
+  "unit_id": "section_2_b",
+  "predicates": [
+    {
+      "predicate_name": "is_married_at_close_of_year",
+      "predicate_type": "status",
+      "arguments": ["taxpayer", "taxable_year"],
+      "description": "Determines if the taxpayer is married at the close of the taxable year",
+      "supporting_span": "§2(b)(1): 'not married at the close of his taxable year'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_surviving_spouse",
+      "predicate_type": "status",
+      "arguments": ["taxpayer"],
+      "description": "Determines if the taxpayer is a surviving spouse",
+      "supporting_span": "§2(b)(1): 'not a surviving spouse (as defined in subsection (a))'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "maintains_household",
+      "predicate_type": "relationship",
+      "arguments": ["taxpayer", "household", "taxable_year"],
+      "description": "Determines if the taxpayer maintains a household as defined in §2(b)(1)",
+      "supporting_span": "§2(b)(1): 'maintains as his home a household...'",
+      "constants": {}
+    },
+    {
+      "predicate_name": "is_dependent_by_reason_of_section_152d2h",
+      "predicate_type": "cross_reference",
+      "arguments": ["dependent", "taxable_year"],
+      "description": "Determines if a dependent qualifies under §152(d)(2)(H)",
+      "supporting_span": "§2(b)(3)(B): 'by reason of an individual who would not be a dependent...'",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_2_b_rule_1",
+      "conditions": [
+        "not is_married_at_close_of_year(taxpayer, taxable_year)",
+        "not is_surviving_spouse(taxpayer)",
+        "maintains_household(taxpayer, household, taxable_year)"
+      ],
+      "conclusion": "is_head_of_household(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(1): 'individual shall be considered a head of a household if...'",
+      "explanation": "A taxpayer qualifies as head of household if they meet the marital status requirements and maintain a qualifying household."
+    },
+    {
+      "rule_id": "section_2_b_rule_2",
+      "conditions": [
+        "legally_separated_under_divorce(taxpayer, spouse, taxable_year)"
+      ],
+      "conclusion": "not is_married_at_close_of_year(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(2)(A): 'legally separated...shall not be considered as married'",
+      "explanation": "Taxpayers legally separated under divorce/maintenance are not considered married at year-end."
+    },
+    {
+      "rule_id": "section_2_b_rule_3",
+      "conditions": [
+        "spouse_is_nonresident_alien(taxpayer, spouse, taxable_year)"
+      ],
+      "conclusion": "not is_married_at_close_of_year(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(2)(B): 'spouse is a nonresident alien...not married'",
+      "explanation": "Taxpayers with nonresident alien spouses are not considered married at year-end."
+    },
+    {
+      "rule_id": "section_2_b_rule_4",
+      "conditions": [
+        "spouse_died_during_year(taxpayer, spouse, taxable_year)"
+      ],
+      "conclusion": "is_married_at_close_of_year(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(2)(C): 'spouse died during the taxable year...considered married'",
+      "explanation": "Taxpayers whose spouses died during the year are considered married at year-end."
+    },
+    {
+      "rule_id": "section_2_b_rule_5",
+      "conditions": [
+        "is_nonresident_alien(taxpayer, taxable_year)"
+      ],
+      "conclusion": "not is_head_of_household(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(3)(A): 'nonresident alien...not considered head of household'",
+      "explanation": "Nonresident aliens are ineligible for head of household status."
+    },
+    {
+      "rule_id": "section_2_b_rule_6",
+      "conditions": [
+        "is_dependent_by_reason_of_section_152d2h(dependent, taxable_year)"
+      ],
+      "conclusion": "not is_head_of_household(taxpayer, taxable_year)",
+      "constants": {},
+      "supporting_span": "§2(b)(3)(B): 'individual who would not be a dependent...not considered head of household'",
+      "explanation": "Dependents qualifying under §152(d)(2)(H) disqualify head of household status."
+    }
+  ]
+}

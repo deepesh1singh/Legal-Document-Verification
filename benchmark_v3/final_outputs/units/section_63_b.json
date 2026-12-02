@@ -1,0 +1,91 @@
+{
+  "unit_id": "section_63_b",
+  "section_id": "section_63",
+  "unit_label": "63(b)",
+  "statute_text": "\u00a763. Taxable income defined\n\n(b) Individuals who do not itemize their deductions\n\nIn the case of an individual who does not elect to itemize his deductions for the taxable year, for purposes of this subtitle, the term \"taxable income\" means adjusted gross income, minus-\n\n(1) the standard deduction, and\n\n(2) the deduction for personal exemptions provided in section 151.",
+  "variables": [
+    {
+      "variable_name": "Individual",
+      "description": "Person who does not elect to itemize deductions",
+      "supporting_span": "In the case of an individual who does not elect to itemize his deductions for the taxable year"
+    },
+    {
+      "variable_name": "TaxableYear",
+      "description": "Year for which taxable income is calculated",
+      "supporting_span": "for the taxable year"
+    },
+    {
+      "variable_name": "AdjustedGrossIncome",
+      "description": "Income after allowable deductions",
+      "supporting_span": "adjusted gross income"
+    },
+    {
+      "variable_name": "StandardDeduction",
+      "description": "Deduction amount for non-itemizers",
+      "supporting_span": "the standard deduction"
+    },
+    {
+      "variable_name": "PersonalExemptions",
+      "description": "Exemptions for personal deductions",
+      "supporting_span": "the deduction for personal exemptions provided in section 151"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate_name": "does_not_itemize_deductions",
+      "predicate_type": "status",
+      "arguments": [
+        "Individual"
+      ],
+      "description": "Individual does not elect to itemize deductions",
+      "supporting_span": "In the case of an individual who does not elect to itemize his deductions for the taxable year",
+      "constants": {}
+    },
+    {
+      "predicate_name": "has_standard_deduction",
+      "predicate_type": "relationship",
+      "arguments": [
+        "Individual",
+        "StandardDeduction"
+      ],
+      "description": "Individual is entitled to standard deduction",
+      "supporting_span": "the standard deduction",
+      "constants": {}
+    },
+    {
+      "predicate_name": "taxable_income_calculated_as",
+      "predicate_type": "definition",
+      "arguments": [
+        "Individual",
+        "TaxableYear",
+        "AdjustedGrossIncome"
+      ],
+      "description": "Taxable income is calculated as adjusted gross income minus standard deduction and personal exemptions",
+      "supporting_span": "the term \"taxable income\" means adjusted gross income, minus-",
+      "constants": {}
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "section_63_b_rule_1",
+      "conditions": [
+        "does_not_itemize_deductions(Individual)"
+      ],
+      "conclusion": "has_standard_deduction(Individual, StandardDeduction)",
+      "constants": {},
+      "supporting_span": "In the case of an individual who does not elect to itemize his deductions for the taxable year",
+      "explanation": "An individual who does not itemize deductions is entitled to the standard deduction."
+    },
+    {
+      "rule_id": "section_63_b_rule_2",
+      "conditions": [
+        "does_not_itemize_deductions(Individual)"
+      ],
+      "conclusion": "taxable_income_calculated_as(Individual, TaxableYear, AdjustedGrossIncome)",
+      "constants": {},
+      "supporting_span": "the term \"taxable income\" means adjusted gross income, minus-",
+      "explanation": "Taxable income is calculated as adjusted gross income minus standard deduction and personal exemptions for individuals not itemizing deductions."
+    }
+  ],
+  "warnings": []
+}

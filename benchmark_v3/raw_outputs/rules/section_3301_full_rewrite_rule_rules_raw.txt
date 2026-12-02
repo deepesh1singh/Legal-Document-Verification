@@ -1,0 +1,1 @@
+{"rule": {"rule_id": "section_3301_rule_1", "conditions": ["excise_tax_imposed_on(Employer, CalendarYear)"], "conclusion": "excise_tax_rate(ExciseTaxRate)", "constants": {"ExciseTaxRate": "6 percent"}, "supporting_span": "There is hereby imposed on every employer (as defined in section 3306(a)) for each calendar year an excise tax"}, "new_predicates": []}
