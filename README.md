@@ -173,4 +173,4 @@ Add the exact script names and commands for each step here, matching the files i
 
 ## Author
 
-Deepesh Singh (22CS30020), Department of Computer Science and Engineering, IIT Kharagpur
+Deepesh Singh, Department of Computer Science and Engineering, IIT Kharagpur
